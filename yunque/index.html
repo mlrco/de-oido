@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<title>Yunque y Chispa</title>
+<meta name="description" content="Yunque y Chispa es un juego de ritmo donde la canción no existe hasta que la forjas. Yunque, una danta herrera, muestra una vuelta de golpes y Chispa, una cacomixtle con goggles, la repite. Cada acierto se vuelve una estrella que gira en el cielo y sigue sonando; cada error deja un hueco que también se oye. Capa por capa armas una caja de música, agregas estrellas tuyas y guardas la canción en tu cielo. Tiene cinco máquinas, de fácil a imposible y un taller libre para componer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0b2f3a;--petrol:#0f4753;--coral:#ff7a59;--pale:#ffeedd;--steel:#a9cfcf}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--petrol);color:var(--pale);font:400 17px/1.4 Outfit,"Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2,p,figure{margin:0}button,input{font:inherit}h1,h2,#levels b,#calls b,#cast b,#combo{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400}
+button{min-height:44px;border:0;border-radius:6px;background:var(--pale);color:var(--ink);font-weight:700;padding:9px 18px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+header{position:fixed;inset:0 0 auto;padding:clamp(12px,2.6vh,26px) 16px 0;text-align:center;pointer-events:none}
+h1{font-size:clamp(32px,6.6vmin,54px);line-height:1.05}header p{margin:8px auto 0;max-width:34em}
+#menu{position:fixed;inset:auto 0 0;padding:16px 16px 18px;background:var(--ink)}#menu>div{max-width:960px;margin:auto}
+#levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+#levels button{text-align:start;padding:14px 14px 12px;background:var(--c);color:var(--t);line-height:1.2;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);transition:transform .12s}
+#levels button:hover{transform:translateY(-4px)}#levels b{display:block;font-size:18px;line-height:1.1}#levels span{display:block;font-size:14px;font-weight:600;margin-top:5px}
+#foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}#foot button{background:#1a5a67;color:var(--pale);font-size:15px;padding:8px 16px}#foot button[aria-pressed=true]{background:var(--coral);color:var(--ink)}
+@media(max-width:680px){#levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#levels button{padding:11px 12px 9px}#levels b{font-size:16px}}
+@media(max-height:560px){header p{display:none}}
+#hud{position:fixed;inset:0 0 auto;padding:12px 14px;display:flex;gap:12px;align-items:center;pointer-events:none}#hud button{pointer-events:auto;padding:6px 16px}
+#bar{flex:1;height:8px;background:#ffffff33;overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--coral)}#combo{font-size:16px;min-width:118px;text-align:end}
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:#0b2f3ac4}
+.card{width:min(100%,460px);background:var(--pale);color:var(--ink);padding:28px 26px 24px;border-top:12px solid var(--coral);border-radius:6px}.card.big{width:min(100%,720px)}
+.card h2{font-size:28px;line-height:1.1}.card p{margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{background:#f2d3bb}.row .go{background:var(--petrol);color:#fff}
+.meter{display:grid;grid-template-columns:8.4em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:10px;font-weight:700}.meter div{height:14px;background:#f2d3bb;overflow:hidden}.meter i{display:block;height:100%;background:var(--coral)}.meter span:last-child{text-align:end}
+.card label{display:block;margin-top:16px;font-weight:700}.card input[type=range]{width:100%;height:44px;accent-color:var(--petrol);margin:0;display:block}.card input[type=checkbox]{width:24px;height:24px;accent-color:var(--petrol);vertical-align:-6px;margin:0 10px 0 0}
+#pad{width:100%;min-height:90px;margin-top:8px;background:var(--coral);font-size:18px;touch-action:none}
+#calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px;margin-top:14px}#calls button{text-align:start;padding:12px 16px;background:#fbdcc6;line-height:1.3}#calls b{display:block;font-size:16px}#calls span{font-weight:400;font-size:15px}
+#cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}#cast canvas{width:100%;height:auto;display:block;background:var(--petrol)}#cast b{display:block;font-size:18px;margin-top:8px}#cast span{font-size:15px;line-height:1.35;display:block}
+#extra canvas{width:min(100%,280px);aspect-ratio:1;display:block;margin:12px auto 0;background:var(--petrol);border-radius:50%}#extra ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}#extra li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}#extra li button{text-align:start;background:#fbdcc6;line-height:1.25}#extra li button.on{background:var(--coral)}#extra li span{display:block;font-weight:400;font-size:15px}#extra li button.x{background:#f2d3bb}#levels button:focus-visible{outline:3px solid #fff;outline-offset:-7px;box-shadow:inset 0 0 0 4px var(--ink),inset 0 0 0 9px var(--ink)}#extra li.ida{align-items:center}#extra li.ida>span{padding:9px 18px;border:2px dashed #0b2f3a55;border-radius:6px}
+</style>
+<script src="core.js"></script>
+<script>
+{
+/* La canción no existe hasta que la forjas. Cada máquina es una lista de capas, y una vuelta dura 8 tiempos (2 compases).
+   Por capa hay tres vueltas: Yunque la muestra, tú la repites y luego viene tu turno libre: tapas huecos o agregas estrellas tuyas.
+   Lo que aciertas se queda girando y sonando hasta el final. Lo que fallas es un hueco, y se oye. */
+const BANCO={"m":{"bombo":[0,0.5,0],"palma":[0.62,0.5,0],"plat":[1.24,0.4,0],"caja":[1.76,0.5,0],"raspa":[2.38,0.4,0],"tarola":[2.9,0.6,0],"bajo":[3.62,0.6,40],"hondo":[4.34,0.9,33],"kal":[5.36,1.0,72],"vib":[6.48,1.4,76],"arpa":[8.0,0.9,72],"nylon":[9.02,1.2,64],"acorde":[10.34,0.7,64],"metal":[11.16,0.5,64],"flauta":[11.78,0.7,76],"coro":[12.6,3.0,60],"fondo":[15.72,3.2,60],"piano":[19.04,1.3,64]},"size":503475};
+const {osc,hiss,hz,kit,calm}=Core, LIBRES=4, C_=['#ff7a59','#ffd36b','#8fd6c9','#f4a6c0','#b9a2ea','#9fd3f2','#ffeedd','#c8e07a'];
+/* patrón: x golpe. gr: qué grado del acorde toca cada golpe. oct: octava base. v: volumen */
+const capa=(n,m,pat,gr,oct,v)=>({n,m,pat,g:pat.length,gr:gr||[0],oct:oct||0,v:v||.6});
+const I=[0,4,7],ii=[2,5,9],IV=[5,9,0],V_=[7,11,2],vi=[9,0,4],i_=[0,3,7],iv=[5,8,0],V7=[7,11,2],VII=[10,2,5],VI=[8,0,3];
+const MAQ=[
+ {id:'nana',name:'Nana de hierro',note:'Cinco capas sencillas',niv:'Fácil',sub:'92 bpm',color:'#ffeedd',ink:'#0b2f3a',bpm:92,ton:65,pr:[I,vi,IV,V_],sky:['#0f4753','#2f8a8c'],capas:[capa('Bombo','bombo','x...x...x...x...',0,0,.75),capa('Palmas','palma','....x.......x.x.',0,0,.5),capa('Bajo','bajo','x.....x.x.....x.',[0,2,0,1],36,.7),capa('Campanitas','kal','x.x.x...x.x.x...',[1,2,3,3,2,1],65,.6),capa('Vibráfono','vib','..x...x...x.x...',[3,4,2,1],72,.55)]},
+ {id:'engranes',name:'Engranes',note:'Contratiempos que embonan',niv:'Media',sub:'110 bpm',color:'#ff7a59',ink:'#0b2f3a',bpm:110,ton:64,pr:[i_,VI,iv,V7],sky:['#26365f','#8a5a86'],capas:[capa('Bombo','bombo','x..x..x.x..x..x.',0,0,.75),capa('Platillo','plat','..x...x...x...x.',0,0,.45),capa('Bajo','bajo','x..x..x.x..x.x..',[0,0,2,0,2,1],36,.7),capa('Arpa','arpa','x.xx.x..x.xx.x..',[0,1,2,3,1,2,3,4],64,.5),capa('Acordeón','acorde','..x..x....x..x..',[2,1,2,3],60,.4),capa('Flauta','flauta','x.....x.x...x...',[4,3,2,1],72,.5)]},
+ {id:'reloj',name:'Reloj loco',note:'Tresillos contra corcheas',niv:'Difícil',sub:'112 bpm',color:'#e8b23f',ink:'#0b2f3a',bpm:112,ton:62,pr:[i_,VII,VI,V7],sky:['#3a1f3f','#a8434f'],capas:[capa('Bombo','bombo','x...x..xx.x.x...',0,0,.75),capa('Raspa','raspa','x.xx.xx.xx.xx.xx.xx.xx.x',0,0,.5),capa('Caja','caja','....x..x.x..x..x',0,0,.5),capa('Bajo','bajo','x..x.x..x..x.xx.',[0,0,2,0,1,2,0],36,.7),capa('Campanitas','kal','x.x.x.x.x.x.x.x.x.x.x.x.',[0,1,2,3,2,1],65,.5),capa('Nylon','nylon','x..xx..xx..xx.xx',[2,3,4,1,2,3],62,.45)]},
+ {id:'imposible',name:'Máquina terca',note:'Siete capas que no perdonan',niv:'Muy difícil',sub:'134 bpm',color:'#0f4753',ink:'#ffeedd',bpm:134,ton:60,pr:[i_,iv,VI,V7],sky:['#1b1440','#5a3f7a'],capas:[capa('Bombo','bombo','x..x..x...x.xx..',0,0,.75),capa('Caja','caja','....x..x..x.x.......x..x..x.x.x.',0,0,.5),capa('Bajo','bajo','x.xx.x.xx.xx.xx.',[0,0,2,0,1,2],36,.7),capa('Raspa','raspa','xx.xx.xx.xx.xx.xx.xx.xxx',0,0,.45),capa('Arpa','arpa','x.x..x.x..x.x..xx.x..x.x..x.xx..',[0,2,1,3,2,4],64,.45),capa('Coro de cinco','piano','x.x.x.x.x.x.x.x.x.x.',[1,2,3,4,3],60,.45),capa('Metales','metal','.x.x..x.xx.x.xx.',[3,2,4,1],60,.35)]},
+ {id:'final',name:'Máquina imposible',note:'Ocho capas, ninguna pareja',niv:'Imposible',sub:'146 bpm',color:'#5b1f3d',ink:'#ffd36b',bpm:146,ton:59,pr:[i_,VII,iv,V7],sky:['#170b26','#8a2f4a'],capas:[capa('Bombo','bombo','x..x..xx.x..x.x.',0,0,0.75),capa('Caja','caja','....x..x..x...x...x..x..x..x.x..',0,0,0.5),capa('Raspa de siete','raspa','x.xx.x.x.xx.x.x.xx.x.x.xx.x.',0,0,0.45),capa('Bajo','bajo','x..x...x..x..x..x..x...x..x..x..',[0,0,2,0,1,2,0],36,0.7),capa('Arpa','arpa','xxx.xx.xxx.x.xxx.xx.xx.x',[0,1,2,3,4,2,1],64,0.42),capa('Coro de cinco','piano','x.xxx.xx.xx.xxx.xx.x',[1,2,3,4,3],60,0.42),capa('Campanitas','kal','x..x..x.x..x..x...x..x..x.x.x.x.',[2,4,3,1,0,3],65,0.45),capa('Metales','metal','.x..x..x..x...x..x..x..x...x..x.',[3,2,4,1],60,0.33)]},
+ {id:'taller',name:'Taller libre',note:'Sin receta: la canción es tuya',sub:'Compón a 100 bpm',color:'#a9cfcf',ink:'#0b2f3a',bpm:100,ton:65,pr:[I,vi,ii,V_],libre:1,sky:['#123a5a','#3f8a9a'],capas:[capa('Bombo','bombo','.'.repeat(16),0,0,.75),capa('Caja','caja','.'.repeat(16),0,0,.5),capa('Bajo','bajo','.'.repeat(16),[0,2,1,0],36,.7),capa('Campanitas','kal','.'.repeat(16),[0,1,2,3,4,3,2,1],65,.55),capa('Flauta','flauta','.'.repeat(16),[1,3,2,4],72,.45)]}];
+const S={
+  tun(t,v){[[1,.3,.3],[1.58,.16,.2],[2.92,.07,.1]].forEach(([r,g,d])=>osc(t,196*r,{g:g*v,d,wet:1}));hiss(t,.02,.2*v,'highpass',3000)},
+  /* tres avisos, siempre en el último tiempo de la vuelta */
+  toca(t){[0,1].forEach(k=>0);[[1,.5,.3],[2.76,.2,.14]].forEach(([r,g,d])=>osc(t,1568*r,{g,d,wet:1}))},
+  toca2(t){[[1,.6,.45],[2.76,.26,.2]].forEach(([r,g,d])=>osc(t,2093*r,{g,d,wet:1}))},
+  libre(t){for(let k=0;k<5;k++)osc(t+k*.055,hz(84+[0,4,7,12,16][k]),{d:.22,g:.2,wet:1})},
+  oye(t){osc(t,165,{to:98,sl:.18,d:.34,g:.6,w:'sawtooth',a:.015});osc(t,495,{to:294,sl:.18,d:.3,g:.4,w:'sawtooth',a:.015});hiss(t,.12,.4,'bandpass',750,1.2)},
+  tos(t){osc(t,210,{w:'square',to:150,d:.09,g:.07});hiss(t,.06,.14,'bandpass',700)},hueco(t){hiss(t,.16,.28,'lowpass',900);osc(t,170,{to:70,d:.18,g:.22})}
+};
+/* la nota que le toca a una casilla según el acorde del compás */
+function nota(M,c,slot,vuelta,own){
+  if(!c.oct)return 0;const bar=(vuelta*2+(slot>=c.g/2?1:0))%4,ac=M.pr[bar].map(x=>(x+M.ton)%12),orden=[...c.pat].slice(0,slot).filter(x=>x==='x').length;
+  const gr=own||c.pat[slot]!=='x'?c.gr[(slot*3+1)%c.gr.length]:c.gr[orden%c.gr.length];if(c.oct<48){const r=c.oct+((ac[0]-c.oct)%12+12)%12;return r-(r>45?12:0)+[0,7,12,5][gr%4]*(gr?1:0)}
+  const L=[];for(let n=c.oct;L.length<7;n++)if(ac.includes(n%12))L.push(n);return L[gr%7];
+}
+const suena=(t,M,c,slot,vuelta,v=1,own)=>Core.muestra(t,c.m,nota(M,c,slot,vuelta,own),c.v*v);
+const nueva=M=>M.capas.map(c=>Array(c.g).fill('.'));
+function build(L){
+  const M=L,b=60/M.bpm,vu=8*b,ev=[],notes=[],el=[],on=nueva(M),n=M.capas.length,tot=n*3+2,fase=[];
+  for(let v=0;v<tot;v++){const i=Math.min(n-1,v/3|0),q=v<n*3?v%3:3,c=M.capas[i],t0=v*vu;fase.push({t:t0,i,q});
+    for(let x=0;x<8;x++)if(v<3)ev.push({t:t0+x*b,f:z=>kit.tick(z,x%4===0)});
+    // las capas ya forjadas
+    for(let k=0;k<n;k++){const ck=M.capas[k];if(v<k*3+2)continue;for(let s=0;s<ck.g;s++){const T=t0+s*vu/ck.g;ev.push({t:T,f:z=>{if(on[k][s]!=='.')suena(z,M,ck,s,v,q===0?.42:.9,on[k][s]==='o')}})}}
+    if(v>=6)for(const x of[0,4])ev.push({t:t0+x*b,f:z=>{M.pr[(v*2+x/4)%4].forEach(p=>Core.muestra(z,'fondo',60+((p+M.ton-60)%12+12)%12,q===0?.07:.12))}});
+    if(M.libre&&q<3){if(q>0)for(let s=0;s<c.g;s++)ev.push({t:t0+s*vu/c.g,f:z=>{if(q===2&&on[i][s]!=='.'&&v===i*3+2)0}})}
+    else if(q<2)for(let s=0;s<c.g;s++)if(c.pat[s]==='x'){const T=t0+s*vu/c.g;if(q===0){el.push(T);ev.push({t:T,f:z=>{S.tun(z,.55);suena(z,M,c,s,v,1.35)}})}else notes.push({t:T,s:0,i,slot:s,v,group:c.n})}
+    const nx=v+1<tot?(v+1<n*3?(v+1)%3:3):-1,T7=t0+7*b;if(nx===1){ev.push({t:T7,f:S.toca},{t:T7+b/2,f:S.toca2})}else if(nx===2||nx===3)ev.push({t:T7,f:S.libre});else if(nx===0)ev.push({t:T7,f:S.oye})}
+  return {notes,ev,el,on,fase,vu,M,n,len:tot*vu,tail:.2,usadas:Array(n).fill(0)};
+}
+
+/* ---------- dibujo ---------- */
+const st={fx:[],golpe:0,cola:0,mood:0,until:0,sq:0,vq:0,baila:0};
+const now=()=>performance.now();
+const f=(g,c,fn)=>{g.fillStyle=c;g.beginPath();fn();g.fill()}, l=(g,c,w,fn)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();fn();g.stroke()};
+const E=(g,c,x,y,a,b,r=0)=>f(g,c,()=>g.ellipse(x,y,a,b,r,0,7));
+const mix=(a,b,k)=>{const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),x=p(a),y=p(b);return '#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+function martillo(g,z,c){l(g,'#8a5a3a',8*z,()=>{g.moveTo(0,0);g.lineTo(78*z,0)});f(g,c,()=>g.roundRect(62*z,-22*z,26*z,44*z,4));f(g,'#ffffff40',()=>g.rect(62*z,-22*z,8*z,44*z))}
+/* Yunque, la danta: de pie, mira a la derecha. lift 0 golpea, 1 martillo arriba */
+function yunque(g,sec,o={}){
+  const br=Math.sin(sec*2)*1.6,k=o.lift??.3,h=o.habla||0;
+  for(const [x,c] of[[-40,'#4a2f3d'],[2,'#5e3e4c'],[-22,'#6f4b59'],[22,'#6f4b59']]){f(g,c,()=>g.roundRect(x-13,-40,27,40,8));f(g,'#2b1b27',()=>g.roundRect(x-13,-9,27,9,4))}
+  E(g,'#5e3e4c',-10,-78,68,57+br);E(g,'#7d5767',-4,-84,61,51+br);E(g,'#97707f',-22,-108,28,17,-.35);
+  f(g,'#c9824a',()=>{g.moveTo(6,-122);g.quadraticCurveTo(60,-116,58,-66);g.quadraticCurveTo(52,-34,20,-32);g.quadraticCurveTo(-4,-70,6,-122)});f(g,'#a8683a',()=>g.roundRect(20,-78,28,22,4));l(g,'#a8683a',5,()=>{g.moveTo(6,-120);g.quadraticCurveTo(-30,-128,-52,-112)});
+  g.save();g.translate(28,-140+br);g.rotate(-k*.1+h*.04);
+  E(g,'#5e3e4c',-22,-24,13,17,-.5);E(g,'#ffeedd',-23,-27,10,12,-.5);E(g,'#7d5767',-21,-21,8,11,-.5);
+  E(g,'#7d5767',0,0,38,32);f(g,'#7d5767',()=>{g.moveTo(14,-24);g.bezierCurveTo(52,-22,64,-2+h*5,60,24+h*4);g.quadraticCurveTo(56,36+h*4,45,28);g.quadraticCurveTo(38,20,16,26)});f(g,'#5e3e4c',()=>{g.moveTo(60,18+h*4);g.quadraticCurveTo(58,37+h*4,45,28);g.quadraticCurveTo(52,24,60,18+h*4)});
+  if(h>.05)E(g,'#3a1a26',28,25,10,3+h*9);
+  l(g,'#ffeedd',4,()=>{g.moveTo(22,14);g.quadraticCurveTo(8,34,-8,20)});
+  const bl=sec%4<.12;if(bl)l(g,'#2b1b27',4,()=>{g.moveTo(8,-7);g.lineTo(20,-7)});else{E(g,'#fff',15,-7,8,8);E(g,'#2b1b27',18,-5,4.4,4.8)}
+  l(g,'#3f2733',6,()=>{g.moveTo(4,-19-h*4);g.lineTo(24,-18+k*-3)});f(g,'#ff7a59',()=>{g.moveTo(-33,-18);g.quadraticCurveTo(0,-42,31,-24);g.lineTo(32,-15);g.quadraticCurveTo(0,-32,-34,-8)});f(g,'#e55f40',()=>{g.moveTo(-32,-14);g.lineTo(-56,-24+Math.sin(sec*5)*3);g.lineTo(-50,-8);g.lineTo(-58,2+Math.sin(sec*5+1)*3);g.lineTo(-32,-8)});
+  g.restore();
+  g.save();g.translate(24,-104);g.rotate(.06-k*2.05);l(g,'#97707f',25,()=>{g.moveTo(0,0);g.lineTo(34,0)});g.translate(28,0);martillo(g,1,'#53717a');E(g,'#5e3e4c',8,0,14,13);g.restore();
+}
+/* Chispa, la cacomixtle: de pie, mira a la izquierda */
+function chispa(g,sec,o={}){
+  const k=o.lift??.55,m=o.mood||0,br=Math.sin(sec*3)*1.2,p=o.cola||0;
+  for(let q=0;q<9;q++){const u=q/8,x=20+Math.sin(u*2.5+.1)*50+Math.sin(sec*2-u*2)*5*u,y=-20-u*108,w=(13+Math.sin(u*3.1)*7)*(1+p*.55);E(g,q%2?'#3d2a35':'#ffeedd',x,y,w,11+p*3,-.5+u*.7)}
+  for(const x of[-10,12]){f(g,'#b98c5e',()=>g.roundRect(x-7,-24,15,24,6));f(g,'#3d2a35',()=>g.roundRect(x-12,-7,20,7,3))}
+  E(g,'#b98c5e',2,-48,27,32+br);E(g,'#d3a877',-1,-50,24,29+br);E(g,'#ffeedd',-7,-46,14,22);
+  f(g,'#0f8a94',()=>{g.moveTo(-26,-46);g.lineTo(26,-46);g.quadraticCurveTo(30,-22,16,-18);g.lineTo(-14,-18);g.quadraticCurveTo(-28,-24,-26,-46)});l(g,'#0b6d76',5,()=>{g.moveTo(-18,-46);g.lineTo(-13,-72);g.moveTo(16,-46);g.lineTo(13,-72)});
+  g.save();g.translate(-4,-97+br);g.rotate(m<0?.12:0);
+  for(const e of[-1,1]){f(g,'#b98c5e',()=>{g.moveTo(e*7,-14);g.quadraticCurveTo(e*20,-52,e*33,-38);g.quadraticCurveTo(e*36,-16,e*22,-4)});f(g,'#f4a48f',()=>{g.moveTo(e*14,-16);g.quadraticCurveTo(e*22,-40,e*28,-34);g.quadraticCurveTo(e*30,-18,e*21,-10)})}
+  E(g,'#d3a877',0,0,31,26);f(g,'#ffeedd',()=>{g.ellipse(-4,11,20,13,0,0,7)});
+  for(const e of[-1,1]){E(g,'#3d2a35',e*13-3,-1,11,10,e*.2);E(g,'#ffeedd',e*13-3,-12,8,4,e*.2);if(m>0)l(g,'#fff',4,()=>g.arc(e*13-3,1,5.5,Math.PI+.2,-.2));else if(m<0)l(g,'#fff',4,()=>{g.moveTo(e*13-3-e*5,-5);g.lineTo(e*13-3+e*4,0);g.lineTo(e*13-3-e*5,5)});else if(sec%3.3<.11)l(g,'#fff',3.5,()=>{g.moveTo(e*13-8,0);g.lineTo(e*13+2,0)});else{E(g,'#fff',e*13-3,-1,6.5,7);E(g,'#1b1218',e*13-5,0,3.8,4.6)}}
+  E(g,'#3d2a35',-8,8,5,3.6);l(g,'#3d2a35',3,()=>{m<0?g.ellipse(-7,18,4,4,0,0,7):g.arc(-7,12,7,.3,Math.PI-.3)});
+  l(g,'#3d2a35',7,()=>{g.moveTo(-29,-13);g.quadraticCurveTo(0,-27,29,-13)});for(const e of[-1,1]){E(g,'#a9cfcf',e*12-2,-22,12,10);E(g,'#ff7a59',e*12-2,-22,8.5,6.8);E(g,'#ffd0bd',e*12-5,-24,3,2)}
+  g.restore();
+  g.save();g.translate(-14,-62);g.rotate(Math.PI+.3+k*1.75-.02);g.scale(1,-1);l(g,'#d3a877',13,()=>{g.moveTo(0,0);g.lineTo(26,0)});g.translate(22,0);martillo(g,.86,'#ff7a59');E(g,'#b98c5e',5,0,8,8);g.restore();
+}
+/* una estrella: p de 0 (piedra) a 1 (lista), abollones por cada error, cara cuando está terminada */
+function estrella(g,x,y,R,p,o={}){
+  const pt=(k,z)=>{const a=-Math.PI/2+k*Math.PI/5+(o.rot||0),i=k/2|0,out=k%2===0,r=R*z*(out?.8+.36*p-(o.dent?.[i]||0)*.3*p:.8-.3*p);return [x+Math.cos(a)*r*(o.sx||1),y+Math.sin(a)*r*(o.sy||1)]};
+  const sh=z=>{const P=Array.from({length:10},(_,k)=>pt(k,z)),m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];let q=m(P[9],P[0]);g.moveTo(...q);for(let k=0;k<10;k++){const n=m(P[k],P[(k+1)%10]);g.quadraticCurveTo(...P[k],...n)}g.closePath()};
+  if(o.glow)for(const [z,a] of[[1.9,.12],[1.45,.2]])f(g,`rgba(255,190,110,${a*o.glow})`,()=>sh(z));
+  const c=o.cold?['#ffe9a8','#fff8dd']:[mix('#e2502f','#ffb03f',p),mix('#ff9a4a','#fff3c4',p)];f(g,c[0],()=>sh(1));f(g,c[1],()=>sh(.7));
+  if(o.cara){const s=R/40,bad=(o.dent||[]).reduce((a,b)=>a+b,0)>1.1;for(const e of[-1,1])E(g,'#7a4a1f',x+e*8*s,y-1*s,2.8*s,4*s);l(g,'#7a4a1f',2.4*s,()=>bad?(g.moveTo(x-5*s,y+9*s),g.quadraticCurveTo(x,y+5*s,x+6*s,y+10*s)):g.arc(x,y+4*s,6*s,.3,Math.PI-.3))}
+}
+const nube=(g,c,x,y,z)=>f(g,c,()=>{g.ellipse(x,y,70*z,18*z,0,0,7);g.moveTo(x+4*z,y-14*z);g.arc(x-22*z,y-12*z,25*z,0,7);g.moveTo(x+48*z,y-14*z);g.arc(x+16*z,y-20*z,31*z,0,7)});
+
+const VE={cx:0,s:1},CY=-292,RA=(i,n)=>n>7?44+i*13:n>5?46+i*14.5:50+i*17.5;
+/* el cielo giratorio: un anillo por capa y una manecilla que las va tocando */
+function cielo(g,p,x,y,k,o={}){
+  const {M,on}=p,n=M.capas.length,u=((o.t/p.vu)%1+1)%1,an=a=>a*2*Math.PI-Math.PI/2;g.save();g.translate(x,y);g.scale(k,k);
+  E(g,'rgba(8,28,38,.42)',0,0,RA(n-1,n)+20,RA(n-1,n)+20);for(let q=0;q<8;q++){const a=an(q/8);l(g,q%4?'rgba(255,238,221,.12)':'rgba(255,238,221,.3)',q%4?1.5:2.5,()=>{g.moveTo(Math.cos(a)*34,Math.sin(a)*34);g.lineTo(Math.cos(a)*(RA(n-1,n)+13),Math.sin(a)*(RA(n-1,n)+13))})}
+  for(let i=0;i<n;i++){const c=M.capas[i],R=RA(i,n),act=o.act===i;if(o.hasta!==undefined&&i>o.hasta){l(g,'rgba(255,238,221,.09)',1.5,()=>g.arc(0,0,R,0,7));continue}l(g,act?C_[i%8]:'rgba(255,238,221,.24)',act?2.6:1.5,()=>g.arc(0,0,R,0,7));
+    for(let q=0;q<c.g;q++){const a=an(q/c.g),X=Math.cos(a)*R,Y=Math.sin(a)*R,z=on[i][q],d=((u-q/c.g)%1+1)%1,p2=Math.max(0,1-d*p.vu/.32);
+      if(z!=='.'){if(p2>0)E(g,`rgba(255,243,214,${p2*.5})`,X,Y,8+p2*9,8+p2*9);f(g,z==='o'?'#fff':C_[i%8],()=>{for(let w=0;w<10;w++){const r=(w%2?3:6.6)*(1+p2*.75),b=a+w*Math.PI/5;g[w?'lineTo':'moveTo'](X+Math.cos(b)*r,Y+Math.sin(b)*r)}g.closePath()})}
+      else if(c.pat[q]==='x'&&(!act||!o.demo||o.visto>=q/c.g-.001))l(g,act?'#ffeedd':'rgba(255,238,221,.4)',act?2.2:1.5,()=>g.arc(X,Y,act?5:3.2,0,7))}}
+  const a=an(u);l(g,'#ffeedd',3.5,()=>{g.moveTo(Math.cos(a)*20,Math.sin(a)*20);g.lineTo(Math.cos(a)*(RA(n-1,n)+14),Math.sin(a)*(RA(n-1,n)+14))});E(g,'#ffeedd',Math.cos(a)*(RA(n-1,n)+14),Math.sin(a)*(RA(n-1,n)+14),5,5);E(g,'#ffcf6b',0,0,16+Math.sin(u*16*Math.PI)**2*3,16+Math.sin(u*16*Math.PI)**2*3);E(g,'#fff3d6',-3,-4,7,6);g.restore();
+}
+function mover(o){const d=o.dt;st.golpe=Math.max(0,st.golpe-d/.17);st.cola=Math.max(0,st.cola-d*1.6);st.vq+=(-st.sq*520-st.vq*22)*d;st.sq+=st.vq*d}
+const lista=()=>Core.load('cielo',[]).filter(q=>MAQ.some(m=>m.id===q.id));
+const pieza=q=>{const M=MAQ.find(m=>m.id===q.id);return {M,on:q.on.map(x=>[...x]),vu:480/M.bpm}};
+let demoP=null;
+function draw(g,V,o){
+  const {W,H}=V,r=o.run,sec=o.sec,L=r&&r.M.sky?r.M:MAQ[r?0:o.look];mover(o);
+  const s=VE.s=Math.max(.3,Math.min(1.5,W/470,(V.floor-V.top)/452)),cx=VE.cx=W/2,t=r?(o.mode==='done'?tocando?Core.heard()-tocando.t0:0:r.now):0;
+  const sk=g.createLinearGradient(0,0,0,H);sk.addColorStop(0,L.sky[0]);sk.addColorStop(.85,L.sky[1]);g.fillStyle=sk;g.fillRect(0,0,W,H);
+  g.save();g.translate(cx,V.floor+(calm?0:Math.sin(sec*.8)*2));g.scale(s,s);const hw=W/2/s+4;
+  for(let q=0;q<50;q++){const a=Math.abs(Math.sin(q*91.7)*43758)%1,b=Math.abs(Math.sin(q*37.3)*9631)%1;E(g,`rgba(255,245,225,${.2+.45*Math.abs(Math.sin(sec*1.3+q))})`,-hw+a*hw*2,-60-b*(V.floor/s-50),1.1+a*1.3,1.1+a*1.3)}
+  for(let q=0;q<6;q++){const x=((q*173+sec*(5+q%3*3))%(hw*2+260))-hw-130;nube(g,mix(L.sky[1],'#ffffff',.3)+(q%2?'55':'88'),x,60+q%3*46,1.1+q%2*.5)}
+  // la caja de música
+  const F=r?.fase.findLast(q=>q.t<=t)||r?.fase[0];
+  if(r){const u=(t-F.t)/r.vu;cielo(g,r,0,CY,1,{t:Math.max(0,t),act:o.mode==='done'||F.q===3?-1:F.i,hasta:o.mode==='done'||F.q===3?undefined:F.i,demo:F.q===0,visto:u})}
+  else{const M=L,k=M.id;if(!demoP||demoP.M!==M){demoP={M,on:M.capas.map((c,i)=>M.libre?Array.from({length:c.g},(_,q)=>(q*(i+2)*5+i*3)%7<2?'o':'.'):[...c.pat]),vu:480/M.bpm}}cielo(g,demoP,0,CY,1,{t:sec})}
+  // isla, horno y personajes
+  f(g,'#23404a',()=>{g.moveTo(-226,8);g.quadraticCurveTo(-180,96,-96,112);g.quadraticCurveTo(-52,196,4,214);g.quadraticCurveTo(40,150,92,128);g.quadraticCurveTo(190,96,228,8)});f(g,'#315661',()=>{g.moveTo(-226,8);g.quadraticCurveTo(-190,60,-120,74);g.quadraticCurveTo(-60,120,-20,150);g.quadraticCurveTo(-10,80,40,62);g.quadraticCurveTo(120,60,160,8)});
+  f(g,'#6f9a6a',()=>g.ellipse(0,4,232,20,0,0,7));f(g,'#86b37c',()=>g.ellipse(-10,0,218,14,0,0,7));f(g,'#c9b48f',()=>g.ellipse(-4,2,150,10,0,0,7));
+  const fl=.8+Math.sin(sec*9)*.12+Math.sin(sec*23)*.07;f(g,'#3c5a63',()=>{g.moveTo(-230,0);g.lineTo(-226,-92);g.quadraticCurveTo(-192,-124,-158,-92);g.lineTo(-152,0)});f(g,'#53747d',()=>{g.moveTo(-230,0);g.lineTo(-226,-92);g.quadraticCurveTo(-212,-108,-198,-110);g.lineTo(-202,0)});f(g,'#1c1218',()=>{g.moveTo(-214,-7);g.lineTo(-214,-46);g.quadraticCurveTo(-190,-76,-168,-46);g.lineTo(-168,-7)});for(const [c,z] of[['#e2502f',1],['#ff9a4a',.68],['#ffe08a',.36]])f(g,c,()=>{const h=54*z*fl;g.moveTo(-191-20*z,-8);g.quadraticCurveTo(-191-21*z,-h*.7,-191+Math.sin(sec*7)*4,-8-h);g.quadraticCurveTo(-191+21*z,-h*.7,-191+20*z,-8)});
+  const fiesta=r&&(o.mode==='done'||F.q===3),tb=r?t/(r.vu/8):sec*1.6;let lift=.35;
+  if(fiesta)lift=Math.abs(Math.sin(tb*Math.PI/2+1.57));else if(r){const k=r.el.findIndex(x=>x>t-.02),nx=r.el[k],pv=r.el[k-1]??-9;if(nx!==undefined){const gap=Math.min(.6,nx-pv),q=(nx-t)/gap;lift=q>1?.3:Math.sin(Math.PI*Math.min(1,Math.max(0,q)))**.75}}else lift=.35+Math.sin(sec*2.2)*.3;
+  const avisa=r&&F.q===2&&(t-F.t)/r.vu>.87;g.save();g.translate(-114,2);yunque(g,sec,{lift,habla:avisa?Math.sin(((t-F.t)/r.vu-.87)/.13*Math.PI):0});g.restore();
+  g.save();g.translate(118,2);chispa(g,sec,{lift:fiesta?Math.abs(Math.sin(tb*Math.PI/2)):.62*(1-st.golpe)+(r?0:Math.sin(sec*2.2+3.1)*.3),mood:now()<st.until?st.mood:fiesta?1:0,cola:st.cola});g.restore();
+  f(g,'#6b4a35',()=>g.roundRect(-30,-30,60,34,6));f(g,'#8a6347',()=>g.roundRect(-30,-30,24,34,6));f(g,'#2f4f59',()=>{g.moveTo(-58,-74);g.lineTo(46,-74);g.quadraticCurveTo(64,-74,76,-66);g.quadraticCurveTo(58,-54,34,-52);g.quadraticCurveTo(22,-44,30,-28);g.lineTo(-30,-28);g.quadraticCurveTo(-20,-44,-36,-52);g.lineTo(-58,-54)});f(g,'#6f929a',()=>g.rect(-58,-76,112,7));
+  estrella(g,0,-90,20,.9,{glow:.7,sx:1+st.sq*.22,sy:1-st.sq*.26,rot:Math.sin(sec)*.05});
+  part(g,o.dt);g.restore();
+  const cv=document.getElementById('anillo');if(cv&&o.mode==='extra'){const x=cv.getContext('2d');x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,280,280);const p=tocando?.p||st.muestra;if(p)cielo(x,p,140,140,.86,{t:tocando?Core.heard()-tocando.t0:0})}
+}
+function part(g,d){for(let i=st.fx.length-1;i>=0;i--){const q=st.fx[i];q.v-=d;const k=Math.max(0,q.v/q.m);
+  if(q.a){const e=1-k*k*k,X=q.x+(q.a[0]-q.x)*e,Y=q.y+(q.a[1]-q.y)*e-Math.sin(e*Math.PI)*26;E(g,'#fff3d6',X,Y,5,5);E(g,q.c,X,Y,3,3)}
+  else if(q.txt){g.globalAlpha=Math.min(1,k*2.2);g.font=`400 ${q.z}px "Dela Gothic One",Impact,sans-serif`;g.textAlign='center';g.lineWidth=8;g.lineJoin='round';g.strokeStyle='#0b2f3a';g.strokeText(q.txt,q.x,q.y-(1-k)*34);g.fillStyle=q.c;g.fillText(q.txt,q.x,q.y-(1-k)*34);g.globalAlpha=1}
+  else{q.vy+=640*d;q.x+=q.vx*d;q.y+=q.vy*d;l(g,q.c,q.r,()=>{g.moveTo(q.x,q.y);g.lineTo(q.x-q.vx*.028,q.y-q.vy*.028)})}
+  if(q.v<=0)st.fx.splice(i,1)}}
+const chispas=n=>{for(let i=0;i<n;i++)st.fx.push({x:(Math.random()-.5)*20,y:-84,vx:(Math.random()-.5)*420,vy:-100-Math.random()*240,r:2+Math.random()*2.4,c:i%3?'#ffcf6b':'#fff3d6',v:.42,m:.42})};
+const di=(txt,x,y,z,c='#ffeedd',v=.65)=>st.fx.push({txt,x,y,z,c,v,m:v});
+const vuela=(r,i,q)=>{const c=r.M.capas[i],a=q/c.g*2*Math.PI-Math.PI/2,R=RA(i,r.n);st.fx.push({x:0,y:-90,a:[Math.cos(a)*R,CY+Math.sin(a)*R],c:C_[i%8],v:.3,m:.3})};
+/* tocar una canción ya forjada, en bucle */
+let tocando=null;
+/* Mi cielo. Lo último que borraste se puede deshacer mientras el panel siga abierto */
+let ida=null;
+const titulo=q=>MAQ.find(m=>m.id===q.id).name, estrellas=q=>{const [x,o]=cuenta(q.on);return `${x+o} estrellas${o?`, ${o} ${o===1?'tuya':'tuyas'}`:''}`};
+function pinta(el){
+  const Q=lista(),F=Q.map((q,i)=>`<li><button data-i="${i}"><b>${titulo(q)}</b> <span>${estrellas(q)}</span></button><button class="x" data-x="${i}" aria-label="Borrar ${titulo(q)}, ${estrellas(q)}">Borrar</button></li>`);
+  st.muestra=Q[0]?pieza(Q[0]):null;if(ida)F.splice(ida.i,0,`<li class="ida"><span role="status">Borraste ${titulo(ida.q)}, ${estrellas(ida.q)}.</span><button class="x" data-u>Deshacer</button></li>`);
+  el.innerHTML=F.length?`<p>Aquí viven las canciones que has forjado, con todo y sus huecos. Toca una para oírla.</p>${Q.length?'<canvas id="anillo" width="560" height="560" aria-label="Estrellas de la canción que suena"></canvas>':''}<ul>${F.join('')}</ul>`:'<p>Todavía no hay canciones. Termina una máquina o compón en el Taller libre, y aquí se quedarán girando.</p>';
+}
+function para(){if(tocando){clearInterval(tocando.id);tocando=null}}
+function toca(p){
+  para();const ac=Core.ac,T={p,t0:ac.currentTime+.12,k:0};const evs=[];for(let v=0;v<2;v++)p.M.capas.forEach((c,i)=>{for(let s=0;s<c.g;s++)if(p.on[i][s]!=='.')evs.push([(v+s/c.g)*p.vu,z=>suena(z,p.M,c,s,v,.9,p.on[i][s]==='o')])});for(let v=0;v<4;v++)evs.push([v*p.vu/2,z=>p.M.pr[v].forEach(q=>Core.muestra(z,'fondo',60+((q+p.M.ton-60)%12+12)%12,.12))]);
+  evs.sort((a,b)=>a[0]-b[0]);let n=0,w=0;const paso=()=>{while(1){const e=evs[n],t=T.t0+w*2*p.vu+e[0];if(t>ac.currentTime+.2)break;if(t>ac.currentTime-.05)e[1](Math.max(t,ac.currentTime));if(++n>=evs.length){n=0;w++}}};T.id=setInterval(paso,40);tocando=T;paso();
+}
+const cuenta=on=>{let x=0,o=0;for(const c of on)for(const q of c){if(q==='x')x++;if(q==='o')o++}return [x,o]};
+const enFase=(t,r)=>r.fase.findLast(q=>q.t<=t+.06)||r.fase[0];
+const G={
+  id:'yunque',name:'Yunque y Chispa',night:'6,22,30',floor:.72,bank:{song:'muestras.mp3',data:BANCO},
+  text:{scene:'Escena: una danta y una cacomixtle forjan estrellas que giran en el cielo y suenan como una caja de música',intro:'No hay canción hasta que la forjas. Repite los golpes de Yunque: cada acierto se vuelve una estrella que sigue sonando.',
+    dark:'Eclipse',learn:'Aprende el oficio',quit:'Apagar la forja',other:'Elegir otra máquina',guide:'Mostrar los nombres y avisos de cada vuelta',
+    learnp:'Cada capa tiene tres vueltas: Yunque la muestra, tú la repites y luego viene tu turno libre. Practica por partes.',learnend:'En la vuelta libre no hay errores: tapa huecos o agrega hasta cuatro estrellas tuyas.',
+    ranks:['¡Máquina perfecta!','Relojería fina','Suena… con carácter','Le faltan tornillos'],count:(a,b)=>b?`Forjaste ${a} de ${b} estrellas a la primera.`:'Esta la compusiste tú.',help:'Tu canción ya está guardada en Mi cielo.',burnt:()=>'',endless:n=>n,over:''},
+  levels:MAQ,
+  lessons:[{name:'Una capa',desc:'Escucha una vuelta y repítela en la siguiente',capas:[capa('Bombo','bombo','x...x...x...x...',0,0,.75)]},{name:'Entre golpes',desc:'Lo mismo, pero a contratiempo sobre el bombo',capas:[capa('Bombo','bombo','x...x...x...x...',0,0,.75),capa('Platillo','plat','..x...x...x...x.',0,0,.5)]},{name:'Tresillos',desc:'Tres golpes por cada tiempo del bombo',capas:[capa('Bombo','bombo','x...x...x...x...',0,0,.75),capa('Campanitas','kal','x..xxxx..xxxx..xxxx..xxx',[0,1,2,3],65,.55)]},{name:'Tus estrellas',desc:'Una capa facilita y mucho espacio para inventar',capas:[capa('Bajo','bajo','x.......x.......',[0,0],36,.7),capa('Campanitas','kal','x...............',[0,1,2,3],65,.6)]}].map(q=>({...q,bpm:96,ton:65,pr:[I,vi,IV,V_],sky:MAQ[0].sky})),
+  cast:[{name:'Yunque',desc:'Danta, herrera mayor. Muestra cada vuelta una sola vez y no la repite.',draw(g,t){g.scale(.82,.82);g.translate(-22,4);const q=t%1.1;yunque(g,t,{lift:Math.sin(Math.PI*Math.min(1,q/.9))**.75,habla:t%4>2.9?Math.abs(Math.sin(t*9)):0})}},
+    {name:'Chispa',desc:'Cacomixtle, aprendiz. Lo que ella golpea se queda en el cielo. Cuando falla, se le esponja la cola.',draw(g,t){g.scale(1.02,1.02);g.translate(-2,4);const q=t%4;chispa(g,t,{lift:q<2.6?.62*Math.min(1,(t%.55)/.2):.6,mood:q<2.6?1:q<3.4?-1:0,cola:q>2.6?Math.max(0,1-(q-2.6)*.8):0})}},
+    {name:'Las estrellas',desc:'Salen del yunque y se cuelgan donde les toca sonar. Las blancas son las que inventas tú.',draw(g,t){const p=Math.min(1,(t%5)/2.6);estrella(g,-46,-62,38,p,{glow:.8});estrella(g,46,-66,36,1,{cold:1,cara:1,glow:.7,dent:[0,.9,0,.7,0],rot:Math.sin(t)*.08})}}],
+  panel:{name:'Mi cielo',open(el){ida=null;pinta(el);
+    el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+      if(b.dataset.x!==undefined){const L=lista(),i=+b.dataset.x;ida={i,q:L.splice(i,1)[0]};Core.save('cielo',L);para();pinta(el);el.querySelector('[data-u]').focus();return}
+      if(b.dataset.u!==undefined){const L=lista(),i=ida.i;L.splice(i,0,ida.q);Core.save('cielo',L);ida=null;pinta(el);el.querySelector(`[data-i="${i}"]`).focus();return}
+      const on=b.classList.contains('on');for(const x of el.querySelectorAll('.on'))x.classList.remove('on');if(on){para();return}b.classList.add('on');const p=pieza(lista()[+b.dataset.i]);Core.audio().then(()=>Core.fetchBank(()=>{Core.newBus();toca(p)}))}}},
+  build,draw,shade:()=>0,
+  reset(r){st.fx.length=0;st.until=0;para()},onLeave:para,
+  onTap(){st.golpe=1},
+  free(t,r){
+    if(r.notes.some(n=>!n.s&&Math.abs(n.t-t)<.16))return false;const F=enFase(t,r),M=r.M,taller=M.libre&&F.q>0&&F.q<3;if(F.q===1&&!M.libre)return false;
+    const T=Core.ac.currentTime,v=Math.max(0,Math.floor(t/r.vu+.02));if(F.q===0){S.tos(T);return true}
+    const i=F.q===3?r.n-1:F.i,c=M.capas[i],q=((Math.round((t-F.t)/r.vu*c.g)%c.g)+c.g)%c.g;st.vq=8;st.mood=1;st.until=now()+240;chispas(5);
+    if(F.q===3){suena(T,M,c,q,v,.6,true);return true}
+    if(r.on[i][q]!=='.'){suena(T,M,c,q,v,.6,r.on[i][q]==='o');return true}
+    if(c.pat[q]==='x'){r.on[i][q]='x';suena(T,M,c,q,v,1);vuela(r,i,q);di('¡Hueco tapado!',0,-150,19,'#8fd6c9');return true}
+    if(!taller&&r.usadas[i]>=LIBRES){suena(T,M,c,q,v,.5,true);if(r.usadas[i]===LIBRES){r.usadas[i]++;di('Ya no caben más',0,-150,17)}return true}
+    r.on[i][q]='o';r.usadas[i]++;suena(T,M,c,q,v,1,true);vuela(r,i,q);if(!taller)di('+ tuya',0,-150,18,'#ffd36b');return true},
+  onHit(a,q,why){const n=a[0],r=Core.run;r.on[n.i][n.slot]='x';suena(Core.ac.currentTime,r.M,r.M.capas[n.i],n.slot,n.v,q===2?1.15:.9);st.golpe=1;st.vq=9;st.mood=1;st.until=now()+280;chispas(q===2?11:5);vuela(r,n.i,n.slot);if(why)di(why,104,-182,17);
+    const c=r.notes.filter(m=>m.i===n.i);if(c.every(m=>m.s===1))di('¡Capa perfecta!',0,-150,24,'#ffcf6b',.9)},
+  onMiss(n,why){S.hueco(Core.ac.currentTime);st.cola=1;st.mood=-1;st.until=now()+420;if(why)di(why,104,-182,18,'#ffb9a0')},
+  onStray(){S.tos(Core.ac.currentTime);st.cola=Math.max(st.cola,.5)},onBurn(){},
+  onDone(r,all,$){const [x,o]=cuenta(r.on),L=lista();let guardada=false;if(x+o){L.unshift({id:r.M.id,on:r.on.map(q=>q.join(''))});guardada=Core.save('cielo',L)}
+    if(r.M.libre){$('rank').textContent=x+o?'¡Canción nueva!':'Puro silencio';$('line').textContent=x+o?`Tu canción tiene ${o} estrellas. Se está oyendo ahora mismo.`:'También es una decisión artística.'}else $('line').textContent+=` En total suena con ${x+o} estrellas${o?`, ${o} ${o===1?'tuya':'tuyas'}`:''}.`;
+    $('tip').textContent=!(x+o)?'':guardada?'Quedó guardada en Mi cielo.':'No se pudo guardar: este navegador no dejó guardar datos. Escúchala aquí antes de salir.';toca({M:r.M,on:r.on,vu:r.vu})},
+  tick:mover,
+  eyes(g,V,o){const s=VE.s||1,x=o.still?0:114,y=o.still?-150:-96,m=now()<st.until?st.mood:0;g.save();g.translate(VE.cx||V.W/2,V.floor);g.scale(s,s);for(const e of[-1,1]){if(m>0)l(g,'#fff',4,()=>g.arc(x+e*14,y+2,6,Math.PI+.2,-.2));else if(m<0)l(g,'#fff',4,()=>{g.moveTo(x+e*14-e*5,y-5);g.lineTo(x+e*14+e*4,y);g.lineTo(x+e*14-e*5,y+5)});else{E(g,'#fff',x+e*14,y,7,7.5);E(g,'#06161e',x+e*14-(o.still?0:2),y+1,4,4.8)}}if(o.still)part(g,o.dt);else{E(g,'#fff',-72,-146,7,7);E(g,'#06161e',-70,-145,4,4.4)}g.restore()},
+  over(g,V,o){const r=o.run;if(!r||!['play','pause'].includes(o.mode)||!Core.set.guide)return;const t=o.now,F=r.fase.findLast(q=>q.t<=t)||r.fase[0],c=r.M.capas[F.i],u=(t-F.t)/r.vu,L=r.M.libre;if(o.pit){if(t<r.vu*.8)letra(g,V,'Solo escucha','');return}
+    const nx=r.fase[r.fase.indexOf(F)+1],cta=u>.87&&nx;
+    const a=F.q===3?'¡Gran vuelta!':L?(F.q===0?c.n:'Graba lo que quieras'):F.q===0?c.n:F.q===1?'¡Te toca!':'Vuelta libre';
+    const b=cta?(nx.q===1?(L?'¡Ya!':'¡Te toca!'):nx.q===2&&!L?'¡Libre!':nx.q===0?'Escucha…':''):F.q===3?'Todo lo que forjaste':L?(F.q===0?'Capa nueva. Empieza en la siguiente vuelta':`${r.on[F.i].filter(q=>q!=='.').length} estrellas en esta capa`):F.q===0?'Yunque la muestra':F.q===1?'Repite la vuelta':`Tapa huecos o agrega ${Math.max(0,LIBRES-r.usadas[F.i])} tuyas`;letra(g,V,a,b)}
+};
+function letra(g,V,a,b){const z=Math.min(27,V.W*.058),y=V.floor+(V.H-V.floor)*.55;g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';for(const [x,fo,h,w] of[[a,`400 ${z}px "Dela Gothic One",Impact,sans-serif`,y,8],[b,`600 ${z*.72}px Outfit,sans-serif`,y+z*1.25,6]]){if(!x)continue;g.font=fo;g.lineWidth=w;g.strokeStyle='#0b2f3a';g.strokeText(x,V.W/2,h);g.fillStyle='#ffeedd';g.fillText(x,V.W/2,h)}}
+/*hook*/
+Core.start(G);
+}
+</script>
+</body>
+</html>

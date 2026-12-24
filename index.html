@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<title>De oído</title>
+<meta name="description" content="De oído es el menú de seis juegos de ritmo que se pueden jugar con los ojos cerrados: ¿A qué piso?, Contragotas, Turno de tlacuache, Mano a mano, Paso a pasito y Yunque y Chispa. Desde aquí se abre cada juego, se ve qué niveles ya se jugaron y con qué récord, y la sincronía del toque se comparte entre todos. Cada tarjeta muestra a los personajes de su juego.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Baloo+2:wght@800&family=Dela+Gothic+One&family=Grandstander:wght@900&family=Outfit:wght@400;600&family=Sansita+Swashed:wght@900&family=Titan+One&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#21142f);--ink:light-dark(#2a1838,#fff6ea);--soft:light-dark(#6b5a78,#c9b8d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{height:100%}
+body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:400 17px/1.4 Outfit,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+main{max-width:1180px;margin:auto;padding:clamp(18px,3.4vh,40px) 16px 28px}
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:4px 28px;margin-bottom:18px}
+h1{font:400 clamp(46px,8vw,72px)/1 "Bagel Fat One","Trebuchet MS",sans-serif}
+header p{max-width:25em;color:var(--soft);padding-bottom:5px}
+</style>
+</head>
+<body>
+<style>
+#juegos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#juegos button{display:flex;flex-direction:column;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--c);color:var(--t);font:inherit;text-align:start;cursor:pointer;transition:transform .16s}
+#juegos button:hover{transform:translateY(-5px)}#juegos button:active{transform:none}
+#juegos button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+#juegos picture{display:block;width:100%;order:-1}#juegos img{display:block;width:100%;height:clamp(196px,27vh,250px);object-fit:cover;object-position:50% var(--g,50%)}
+#juegos div{padding:12px 16px 14px;flex:1;width:100%}
+#juegos h2{line-height:1.05;font-weight:400}
+#juegos p{font-size:15px;margin-top:4px;line-height:1.3}
+#juegos ol{list-style:none;display:flex;gap:6px;margin:10px 0 0;padding:0;align-items:center}
+#juegos li{width:13px;height:13px;border-radius:50%;border:2.5px solid currentColor;flex:none}#juegos li.si{background:currentColor}
+#juegos small{font-size:14px;font-weight:600;margin-inline-start:4px}
+#nota{color:var(--soft);margin-top:18px;font-size:16px}
+@media(max-width:999px){#juegos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#juegos img{height:clamp(116px,19vh,190px);object-position:50% var(--y,50%)}}
+@media(max-width:480px){#juegos{gap:10px}#juegos button{border-radius:18px}#juegos div{padding:10px 12px 12px}#juegos p{font-size:14px}#juegos li{width:11px;height:11px}#juegos ol{gap:4px;flex-wrap:wrap}#juegos small{display:none}}
+#marco{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1d1740;z-index:5}
+</style>
+<main id="menu">
+  <header><h1>De oído</h1><p>Seis juegos de ritmo que se pueden jugar con los ojos cerrados.</p></header>
+  <div id="juegos"></div>
+  <p id="nota">Cada punto es un nivel y se llena cuando ya tienes récord. Si ajustas el volumen o la sincronía en un juego, el cambio vale para todos.</p>
+</main>
+<script>
+{
+/* pre es el prefijo con que cada juego guarda sus datos en este navegador; los niveles van en el orden de su menú */
+const J=[
+ {id:'piso',pre:'piso',n:'¿A qué piso?',f:'400 clamp(21px,2.9vw,30px) "Titan One","Trebuchet MS",sans-serif',d:'Cada huésped canta su orden. Toca, sostén o desliza.',c:'#ff8bad',t:'#1b1233',img:'piso',alt:'Una pingüina botones, una morsa, un flamenco, una rana, un loro y tres ratones en una gabardina, apretados en un elevador',y:'78%',g:'70%',niv:['checkin','desayuno','gala','trabado','cien']},
+ {id:'tlacuache',pre:'tlacuache',n:'Turno de tlacuache',f:'900 clamp(24px,3.4vw,32px) "Sansita Swashed",Georgia,serif',d:'Atrapa lo que lanza el sapo. Cada cosa suena y tarda distinto.',c:'#c93324',t:'#fff3d9',img:'tl',alt:'Un sapo cocinero y una tlacuacha colgada de la cola en un puesto de comida',y:'30%',g:'88%',niv:['dos','hora','apagon','tianguis','quincena','turno']},
+ {id:'contragotas',pre:'dripshift',n:'Contragotas',f:'900 clamp(21px,2.9vw,29px) Grandstander,sans-serif',d:'Gotas a tiempo y a contratiempo.',c:'#24348c',t:'#fff',img:'contra',alt:'Un caracol con una cacerola en la cabeza atrapa gotas en un ático',y:'46%',niv:['drizzle','downpour','squall','cumbia','hipo','bells','tromba','diluvio','night']},
+ {id:'mano',pre:'mano',n:'Mano a mano',f:'400 clamp(23px,3.1vw,32px) Anton,Impact,sans-serif',d:'Dos manos: copia igualito cada golpe.',c:'#ffc71f',t:'#1d1740',img:'mano',alt:'Un armadillo y una cuya con máscaras de lucha libre en un ring',y:'32%',niv:['uno','dos','tres','mascara','campal','limite']},
+ {id:'pasito',pre:'pasito',n:'Paso a pasito',f:'800 clamp(22px,3vw,31px) "Baloo 2",sans-serif',d:'Camina en cinco, en siete y en trece.',c:'#3f7d4e',t:'#fffaf0',img:'pasito',alt:'Un ñandú de patas largas y su pollita caminan juntos',y:'22%',g:'45%',niv:['pasto','arroyo','salina','leguas','mundo']},
+ {id:'yunque',pre:'yunque',n:'Yunque y Chispa',f:'400 clamp(18px,2.4vw,25px) "Dela Gothic One",sans-serif',d:'No hay canción hasta que la forjas.',c:'#0f4753',t:'#ffeedd',img:'yunque',alt:'Una danta herrera y una cacomixtle bajo un cielo giratorio de estrellas',y:'78%',niv:['nana','engranes','reloj','imposible','final']}];
+const $=i=>document.getElementById(i), lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let marco=null,abierto=null,antes={};
+function pinta(){
+  $('juegos').innerHTML=J.map(j=>{const b=lee(j.pre+'.best',{}),ya=j.niv.map(q=>b[q]||b[q+'-dark']),k=ya.filter(Boolean).length;
+    return `<button data-id="${j.id}" style="--c:${j.c};--t:${j.t};--y:${j.y};--g:${j.g||j.y}"><div><h2 style='font:${j.f};line-height:1.05'>${j.n}</h2><p>${j.d}</p><ol aria-label="${k} de ${j.niv.length} niveles con récord">${ya.map(q=>`<li${q?' class="si"':''}></li>`).join('')}<small>${k?`${k} de ${j.niv.length}`:'Sin jugar'}</small></ol></div><picture><img src="portadas/${j.img}.jpg" alt="${j.alt}"></picture></button>`}).join('');
+}
+/* un solo ajuste de volumen y sincronía para todos: al salir de un juego, lo que cambió se copia a los demás */
+const AJ=['vol','lag'];
+function abre(id){
+  const j=J.find(q=>q.id===id);if(!j||abierto===id)return;cierra(true);abierto=id;antes=Object.fromEntries(AJ.map(k=>[k,lee(j.pre+'.'+k,null)]));
+  marco=document.createElement('iframe');marco.id='marco';marco.title=j.n;marco.allow='autoplay; fullscreen';marco.src=id+'/index.html#dentro';marco.onload=()=>{try{marco.contentWindow.focus()}catch{}};
+  $('menu').hidden=true;document.body.append(marco);document.title=j.n;
+}
+function cierra(callado){
+  if(marco){const j=J.find(q=>q.id===abierto);for(const k of AJ){const v=lee(j.pre+'.'+k,null);if(v!==null&&v!==antes[k])for(const o of J)pon(o.pre+'.'+k,v)}marco.remove();marco=null}
+  const id=abierto;abierto=null;$('menu').hidden=false;document.title='De oído';pinta();if(!callado&&id)document.querySelector(`[data-id="${id}"]`)?.focus();
+}
+/* la dirección recuerda el juego abierto, así que el botón Atrás del navegador también regresa al menú */
+const ruta=()=>{const id=location.hash.slice(1);J.some(q=>q.id===id)?abre(id):abierto&&cierra()};
+const ve=id=>{try{location.hash=id}catch{}ruta();if(id&&abierto!==id)abre(id);if(!id&&abierto)cierra()};
+$('juegos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ve(b.dataset.id)});
+/* el ajuste se comparte en cuanto cambia, aunque cierres la página dentro del juego */
+addEventListener('storage',e=>{const j=J.find(q=>q.id===abierto),k=j&&AJ.find(k=>e.key===j.pre+'.'+k),v=k&&lee(e.key,null);if(k&&v!==null)for(const o of J)if(o!==j)pon(o.pre+'.'+k,v)});
+addEventListener('hashchange',ruta);
+addEventListener('message',e=>{if(marco&&e.source===marco.contentWindow&&e.data==='hub:volver')ve('')});
+pinta();ruta();
+}
+</script>
+</body>
+</html>
