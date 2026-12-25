@@ -104,18 +104,27 @@ function azar(j){
   return out;
 }
 function build(L){
-  const ev=[],notes=[],el=[],frases=[],secs=[];let bpm,sec;
+  const ev=[],notes=[],el=[],frases=[],secs=[],T=[],sinfin=!!L.endless,D=L.data;let bpm,sec,t=0;
   if(L.lesson){const b=L.map.reduce((a,x)=>Math.max(a,x[0]+x[1]*2),0)/4;bpm=Array(b+1).fill(L.bpm||100);sec=[{n:L.name,bars:b,r:L.map}];band(ev,b+1,60/(L.bpm||100),41,L.tri)}
-  else{bpm=L.data.bpm;sec=L.endless?Array.from({length:14},(_,j)=>({n:`Minuto ${j+1}`,bars:8,r:azar(j)})):L.data.chart}
-  let t=0;const T=bpm.map(b=>{const x=t;t+=240/b;return x}),at=x=>{const i=Math.min(bpm.length-1,Math.floor(x/4+1e-6));return T[i]+(x-i*4)*60/bpm[i]};
+  else if(sinfin){bpm=[D.bpm[0],D.bpm[1]];sec=[]}else{bpm=D.bpm;sec=D.chart}
+  for(const b of bpm){T.push(t);t+=240/b}
+  const at=x=>{const i=Math.min(bpm.length-1,Math.floor(x/4+1e-6));return T[i]+(x-i*4)*60/bpm[i]};
   let b0=L.lesson?0:2;if(!L.lesson)ev.push({t:.02,f:S.campana});
-  sec.forEach((s,j)=>{secs.push({t:T[b0],n:s.n,o:s.o||0});
+  const pon=s=>{secs.push({t:T[b0],n:s.n,o:s.o||0});
     s.r.forEach(([x,b,w,ch],k)=>{const st=b0*4+x,g=b/w.length,yo=st+b,auto=L.lesson&&k<1,F={t:at(st),va:at(st+b-.5),t2:at(yo),fin:at(yo+b),b,g,w,ch,N:[]};frases.push(F);
       [...w].forEach((c,q)=>{if(c==='.')return;const h=at(st+q*g),m=at(yo+q*g);
         ev.push({t:h,f:{P:S.pum,L:S.plas,Z:S.zas}[c]});
         for(const [l,ok] of[[0,c!=='L'],[1,c!=='P']])if(ok){el.push({t:h,lane:l,z:c==='Z'});const n={t:m,lane:l,z:c==='Z',s:0,auto,group:c==='Z'?'Los dos':l?'Palmada':'Pisotón',F};notes.push(n);F.N.push(n)}});
       ev.push({t:F.t,f:z=>duck(z-.03,.27)},{t:F.va,f:S.va},{t:F.fin,f:z=>duck(z,.5)})});
-    b0+=s.bars});
+    b0+=s.bars};
+  if(sinfin){
+    /* las 14 partes en orden y después las rápidas, revueltas y en otros tonos */
+    let j=0;const r={notes,ev,el,frases,secs,bpm,T,len:t,tail:.8,poda:['el','frases']},P=14,B=Array.from({length:P},(_,i)=>i>7?D.bpm[2+i*8]:0),Z=x=>D.bpm.slice(0,x).reduce((a,b)=>a+240/b,0);
+    ev.push({t:0,justo:1,f:z=>Core.corte(z,L.buf,L.lead,Z(2))});
+    r.mas=()=>{const [p,k]=j<P?[j,0]:Core.otra(r,B,150,176),rit=2**(k/12),b=2+p*8;r.ult=p;ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+Z(b),8*240/D.bpm[b]/rit,rit)});
+      for(let i=0;i<8;i++){bpm.push(D.bpm[b+i]*rit);T.push(t);t+=240/bpm.at(-1)}pon({n:`Asalto ${j+1}`,bars:8,r:azar(j)});j++;el.sort((a,b)=>a.t-b.t);frases.sort((a,b)=>a.t-b.t);r.len=t};
+    return r}
+  sec.forEach(pon);
   el.sort((a,b)=>a.t-b.t);ev.push({t:at(b0*4),f:S.campana});
   return {notes,ev,el,frases,secs,bpm,T,len:L.lesson?at(b0*4):t,tail:L.song?.8:.3};
 }
@@ -235,8 +244,8 @@ const G={
   text:{scene:'Escena: en un ring de lucha, un armadillo enmascarado y una cuya chiquita se retan con pisotones y palmadas',intro:'El Blindado te reta con pisotones y palmadas. Cuando el réferi grite ¡va!, haz exactamente lo mismo. Izquierda pisa, derecha aplaude.',teclas:'Teclado: F pisa y J aplaude, o cualquier tecla de cada lado. Esc pausa.',
     dark:'A oscuras',learn:'Entrenamiento',quit:'Bajarse del ring',other:'Elegir otra lucha',guide:'Mostrar la cinta que te trae los golpes',
     learnp:'La primera la hace Centella para que la oigas. Después te toca. En el teclado, la mitad izquierda pisa y la derecha aplaude; F y J son buen lugar para empezar.',learnend:'Copia siempre desde el principio de la frase, justo en el tiempo que sigue al ¡va!',
-    ranks:['¡Máscara invicta!','Campeona de la arena','Aguantó las tres caídas','La mandaron a la lona'],endless:n=>`${n} golpes copiados`,over:'El público pidió la salida.',count:(a,b)=>`Copiaste ${a} de ${b} golpes.`,help:'Primero oye la frase completa y luego repítela. En Entrenamiento puedes practicar cada truco.',burnt:()=>''},
-  levels:[['uno','Primera caída','Frases cortas','100 a 108 bpm',PAP,INK,'Fácil'],['dos','Segunda caída','Los dos a la vez','122 a 134 bpm','#fff',INK,'Media'],['tres','Tercera caída','Tresillos y cadenas','104 a 140 bpm',RED,'#fff','Difícil'],['mascara','Máscara contra cabellera','Todo y a oscuras','116 a 160 bpm',INK,'#ffc71f','Muy difícil'],['campal','Lucha campal','Frases larguísimas y sin respiro','112 a 170 bpm','#7a1524','#ffc71f','Imposible'],['limite','Sin límite de tiempo','Sin fin y siempre distinta','Desde 96 bpm',BLU,'#fff']].map(([id,name,note,sub,color,ink,niv])=>({id,name,note,niv,sub,color,ink,song:id+'.mp3',data:DATA[id],endless:id==='limite'})),
+    ranks:['¡Máscara invicta!','Campeona de la arena','Aguantó las tres caídas','La mandaron a la lona'],endless:n=>n===1?'1 golpe copiado':`${n} golpes copiados`,over:'El público pidió la salida.',count:(a,b)=>`Copiaste ${a} de ${b} golpes.`,help:'Primero oye la frase completa y luego repítela. En Entrenamiento puedes practicar cada truco.',burnt:()=>''},
+  levels:[['uno','Primera caída','Frases cortas','100 a 108 bpm',PAP,INK,'Fácil'],['dos','Segunda caída','Los dos a la vez','122 a 134 bpm','#fff',INK,'Media'],['tres','Tercera caída','Tresillos y cadenas','104 a 140 bpm',RED,'#fff','Difícil'],['mascara','Máscara contra cabellera','Todo y a oscuras','116 a 160 bpm',INK,'#ffc71f','Muy difícil'],['campal','Lucha campal','Frases larguísimas y sin respiro','112 a 170 bpm','#7a1524','#ffc71f','Imposible'],['limite','Sin límite de tiempo','Siempre distinta, desde 96 bpm','Sin fin',BLU,'#fff']].map(([id,name,note,sub,color,ink,niv])=>({id,name,note,niv,sub,color,ink,song:id+'.mp3',data:DATA[id],endless:id==='limite'})),
   lessons:[['Pisotón','Grave. Mitad izquierda','P...P...',4],['Palmada','Aguda. Mitad derecha','L...L...',4],['Alternar','Grave y agudo, uno tras otro','P.L.PPL.',4],['Los dos','Un ¡clang! de lámina. Las dos manos a la vez','P.L.Z...',4],['Frase larga','Dos compases completos de memoria','P...L...P.P.L...',8],['Cadena','No te espera: copia una frase mientras oyes la siguiente','c',4]].map(([name,desc,w,b])=>({name,desc,map:w==='c'?[[0,4,'P...L...',true],[4,4,'P.P.L...',true],[8,4,'L.L.P...',true],[12,4,'P...L...',true],[16,4,'P.L.L...',true]]:Array.from({length:b===8?3:4},(_,k)=>[k*b*2,b,k%2&&b===4?(name==='Pisotón'?'P.P.P...':name==='Palmada'?'L.L.L...':name==='Alternar'?'L.P.LLP.':'PPL.Z...'):w,false])})),
   cast:[{name:'El Blindado',desc:'Armadillo rudo. Nadie le ha quitado la máscara porque nadie la alcanza.',draw(g,t){g.scale(.56,.56);g.translate(8,2);const q=t%2;blindado(g,t,{pi:q<.5?0:q<.62?(q-.5)/.12:0,pa:ram(q-1.2),mal:1})}},
     {name:'Centella',desc:'Cuya técnica. Mide veinte centímetros y no se raja con nadie.',draw(g,t){g.scale(1.08,1.08);g.translate(4,-2);const q=t%2;centella(g,t,{pi:ram(q-.6)*.9,pa:ram(q-1.3),mood:q>1.2?1:0})}},

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>¿A qué piso?</title>
-<meta name="description" content="¿A qué piso? es un juego de ritmo en el elevador de un hotel. Cada huésped canta su orden y cada orden se responde distinto y a tiempo: el flamenco pide pisos y se toca el botón, la morsa y la rana hacen mantener y soltar la palanca, los ratones piden cerrar la reja deslizando y el loro repite la orden anterior. Tiene cinco canciones, de fácil a imposible, práctica de cada orden y un modo a oscuras para jugar de oído. Se ve como caricatura de línea gruesa en rosa, menta y dorado.">
+<meta name="description" content="¿A qué piso? es un juego de ritmo en el elevador de un hotel. Cada huésped canta su orden y cada orden se responde distinto y a tiempo: el flamenco pide pisos y se toca el botón, la morsa y la rana hacen mantener y soltar la palanca, los ratones piden cerrar la reja deslizando y el loro repite la orden anterior. Tiene cinco canciones, de fácil a imposible, un modo sin fin, práctica de cada orden y un modo a oscuras para jugar de oído. Se ve como caricatura de línea gruesa en rosa, menta y dorado.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@500;700&family=Titan+One&display=swap">
 <style>
@@ -23,12 +23,12 @@ header{position:fixed;inset:0 0 auto;padding:clamp(6px,1.6vh,14px) 16px 11px;tex
 h1{font-size:clamp(40px,9.5vmin,78px);line-height:1.05;color:var(--blanco);-webkit-text-stroke:8px var(--ink);paint-order:stroke fill}
 header p{margin:5px auto 0;max-width:33em;font-size:19px}
 #menu{position:fixed;inset:auto 0 0;padding:14px 16px 16px;background:var(--menta);border-top:5px solid var(--ink)}#menu>div{max-width:980px;margin:auto}
-#levels{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#levels{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
 #levels button{position:relative;text-align:center;padding:25px 10px 12px;border-width:4px;border-radius:30px 30px 14px 14px;background:var(--c);color:var(--t);line-height:1.15}
 #levels button::before{content:"";position:absolute;top:8px;left:50%;width:13px;height:13px;margin-left:-6.5px;border:3.5px solid var(--ink);border-radius:50%;background:var(--menta)}
 #levels button:hover{background:color-mix(in srgb,var(--c) 86%,#fff)}#levels button:active{transform:translateY(3px)}#levels b{display:block;font-size:20px;line-height:1.1}#levels span{display:block;font-size:16px;margin-top:4px}
 #foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#foot button[aria-pressed=true]{background:var(--ink);color:#fff}
-@media(max-width:680px){#levels{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#levels button{grid-column:span 3;padding:7px 8px;border-radius:14px}#levels button::before{display:none}#levels button:last-child{grid-column:span 6}#levels b{font-size:18px}#foot button{padding:5px 12px}}
+@media(max-width:680px){#levels{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}#levels button{grid-column:span 3;padding:7px 8px;border-radius:14px}#levels button::before{display:none}#levels b{font-size:18px}#foot button{padding:5px 12px}}
 @media(max-height:560px){header p{display:none}#levels button{padding:7px 8px;border-radius:14px}#levels button::before{display:none}}
 #hud{position:fixed;inset:0 0 auto;padding:12px 14px;display:flex;gap:12px;align-items:center;pointer-events:none}#hud button{pointer-events:auto;padding:4px 16px}
 #bar{flex:1;height:16px;border:3px solid var(--ink);border-radius:9px;background:var(--blanco);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--mora)}#combo{font-size:20px;min-width:118px;text-align:end;color:#fff;-webkit-text-stroke:5px var(--ink);paint-order:stroke fill}
@@ -53,6 +53,8 @@ const RES={1:[[2,'b']],2:[[2,'b'],[3,'b']],3:[[2,'b'],[2.5,'b'],[3,'b']],4:[[2,'
 const NOM={1:'uno',2:'dos',3:'tres',4:'cuatro',b:'baja',A:'arriba',c:'cierra',T:'atico',m:'mismo'}, TXT={1:'¡Al uno!',2:'¡Al dos!',3:'¡Al tres!',4:'¡Al cuatro!',b:'¡Baja!',A:'¡Arriba!',c:'¡Cierra!',T:'¡Al ático!',m:'¡Lo mismo!'};
 const QUIEN={1:'fla',2:'fla',3:'fla',4:'fla',b:'mor',A:'mor',c:'rat',T:'ran',m:'lor'};
 const VOCES={"uno":[0.3045,1.005,0.03],"dos":[1.4395,1.03,0.03],"tres":[2.5995,0.76,-0.2379],"cuatro":[3.4895,1.11,0.03],"baja":[4.7295,1.1,0.071],"arriba":[5.9595,1.805,0.03],"cierra":[7.8945,1.26,0.232],"atico":[9.2845,1.94,0.03],"mismo":[11.3545,1.005,0.114]};
+/* Sin escalas: diez tramos de música y las nueve órdenes cantadas a cada velocidad */
+const ETERNO={"bpm":[108,108,108,108,108,108,108,108,116,116,116,116,116,116,116,116,124,124,124,124,124,124,124,124,132,132,132,132,132,132,132,132,140,140,140,140,140,140,140,140,148,148,148,148,148,148,148,148,156,156,156,156,156,156,156,156,164,164,164,164,164,164,164,164,172,172,172,172,172,172,172,172,180,180,180,180,180,180,180,180,180],"lad":"727681848872778184897276798488727681848872768184887277818489727679848872768184887276818488727679848872778184897276798488727681848872767984887277818489727679848872768184887277818489727679848872768184887276818488727781848972767984887276818488727681848872767984887277818489727679848872768184887276798488727781848972767984887276818488727781848972767984887276818488727681848872778184897276798488727681848872768184887276798488727781848972767984887276818488727679848872778184897276798488727681848872778184897276798488727681848872768184887277818489727679848872768184887276818488727679848872778184897276798488727681848872767984887277818489727679848872768184887277818489727679848872768184887276818488727781848972767984887276818488727681848872767984887277818489727679848872768184887276798488727781848972767984887276818488","size":3384909,"len":138.22,"secs":[["Lobby",108],["Pasillo",116],["Azotea",124],["Alberca",132],["Cocina",140],["Salón de baile",148],["Escalera",156],["Sótano",164],["Lavandería",172],["Cuarto de máquinas",180]],"voces":[{"uno":[0.3045,1.03,0.03],"dos":[1.3995,1.06,0.03],"tres":[2.5245,0.78,-0.2478],"cuatro":[3.3695,1.145,0.03],"baja":[4.5795,1.13,0.071],"arriba":[5.7744,1.865,0.03],"cierra":[7.7044,1.292,0.232],"atico":[9.0614,2.005,0.03],"mismo":[11.1314,1.035,0.114]},{"uno":[12.2314,0.965,0.03],"dos":[13.2613,0.995,0.03],"tres":[14.3213,0.735,-0.2286],"cuatro":[15.1213,1.07,0.03],"baja":[16.2563,1.06,0.071],"arriba":[17.3813,1.745,0.03],"cierra":[19.1913,1.222,0.232],"atico":[20.4782,1.87,0.03],"mismo":[22.4132,0.975,0.114]},{"uno":[23.4532,0.91,0.03],"dos":[24.4282,0.935,0.03],"tres":[25.4282,0.69,-0.2119],"cuatro":[26.1831,1.005,0.03],"baja":[27.2531,1.0,0.071],"arriba":[28.3181,1.635,0.03],"cierra":[30.0181,1.162,0.232],"atico":[31.2451,1.755,0.03],"mismo":[33.0651,0.92,0.114]},{"uno":[34.05,0.86,0.03],"dos":[34.975,0.885,0.03],"tres":[35.925,0.655,-0.1973],"cuatro":[36.645,0.95,0.03],"baja":[37.66,0.945,0.071],"arriba":[38.67,1.54,0.03],"cierra":[40.2749,1.11,0.232],"atico":[41.4499,1.655,0.03],"mismo":[43.1699,0.875,0.114]},{"uno":[44.1099,0.815,0.03],"dos":[44.9899,0.84,0.03],"tres":[45.8949,0.625,-0.1843],"cuatro":[46.5849,0.9,0.03],"baja":[47.5499,0.9,0.071],"arriba":[48.5149,1.46,0.03],"cierra":[50.0399,1.062,0.232],"atico":[51.1668,1.565,0.03],"mismo":[52.7968,0.835,0.114]},{"uno":[53.6968,0.775,0.03],"dos":[54.5368,0.795,0.03],"tres":[55.3968,0.595,-0.1727],"cuatro":[56.0568,0.86,0.03],"baja":[56.9818,0.86,0.071],"arriba":[57.9068,1.385,0.03],"cierra":[59.3568,1.02,0.232],"atico":[60.4417,1.485,0.03],"mismo":[61.9917,0.8,0.114]},{"uno":[62.8567,0.74,0.03],"dos":[63.6617,0.76,0.03],"tres":[64.4867,0.57,-0.1623],"cuatro":[65.1217,0.82,0.03],"baja":[66.0066,0.82,0.071],"arriba":[66.8916,1.32,0.03],"cierra":[68.2766,0.982,0.232],"atico":[69.3236,1.415,0.03],"mismo":[70.8036,0.77,0.114]},{"uno":[71.6385,0.71,0.03],"dos":[72.4135,0.73,0.03],"tres":[73.2085,0.545,-0.1529],"cuatro":[73.8185,0.785,0.03],"baja":[74.6684,0.785,0.071],"arriba":[75.5184,1.26,0.03],"cierra":[76.8434,0.95,0.232],"atico":[77.8584,1.35,0.03],"mismo":[79.2734,0.74,0.114]},{"uno":[80.0783,0.68,0.03],"dos":[80.8233,0.7,0.03],"tres":[81.5883,0.525,-0.1444],"cuatro":[82.1783,0.75,0.03],"baja":[82.9933,0.755,0.071],"arriba":[83.8133,1.205,0.03],"cierra":[85.0832,0.917,0.232],"atico":[86.0652,1.29,0.03],"mismo":[87.4202,0.71,0.114]},{"uno":[88.1951,0.655,0.03],"dos":[88.9151,0.67,0.03],"tres":[89.6501,0.505,-0.1367],"cuatro":[90.2201,0.72,0.03],"baja":[91.0051,0.73,0.071],"arriba":[91.8,1.155,0.03],"cierra":[93.02,0.892,0.232],"atico":[93.977,1.24,0.03],"mismo":[95.282,0.69,0.114]}],"vsize":1154552};
 const {osc,hiss,kit,hz,band,calm}=Core;
 let motor=null;
 const S={
@@ -71,20 +73,51 @@ const S={
 };
 /* '2+3+b': cada + encima la orden siguiente, que empieza dos tiempos antes */
 function lee(txt){let x=0;const o=[];for(const w of txt.split(' ')){const q=w.split('+');q.forEach((c,j)=>{if(c==='-'){x+=4;return}o.push([x,c]);x+=(c==='A'||c==='T'?8:4)-(j+1<q.length?2:0)})}return [o,x]}
+/* ocho compases de órdenes al azar. Las encimadas siempre cierran en la barra, el loro solo repite órdenes cortas y antes de la reja hay por lo menos un tiempo libre */
+function pide(j,ant){
+  const r=Math.random,pool=['12c','123cc','123cb','123cbA','1234cbAm','1234ccbATm'][Math.min(5,j)].replace(/$/,j>6?'34bm':''),encima=j<6?0:Math.min(.8,.3+.06*(j-6)),out=[];
+  let x=0,ult=ant&&!'AT'.includes(ant)?ant:null,previa='';
+  const corta=c=>!'AT'.includes(c),sirve=(c,sig)=>!(c==='m'&&!ult)&&c!==previa&&!(c==='m'&&previa==='m')&&(!sig||c!=='c');
+  const mete=(c,paso)=>{out.push([x,c]);x+=paso;previa=c;if(corta(c)){if(c!=='m')ult=c}else ult=null};
+  while(x<32){
+    const q=32-x;
+    if(r()<encima&&q>=8){
+      // una cadena: cada orden empieza dos tiempos antes de que termine la anterior
+      for(let vez=0;vez<40;vez++){const n=2+(r()*Math.min(6,2+(j-5)/2)|0),w=[];let a=ult,p=previa,t=0,ok=1,real=a;
+        for(let k=0;k<n&&ok;k++){const fin=k===n-1;let c=pool[r()*pool.length|0];if(c===p&&c!=='m'||c==='m'&&(!a||p==='m')||c==='c'&&!fin){ok=0;break}
+          if(c==='c'&&real==='4'){ok=0;break}w.push([t,c]);t+=(corta(c)?4:8)-(fin?0:2);p=c;if(c==='m')real=a;else{real=c;a=corta(c)?c:null}}
+        if(ok&&t%4===0&&t<=q&&n>1){for(const [y,c] of w){out.push([x+y,c]);previa=c;if(corta(c)){if(c!=='m')ult=c}else ult=null}x+=t;break}}
+      if(r()<.5)continue}
+    if(x>=32)break;let c;do c=pool[r()*pool.length|0];while(!sirve(c)||(!corta(c)&&32-x<8));mete(c,corta(c)?4:8)}
+  return [out,ult];
+}
 function build(L){
-  const ev=[],notes=[],O=[],secs=[];let bpm,sw=.5,lista,lad=null;
+  const ev=[],notes=[],O=[],secs=[],sinfin=!!L.endless,T=[];let bpm=[],sw=.5,lista=[],lad=null,t=0;
   if(L.lesson){const [o,n]=lee(L.map);bpm=Array(n/4+2).fill(112);lista=o.map(([x,c])=>[x+4,c]);band(ev,bpm.length-1,60/112,48)}
-  else{bpm=L.data.bpm;sw=L.data.sw;lista=L.data.O;lad=L.data.lad;let b=0;for(const [n,k,o] of L.data.parts){secs.push({b,n,o});b+=k}}
-  let t=0;const T=bpm.map(b=>{const x=t;t+=240/b;return x}),at=x=>{const i=Math.min(bpm.length-1,Math.floor(x/4+1e-6)),r=x-i*4,w=Math.floor(r+1e-6);let f=r-w;f=f<.5?f/.5*sw:sw+(f-.5)/.5*(1-sw);return T[i]+(w+f)*60/bpm[i]};
-  for(const s of secs)s.t=T[s.b];if(!L.lesson)secs.pop();
+  else if(!sinfin){bpm=L.data.bpm;sw=L.data.sw;lista=L.data.O;lad=L.data.lad;let b=0;for(const [n,k,o] of L.data.parts){secs.push({b,n,o});b+=k}}
+  for(const b of bpm){T.push(t);t+=240/b}
+  const at=x=>{const i=Math.min(bpm.length-1,Math.floor(x/4+1e-6)),r=x-i*4,w=Math.floor(r+1e-6);let f=r-w;f=f<.5?f/.5*sw:sw+(f-.5)/.5*(1-sw);return T[i]+(w+f)*60/bpm[i]};
+  for(const s of secs)s.t=T[s.b];if(!L.lesson&&!sinfin)secs.pop();
   let ant=null;
-  lista.forEach(([x,c],k)=>{
+  const pon=([x,c],k)=>{
     const r=c==='m'?ant:c;if(!'AT'.includes(r))ant=r;const auto=!!L.lesson&&k<(L.demo||1),F={k,c,r,h:QUIEN[c],t:at(x),syl:SIL[c].map(q=>at(x+q)),N:[],x,junto:lista[k+1]&&lista[k+1][0]-x<('AT'.includes(c)?8:4)||k&&x-lista[k-1][0]<('AT'.includes(lista[k-1][1])?8:4)};
     if(L.lesson)ev.push({t:Math.max(0,F.t-.3),f:()=>0},{t:F.t+(SIL[c][0]?at(x+SIL[c][0])-F.t:0)-.02,f:z=>S.orden(z+.02-(at(x+SIL[c][0])-F.t),c)});
     RES[r].forEach(([d,q,u],j)=>{const m=lad?+lad.substr(Math.floor((x+d)/4)*10+(j%5)*2,2):72+[0,4,7,12][j%4],n={t:at(x+d),lane:q==='r'?1:0,k:q,m,j,s:0,auto,F,group:{b:'Botón',h:'Palanca',r:'Reja'}[q]};notes.push(n);F.N.push(n);
       if(q==='h'){const z={t:at(x+u),lane:0,k:'u',up:1,m:m+5,j,s:0,auto,F,group:'Palanca'};n.par=z;n.sube=r!=='b';notes.push(z);F.N.push(z)}});
-    F.r0=F.N[0].t;F.fin=at(x+('AT'.includes(r)?8:4));O.push(F)});
+    F.r0=F.N[0].t;F.fin=at(x+('AT'.includes(r)?8:4));O.push(F)};
+  if(sinfin)return eterno();
+  lista.forEach(pon);
   return {notes,ev,O,secs,bpm,T,at,len:L.lesson?T[bpm.length-1]:t,tail:L.song?.9:.2};
+  function eterno(){
+    const D=L.data,B=D.secs.map((s,i)=>i>5?s[1]:0),TONO=[0,2,-1,3,0,2,-2,1,-1,0];let j=0,previa=null;lad='';
+    const r={notes,ev,O,secs,bpm,T,at,len:0,tail:.9,poda:['O']};
+    r.mas=()=>{const [p,k]=j<D.secs.length?[j,TONO[j]]:Core.otra(r,B,160,188),rit=2**(k/12),b0=bpm.length,z0=[...Array(p).keys()].reduce((a,q)=>a+8*240/D.secs[q][1],0),v=D.voces[p];r.ult=p;
+      secs.push({b:b0,n:`Piso ${(j+1)*10}`,o:j>5&&Math.random()<.2?'o':'',t});ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+z0,8*240/D.secs[p][1]/rit,rit)});
+      for(let i=0;i<8;i++){bpm.push(D.secs[p][1]*rit);T.push(t);t+=240/bpm.at(-1);for(let q=0;q<5;q++)lad+=+D.lad.substr((p*8+i)*10+q*2,2)+k}
+      const [o,u]=pide(j,previa);previa=u;/* los dos primeros compases son para agarrar el ritmo */lista=(j?o:o.filter(q=>q[0]>=8)).map(([x,c])=>[b0*4+x,c]);const n0=O.length;lista.forEach(pon);
+      for(const F of O.slice(n0)){const q=v[NOM[F.c]];ev.push({t:Math.max(0,F.t-q[2]/rit),justo:1,f:z=>Core.corte(z,L.voz.buf,L.voz.lead+q[0],q[1]/rit,rit,G.vozVol)},{t:F.t-.04,f:z=>Core.duck(z,.2)},{t:F.syl.at(-1),f:z=>{if(!O.some(X=>X!==F&&X.t-.05<=F.syl.at(-1)&&X.syl.at(-1)>F.syl.at(-1)+.02))Core.duck(z,.5)}})}
+      j++;r.len=t};
+    return r}
 }
 
 /* ---------- dibujo ---------- */
@@ -253,13 +286,13 @@ function draw(g,V,o){
    En las canciones encimadas hay dos a la vez: a la izquierda la que contestas, a la derecha la que va llegando. */
 const TINTE={fla:'#ff5d8f',mor:'#3f7bd9',rat:'#b07a12',ran:'#c42a6b',lor:'#e06a00'};
 function globos(g,r,t,hw){
-  const viv=r.O.filter(F=>t>=F.t-.02&&t<Math.max(F.fin-.12,F.N.at(-1).t+.14));if(!viv.length)return;const juntos=viv.some(F=>F.junto);
+  const viv=r.O.filter(F=>t>=F.t-.02&&t<Math.max(F.fin-.12,F.N.at(-1).t+(F.c==='m'?.42:.14)));if(!viv.length)return;const juntos=viv.some(F=>F.junto);
   viv.slice(-2).forEach((F,i,A)=>{const lado=!juntos?0:A.length>1?(i?1:-1):t>=F.r0-.12?-1:1,k=juntos?.74:1,nace=calm?1:Math.min(1,(t-F.t+.02)/.09),x=lado*Math.min(104,hw*.5),y=-398;g.save();g.translate(x,y);g.scale(k*(.7+.3*nace),k*(.7+.3*nace));
     g.font='400 31px "Titan One","Trebuchet MS",sans-serif';const w=Math.max(g.measureText(TXT[F.c]).width+40,150),p=GENTE[F.h].x-x,pu=()=>{g.moveTo(Math.max(-w/2+26,Math.min(w/2-26,p/k))-12,38);g.lineTo(Math.max(-w/2+10,Math.min(w/2-10,p/k)),64);g.lineTo(Math.max(-w/2+26,Math.min(w/2-26,p/k))+12,38)};
     t_(g,BLA,5,()=>g.roundRect(-w/2,-42,w,82,24));t_(g,BLA,5,pu);f(g,BLA,()=>g.rect(Math.max(-w/2+26,Math.min(w/2-26,p/k))-9,30,18,9));
     g.fillStyle=TINTE[F.h];g.textAlign='center';g.textBaseline='middle';g.fillText(TXT[F.c],0,-17);
-    // la respuesta. El loro no la dibuja: hay que acordarse
-    if(F.c==='m'&&t<F.r0-.02){g.fillStyle=INK;g.font='700 20px Signika,sans-serif';g.fillText('¿Cuál era?',0,18)}
+    // la respuesta. La del loro se dibuja hasta que la orden termina, porque hay que acordarse
+    if(F.c==='m'&&F.N.some(n=>!n.s)){g.fillStyle=INK;g.font='700 20px Signika,sans-serif';g.fillText('¿Cuál era?',0,18)}
     else{const N=F.N.filter(n=>!n.up),an=N.map(n=>n.k==='h'?(n.par.t-n.t)/(F.fin-F.t)*150+22:n.k==='r'?46:22),tot=an.reduce((a,b)=>a+b,0)+(N.length-1)*12;let X=-tot/2;
       N.forEach((n,j)=>{const a=an[j],z=n.s===1||n.s===0&&n.par?.s===1,c=n.s===2||n.par?.s===2?'#b8b0c4':n.s===1&&(!n.par||n.par.s===1)?'#2fae66':'#e9e2f2',e=n.s===1&&t-n.t<.12?3:0;
         if(n.k==='b')E(g,c,X+11,18,11+e,11+e,0,4);else if(n.k==='h'){t_(g,c,4,()=>g.roundRect(X,8,a,20,10));if(n.s===1&&n.par.s===0){const u=Math.min(1,(t-n.t)/(n.par.t-n.t));f(g,ORO,()=>g.roundRect(X+3,11,Math.max(12,(a-6)*u),14,7))}}
@@ -272,11 +305,11 @@ const ac=()=>Core.ac.currentTime, NIV=[['checkin','Check-in','Botón y reja','10
 const G={
   id:'piso',name:'¿A qué piso?',lanes:2,gestos:1,der:/^(Key[YUIOPHJKLNM]|Digit[67890]|Arrow\w+|Enter|Semicolon|Quote|BracketLeft|BracketRight|Comma|Period|Slash|Minus|Equal|Backslash)$/,songVol:.5,vozVol:.7,night:'20,9,36',floor:.86,
   bank:{song:'ordenes.mp3',data:{size:177050,m:Object.fromEntries(Object.entries(VOCES).map(([k,q])=>[k,[q[0],q[1],0]]))}},
-  text:{scene:'Escena: el elevador de un hotel, con un pingüino botones y huéspedes que cantan a qué piso van',intro:'Cada huésped canta su orden y tú respondes a tiempo: toca el botón, mantén y suelta la palanca, o desliza para cerrar la reja.',teclas:'Teclado: espacio es botón y palanca; una flecha o Enter cierra la reja. Esc pausa.',
+  text:{scene:'Escena: el elevador de un hotel, con Tomasa, una pingüina que trabaja de botones, y huéspedes que cantan a qué piso van',intro:'Cada huésped canta su orden y tú respondes a tiempo: toca el botón, mantén y suelta la palanca, o desliza para cerrar la reja.',teclas:'Teclado: espacio es botón y palanca; una flecha o Enter cierra la reja. Esc pausa.',
     dark:'A oscuras',learn:'Aprende las órdenes',quit:'Bajarse aquí',other:'Elegir otra canción',guide:'Mostrar las órdenes en globos',
     learnp:'La primera la contesta Tomasa, la botones, para que la oigas. Después te toca. Con ratón, el clic derecho también cierra la reja.',learnend:'La respuesta siempre empieza en el mismo tiempo de la orden, así que basta con reconocer la voz.',
-    ranks:['¡Botones de oro!','Empleado del mes','Nadie se quejó mucho','Mejor por la escalera'],endless:n=>`${n} pisos`,over:'',count:(a,b)=>`Cumpliste ${a} de ${b} movimientos.`,help:'Cada voz pide siempre lo mismo. Practícalas una por una en Aprende las órdenes.',burnt:()=>''},
-  levels:NIV.map(([id,name,note,sub,color,ink,niv,ge])=>({id,name,note,niv,sub,color,ink,song:id+'.mp3',data:DATA[id],voz:{song:id+'-voces.mp3',aviso:'Cargando las voces',data:{size:DATA[id].voces}},gente:ge.split(' '),ciego:id==='cien'})),
+    ranks:['¡Botones de oro!','Empleado del mes','Nadie se quejó mucho','Mejor por la escalera'],endless:n=>n===1?'1 movimiento':`${n} movimientos`,over:'Los huéspedes prefirieron la escalera.',count:(a,b)=>`Cumpliste ${a} de ${b} movimientos.`,help:'Cada voz pide siempre lo mismo. Practícalas una por una en Aprende las órdenes.',burnt:()=>''},
+  levels:NIV.map(([id,name,note,sub,color,ink,niv,ge])=>({id,name,note,niv,sub,color,ink,song:id+'.mp3',data:DATA[id],voz:{song:id+'-voces.mp3',aviso:'Cargando las voces',data:{size:DATA[id].voces}},gente:ge.split(' '),ciego:id==='cien'})).concat({id:'sinfin',name:'Sin escalas',note:'Siempre distinto, desde 108 bpm',niv:'',sub:'Sin fin',color:'#2ec4b6',ink:INK,song:'sinfin.mp3',data:ETERNO,voz:{song:'sinfin-voces.mp3',aviso:'Cargando las voces',data:{size:ETERNO.vsize}},gente:Object.keys(GENTE),endless:true}),
   lessons:[['Al uno, al dos','Toca tantas veces como el piso','1 2 1 2 1 2','fla',2],['Al tres, al cuatro','Los toques van al doble','3 3 4 4 3 4','fla',1],['Cierra','Desliza para cerrar la reja. Una flecha o Enter, si juegas con teclas','c c c c','rat',1],['Baja','Mantén un tiempo y suelta','b b b b b','mor',1],['Arriba','Mantén tres tiempos y suelta','A A A A','mor',1],['Al ático','Mantén dos tiempos, suelta y desliza','T T T T','ran',1],['Lo mismo','Repite la orden anterior de memoria','2 m b m c m 3 m','fla mor rat lor',2],['Encimadas','Contesta una mientras oyes la que sigue','2+3+2 b+1+b 3+b+2 b+2+c','fla mor rat',3]].map(([name,desc,map,ge,demo])=>({name,desc,map,demo,gente:ge.split(' ')})),
   cast:[{name:'Tomasa',desc:'La botones. Lleva once años en el puesto y nunca ha usado la escalera.',draw(g,t){g.scale(.82,.82);const q=t%3;pinguino(g,t,{tap:q<.17?1-q/.17:q>.5&&q<.67?1-(q-.5)/.17:0,reja:q>1.7&&q<2.1?Math.min(1,(q-1.7)/.06):0,mood:q>1&&q<1.6?1:0})}},
     {name:'Filomena',desc:'De vacaciones desde 1987. Siempre sabe a qué piso va.',draw(g,t){g.scale(.49,.49);g.translate(8,2);filomena(g,t,{v:Math.max(0,Math.sin(t*5))**2*(t%4<1.6)})}},
@@ -295,7 +328,7 @@ const G={
   eyes(g,V,o){const s=VE.s||1,m=now()<st.until?st.mood:0,r=o.run,t=r?r.now:0,mal=now()-st.susto<420,hay=r?.L.gente;g.save();g.translate(VE.cx||V.W/2,V.floor);g.scale(s,s);const par=(x,y,a,b,p,v)=>{if(!mal&&(o.sec+p*.37)%3.9<.1){l(g,'#fff',3,()=>{g.moveTo(x-a,y);g.lineTo(x+a,y)});return}f(g,'#fff',()=>g.ellipse(x,y,a,b*(1+v*.2),0,0,7));f(g,INK,()=>g.ellipse(x+2,y,mal?a*.3:a*.52,mal?a*.3:b*.55,0,0,7))};
     if(!o.still)for(const [id,p] of Object.entries(GENTE)){if(hay&&!hay.includes(id))continue;const F=r?.O.findLast(q=>q.h===id&&t>=q.t&&t<q.syl.at(-1)),v=F?boca(F,t):0;for(const [x,y] of p.ojos)par(p.x+x*p.z,p.y+y*p.z,id==='rat'?4.5:8,id==='rat'?6:10,p.x+200,v)}
     const x=o.still?0:112,y=o.still?-150:-94;for(const e of[-1,1])if(m>0)l(g,'#fff',5,()=>g.arc(x+e*16,y+3,7,Math.PI+.2,-.2));else par(x+e*16,y,9.5,11.5,0,0);if(o.still)part(g);g.restore()},
-  over(g,V,o){const r=o.run;if(!r||!['play','pause'].includes(o.mode))return;const t=o.now,z=Math.min(30,V.W*.066),q=r.secs.findLast(q=>q.t<=t);let txt=t<(r.O[0]?.t??0)-.05?(o.pit?'Solo escucha':r.L.lesson?'Primero, Tomasa':'¿A qué piso?'):r.L.lesson?(t<(r.O[r.L.demo||1]?.t??0)-.05?'Primero, Tomasa':t<r.O[r.L.demo||1].t+1.6?'¡Ahora tú!':''):q&&t-q.t<1.6?q.n:'';if(!txt)return;
+  over(g,V,o){const r=o.run;if(!r||!['play','pause'].includes(o.mode))return;if(r.mas&&o.now<5.5)return;const t=o.now,z=Math.min(30,V.W*.066),q=r.secs.findLast(q=>q.t<=t);let txt=t<(r.O[0]?.t??0)-.05?(o.pit?'Solo escucha':r.L.lesson?'Primero, Tomasa':'¿A qué piso?'):r.L.lesson?(t<(r.O[r.L.demo||1]?.t??0)-.05?'Primero, Tomasa':t<r.O[r.L.demo||1].t+1.6?'¡Ahora tú!':''):q&&t-q.t<1.6?q.n:'';if(!txt)return;
     const y=Math.min(V.H-z*.9,V.floor+22*VE.s+(V.H-V.floor-22*VE.s)*.52);g.font=`400 ${z}px "Titan One","Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.lineWidth=9;g.lineJoin='round';g.strokeStyle=INK;g.strokeText(txt,V.W/2,y);g.fillStyle=ORO;g.fillText(txt,V.W/2,y)}
 };
 /*hook*/

@@ -74,30 +74,38 @@ const S={
 
 /* ---------- partida ---------- */
 /* turno sin fin: lanzamientos al azar que siempre se pueden atrapar con un solo botón */
-function azar(n){
-  const out=[],good=new Set(),bad=new Set(),key=x=>Math.round(x*3);
+function azar(){
+  const good=new Set(),bad=new Set(),key=x=>Math.round(x*3);
   const libre=(x)=>{for(const g of good)if(Math.abs(g/3-x)>.1&&Math.abs(g/3-x)<.95)return false;for(const b of bad)if(Math.abs(b/3-x)<.95)return false;return true};
-  for(let i=0;i<n;i++){let t='';const nivel=(i-2)/8|0,pool=i<2?'':['l','le','leel','lehs','lehsc','lehscp'][Math.min(5,nivel)],dens=.34+Math.min(.42,nivel*.035);
-    for(let k=0;k<8;k++){let c='.';if(pool&&i<n-2&&(k%2===0||(nivel>5&&Math.random()<.12))&&Math.random()<dens*(k%4?1:1.35)){c=pool[Math.random()*pool.length|0];
+  return i=>{let t='';const nivel=(i-2)/8|0,pool=i<2?'':['l','le','leel','lehs','lehsc','lehscp'][Math.min(5,nivel)],dens=.34+Math.min(.42,nivel*.035);
+    for(const q of[good,bad])for(const g of q)if(g<(i-3)*24)q.delete(g);
+    for(let k=0;k<8;k++){let c='.';if(pool&&(k%2===0||(nivel>5&&Math.random()<.12))&&Math.random()<dens*(k%4?1:1.35)){c=pool[Math.random()*pool.length|0];
         const at=IT[c].d.map(d=>i*8+k+d); if(c==='c'?[...good].some(g=>Math.abs(g/3-at[0])<.95):!at.every(libre))c='.';else at.forEach(x=>(c==='c'?bad:good).add(key(x)))}
-      t+=c} out.push(t)}
-  return out;
+      t+=c} return t};
 }
 function build(L){
-  const ev=[],notes=[],bars=[],vuelo=[]; let toks,bpm,lad,parts;
-  if(L.lesson){toks=L.map;bpm=toks.map(()=>108);lad=null;band(ev,toks.length,60/108,43)}
-  else{const D=L.data;bpm=D.bpm;lad=D.lad;toks=L.endless?azar(bpm.length):D.parts.flatMap(p=>p[1]);parts=D.parts.flatMap(p=>p[1].map((_,k)=>({n:p[0],sc:p[2],k})))}
-  let t=0;const T=[];toks.forEach((_,i)=>{T.push(t);t+=240/bpm[i]});T.push(t);
-  const at=x=>{const i=Math.min(toks.length-1,Math.floor(x/8));return T[i]+(x-i*8)*30/bpm[i]};
-  const pitch=(x,j)=>{const i=Math.min(toks.length-1,Math.floor(x/8));return lad?+lad.substr(i*10+j*2,2):[74,79,83,86,91][j]};
-  toks.forEach((tk,i)=>{const b=60/bpm[i];bars.push({t:T[i],b,...(parts?.[i]||{})});
+  const ev=[],notes=[],bars=[],vuelo=[],tiros=[],T=[],D=L.data,sinfin=!!L.endless; let toks=[],bpm=[],lad='',parts=[],t=0;
+  if(L.lesson){toks=L.map;bpm=toks.map(()=>108);lad=parts=null;band(ev,toks.length,60/108,43)}
+  else if(!sinfin){bpm=D.bpm;lad=D.lad;toks=D.parts.flatMap(p=>p[1]);parts=D.parts.flatMap(p=>p[1].map((_,k)=>({n:p[0],sc:p[2],k})))}
+  const at=x=>{const i=Math.min(bpm.length-1,Math.floor(x/8));return T[i]+(x-i*8)*30/bpm[i]};
+  const pitch=(x,j)=>{const i=Math.min(bpm.length-1,Math.floor(x/8));return lad?+lad.substr(i*10+j*2,2):[74,79,83,86,91][j]};
+  const pon=(tk,i)=>{const b=60/bpm[i];bars.push({t:T[i],b,...(parts?.[i]||{})});
     [...tk].forEach((c,k)=>{if(c==='.')return;const x=i*8+k,t0=at(x),I=IT[c],auto=L.lesson&&i<4;
       ev.push({t:t0,f:z=>{S[c](z,b);duck(z-.03,.24);duck(z+b*.8,.5)}});
       I.d.forEach((d,q)=>{const n={t:at(x+d),t0:c==='p'?t0+q*b/3:t0,k:c,group:I.n,no:c==='c',s:0,m:pitch(x+d,{l:3,h:2,e:1,s:0,p:2+q}[c]??2),auto};notes.push(n);vuelo.push(n)});
-      tiros.push({t:t0,k:c})})});
-  const r={notes,ev,bars,vuelo,tiros:tiros.splice(0),len:t,tail:L.song?1:.3};r.tiros.sort((a,b)=>a.t-b.t);return r;
+      tiros.push({t:t0,k:c})})};
+  const r={notes,ev,bars,vuelo,tiros,len:0,tail:L.song?1:.3,poda:['bars','vuelo','tiros']};
+  if(!sinfin){toks.forEach((_,i)=>{T.push(t);t+=240/bpm[i]});T.push(t);toks.forEach(pon);r.len=t;tiros.sort((a,b)=>a.t-b.t);return r}
+  /* sin fin: primero las 14 horas en orden y luego las rápidas, revueltas y en otros tonos. Siempre hay una hora de más ya escrita, porque lo que se lanza al final de una cae en la siguiente */
+  const H=[];{let b=0,z=0;for(const p of D.parts){H.push({b,z,n:p[1].length,sc:p[2]});for(const _ of p[1])z+=240/D.bpm[b++]}} H.pop();
+  const lanza=azar(),B=H.map((h,i)=>i>8?D.bpm[h.b]:0); let j=0,hecho=0;
+  r.mas=()=>{const [p,k]=j<H.length?[j,0]:Core.otra(r,B,166,187),h=H[p],rit=2**(k/12);r.ult=p;
+    ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+h.z,h.n*240/D.bpm[h.b]/rit,rit)});
+    for(let b=0;b<h.n;b++){const i=h.b+b;bpm.push(D.bpm[i]*rit);T.push(t);t+=240/bpm.at(-1);for(let q=0;q<5;q++)lad+=+D.lad.substr(i*10+q*2,2)+k;parts.push({n:j?`Hora ${j}`:'',sc:h.sc,k:b})}
+    j++;for(;hecho<T.length-h.n;hecho++)pon(lanza(hecho),hecho);r.len=T[hecho]};
+  return r;
 }
-const tiros=[];
+
 
 /* ---------- dibujo ---------- */
 const st={fx:[],bw:0,vb:0,sw:0,vs:0,mood:0,until:0,tieso:0,gula:0,perro:0,rain:0,gente:4,cesta:[],salto:0};
@@ -232,7 +240,7 @@ const G={
   text:{scene:'Escena: un sapo cocinero lanza comida y una tlacuacha colgada de la cola la atrapa con su canasta',intro:'Son las dos de la mañana y el puesto está lleno. Toca para atrapar lo que lanza Don Bufo, justo cuando cae en la canasta.',
     dark:'Apagón',learn:'Aprende los ingredientes',quit:'Cerrar el puesto',other:'Ver el menú',guide:'Mostrar el aro que se cierra sobre la canasta',
     learnp:'Cada cosa suena distinto y tarda distinto en caer. Elige una: las primeras las atrapa Tula sola y luego te toca a ti.',learnend:'Si dos cosas caen al mismo tiempo, un solo toque atrapa las dos.',
-    ranks:['Ni una se cayó','Turno perfecto, casi','Medio puesto en el piso','El perro cenó como rey'],endless:n=>`${n} atrapadas`,over:'Los clientes se fueron.',count:(a,b)=>`Atrapaste ${a} de ${b}.`,
+    ranks:['Ni una se cayó','Turno perfecto, casi','Medio puesto en el piso','El perro cenó como rey'],endless:n=>n===1?'1 atrapada':`${n} atrapadas`,over:'Los clientes se fueron.',count:(a,b)=>`Atrapaste ${a} de ${b}.`,
     help:'Fíjate en el sonido de cada lanzamiento. Puedes practicarlos uno por uno en Aprende los ingredientes.',burnt:n=>`Agarraste ${n===1?'un chile':n+' chiles'} en llamas. Suenan a cascabel: cuando lo oigas, no toques.`},
   levels:[
     {id:'dos',name:'Las dos de la mañana',note:'Limón, elote, sandía y chile',niv:'Fácil',sub:'104 a 110 bpm',song:'dos.mp3',data:DATA.dos,color:'#fff3d9',ink:'#34183f',sky:['#5b3a86','#c06a9a']},
@@ -240,7 +248,7 @@ const G={
     {id:'apagon',name:'Se va la luz',note:'Todo junto y a oscuras',niv:'Difícil',sub:'88 a 160 bpm',song:'apagon.mp3',data:DATA.apagon,color:'#4a2a63',ink:'#fff3d9',sky:['#2f2458','#6d4a94']},
     {id:'tianguis',name:'Domingo de tianguis',note:'Unas cosas rebasan a otras',niv:'Muy difícil',sub:'126 a 166 bpm',song:'tianguis.mp3',data:DATA.tianguis,color:'#f08a9b',ink:'#34183f',sky:['#3f6fa8','#ffc48a']},
     {id:'quincena',name:'Viernes de quincena',note:'Nadie se quiere ir',niv:'Imposible',sub:'104 a 192 bpm',song:'quincena.mp3',data:DATA.quincena,color:'#34183f',ink:'#f7c04a',sky:['#7a1f4a','#ff7a4f']},
-    {id:'turno',name:'Turno doble',note:'Sin fin y siempre distinto',sub:'Desde 100 bpm',song:'turno.mp3',data:DATA.turno,endless:1,color:'#a8e0c8',ink:'#34183f',sky:['#3f3f86','#8f7ac0']}],
+    {id:'turno',name:'Turno doble',note:'Siempre distinto, desde 100 bpm',sub:'Sin fin',song:'turno.mp3',data:DATA.turno,endless:1,color:'#a8e0c8',ink:'#34183f',sky:['#3f3f86','#8f7ac0']}],
   lessons:[['l','Un tic-tic agudo que sube. Cae un tiempo después',['l...l...','l...l...']],['h','Dos cacareos. Cae un tiempo y medio después, a contratiempo',['h.......','h...h...']],['e','Un silbido que sube y baja. Cae dos tiempos después',['e.......','e...e...']],['s','Un bombazo y una caída larga. Cae tres tiempos después',['s.......','s.......']],['p','Tres tronidos. Dos tiempos después caen con el mismo ritmo',['p.......','p.......']],['c','Suena a cascabel. ¡No lo toques!',['c...l...','c.......']]].map(([k,d,m])=>({name:IT[k].n,desc:d,map:['........',m[0],m[0],m[1],m[0],m[1],m[1],m[0],m[1],'........']})),
   cast:[{name:'Tula',desc:'Tlacuacha y mesera del turno de noche. Atrapa todo colgada de la cola. Si se asusta, se hace la muerta.',draw(g,t){g.scale(.56,.56);g.translate(0,-262);f(g,'#9a93b5',()=>g.roundRect(-70,-4,140,9,4));const q=t%6;tula(g,t,{sw:Math.sin(t*1.7)*.05,mood:q<2.5?1:0,tieso:q>4.6,cesta:q>4.6?[]:['l','e','h']})}},
     {name:'Don Bufo',desc:'Sapo, cocinero y dueño del puesto. Infla el buche del color de lo que va a lanzar.',draw(g,t){g.scale(.8,.8);const q=t%1.6,k='lehspc'[Math.floor(t/1.6)%6];bufo(g,t,{gula:q<.5?q*2:Math.max(0,1-(q-.5)*4),tiro:q>.5&&q<.8?Math.sin((q-.5)/.3*3.14):0,color:IT[k].c})}},
