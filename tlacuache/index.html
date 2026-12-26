@@ -37,7 +37,7 @@ header p{margin:8px auto 0;max-width:34em}
 .over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:#34183fb8}
 .card{width:min(100%,460px);background:var(--cream);color:var(--ink);border-radius:26px;padding:26px;box-shadow:0 0 0 7px var(--red),0 0 0 11px var(--cream)}.card.big{width:min(100%,700px)}
 .card h2{font-size:34px;line-height:1.05;color:var(--red)}.card p{margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{background:#f3d9a8}.row .go{background:#c93324;color:#fff}
-.meter{display:grid;grid-template-columns:7em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:10px;font-weight:700}.meter div{height:16px;border-radius:9px;background:#f0d6a4;overflow:hidden}.meter i{display:block;height:100%;background:#2d8f6f}.meter span:last-child{text-align:end}
+.meter{display:grid;grid-template-columns:7em minmax(0,1fr) 4em;gap:10px;align-items:center;margin-top:10px;font-weight:700}.meter div{height:16px;border-radius:9px;background:#f0d6a4;overflow:hidden}.meter i{display:block;height:100%;background:#2d8f6f}.meter span:last-child{text-align:end}
 .card label{display:block;margin-top:16px;font-weight:700}.card input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}.card input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);vertical-align:-6px;margin:0 10px 0 0}
 #pad{width:100%;min-height:90px;margin-top:8px;border-radius:20px;background:#f7c04a;font-size:18px;touch-action:none}
 #calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:14px}#calls button{text-align:start;border-radius:16px;padding:10px 16px;background:#fbe2b4;line-height:1.25}#calls b{display:block;font-size:19px;color:var(--red)}#calls span{font-weight:400;font-size:15px}
@@ -240,7 +240,7 @@ const G={
   text:{scene:'Escena: un sapo cocinero lanza comida y una tlacuacha colgada de la cola la atrapa con su canasta',intro:'Son las dos de la mañana y el puesto está lleno. Toca para atrapar lo que lanza Don Bufo, justo cuando cae en la canasta.',
     dark:'Apagón',learn:'Aprende los ingredientes',quit:'Cerrar el puesto',other:'Ver el menú',guide:'Mostrar el aro que se cierra sobre la canasta',
     learnp:'Cada cosa suena distinto y tarda distinto en caer. Elige una: las primeras las atrapa Tula sola y luego te toca a ti.',learnend:'Si dos cosas caen al mismo tiempo, un solo toque atrapa las dos.',
-    ranks:['Ni una se cayó','Turno perfecto, casi','Medio puesto en el piso','El perro cenó como rey'],endless:n=>n===1?'1 atrapada':`${n} atrapadas`,over:'Los clientes se fueron.',count:(a,b)=>`Atrapaste ${a} de ${b}.`,
+    ranks:['Ni una se cayó','Turno perfecto, casi','Nada que no limpie un trapo','Medio puesto en el piso','El perro cenó como rey'],endless:n=>n===1?'1 atrapada':`${n} atrapadas`,over:'Los clientes se fueron.',count:(a,b)=>`Atrapaste ${a} de ${b}.`,
     help:'Fíjate en el sonido de cada lanzamiento. Puedes practicarlos uno por uno en Aprende los ingredientes.',burnt:n=>`Agarraste ${n===1?'un chile':n+' chiles'} en llamas. Suenan a cascabel: cuando lo oigas, no toques.`},
   levels:[
     {id:'dos',name:'Las dos de la mañana',note:'Limón, elote, sandía y chile',niv:'Fácil',sub:'104 a 110 bpm',song:'dos.mp3',data:DATA.dos,color:'#fff3d9',ink:'#34183f',sky:['#5b3a86','#c06a9a']},

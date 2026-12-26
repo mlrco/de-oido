@@ -76,10 +76,11 @@ header.franja{background:inherit;padding-bottom:8px}
 .card p{margin-top:8px}
 .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
 .row .go,.go{background:var(--red);color:#fff}
-.meter{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3em;gap:10px;align-items:center;margin-top:12px;font-weight:700;font-size:15px}
+.meter{display:grid;grid-template-columns:8.2em minmax(0,1fr) 4em;gap:10px;align-items:center;margin-top:12px;font-weight:700;font-size:15px}
 .meter div{height:18px;border:3px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff}
 .meter div i{display:block;height:100%;background:#2f6bde}
 .meter span:last-child{text-align:end}
+.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}
 .card label{display:block;margin-top:16px;font-weight:700}
 .card input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}
 .card input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);vertical-align:-6px;margin:0 10px 0 0}
@@ -88,7 +89,7 @@ header.franja{background:inherit;padding-bottom:8px}
 <div class="over" id="pausep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="En pausa"><h2>En pausa</h2><p id="pausamsg" role="status"></p>
   <div class="row"><button class="go" id="resume">Seguir</button><button id="again1">Empezar de nuevo</button><button id="quit1">Salir del ático</button></div></div></div>
 
-<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><h2 id="rank"></h2><p id="line"></p>
+<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2></div><p id="fallas"></p><p id="line"></p>
   <div id="meters"></div><p id="tip"></p>
   <div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">Elegir otra tormenta</button></div></div></div>
 
@@ -404,8 +405,8 @@ function build(L){
       if(song){at(T0,x=>songA?.gain.setTargetAtTime(.36,x,.02));at(sl(n),x=>songA?.gain.setTargetAtTime(.55,x,.03))}}
     if(L.hics)for(const [q,x] of L.hics)if(q===i)hics.push({t:T0+(Math.floor(x)+(x%1?sw:0))*b});
     if(song){
-      if(L.id==='bells'&&i%8===7)[1,2,3].forEach(k=>strikes.push({t:t+k*b,i:k-1}));
-      if(L.id==='bells'&&i===136)[2,3,4].forEach(k=>strikes.push({t:t+k*b,i:k-2}));
+      if(L.id==='bells'&&i%8===7)[1,2,3].forEach(k=>strikes.push({t:t+k*b,i:k-1,b:i===135?0:b,solo:ty==='S'})); // con b mueven la cámara; las que anuncian La última, no
+      if(L.id==='bells'&&i===136)[2,3,4].forEach(k=>strikes.push({t:t+k*b,i:k-2})); // los del final, sin b: suenan y ya
       if((nx!==ty||ty==='S')&&!'.EROC'.includes(nx))call(at,sf,b,nx,true);
       t+=b*n/2; return;
     }
@@ -475,7 +476,7 @@ function crece(r){
   const a=ac.currentTime-r.start; if(r.len-a>16)return; while(r.len-a<30)r.mas();
   r.ev.splice(0,r.ei); r.ei=0; r.ev.sort((x,y)=>x.t-y.t); r.notes.sort((x,y)=>x.t-y.t);
   let k=0; while(k<r.notes.length&&r.notes[k].t<a-12&&r.notes[k].s)k++;
-  for(const n of r.notes.splice(0,k))if(n.s===1||n.s===2)r.viejas.push({s:n.s,q:n.q,side:n.side});
+  for(const n of r.notes.splice(0,k))if(n.s===1||n.s===2)r.viejas.push({s:n.s,q:n.q,side:n.side,t:n.t});
   k=0; while(k<r.bars.length-6&&r.bars[k].t<a-14)k++; r.bars.splice(0,k);
 }
 function acaba(){ if(run?.mas&&[...run.viejas,...run.notes].some(n=>n.s===1||n.s===2)){ac.resume().catch(()=>{});finish()}else leave() }
@@ -536,20 +537,41 @@ function letgo(lag,id){
 }
 function splash(side,n,y){for(let i=0;i<n;i++)fx.push({k:'d',x:side*118+(Math.random()-.5)*50,y,vx:(Math.random()-.5)*300,vy:-120-Math.random()*220,life:.6,max:.6,r:3+Math.random()*4})}
 
+/* ---------- calificación ----------
+   Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
+   Los topes de A, B y C crecen con lo larga que sea la canción. El récord se guarda como letra*1000 + (999 - errores). */
+const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
+function califica(N,mas){
+  const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
+  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,Math.max(1,Math.round(tot*.02)),Math.max(3,Math.round(tot*.05)),Math.max(6,Math.round(tot*.1))];
+  const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
+  return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
+}
+const cuantos=(n,a,b)=>`${n} ${n===1?a:b}`;
+function explica(c,sobra,trampa=0){
+  if(c.r===6)return 'Ni un error. Más arriba no hay nada.';
+  if(c.r===5)return `Ni un error. ${c.centro} de ${c.tot} toques cayeron justo al centro: con ${c.ss} sacas SS.`;
+  const mas=c.van>c.fallos, p=[c.fallos&&cuantos(c.fallos,'fallo','fallos')+(mas?` que se ${c.fallos===1?'llevó':'llevaron'} ${c.van}`:''),sobra&&cuantos(sobra,'toque de más','toques de más'),trampa&&cuantos(trampa,'que no debías tocar','que no debías tocar')].filter(Boolean);
+  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.r===4?'Sin errores sacas S.':`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
+}
+function sello(r){
+  const [f,t]=[0,['#8d8799','#fff'],['#ef8a2b','#1b1430'],['#2f6bde','#fff'],['#238a55','#fff'],['#ffc93c','#1b1430'],['#ffc93c','#1b1430']][r], oro=r>4;
+  let p='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,R=oro?44+(i%4===0?3:i%2?0:-4):43;p+=(i?'L':'M')+(50+Math.cos(a)*R).toFixed(1)+' '+(50+Math.sin(a)*R).toFixed(1)}
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}</text></svg>`
+}
 function finish(){
-  const r=run, N=[...r.viejas,...r.notes.filter(n=>n.s===1||n.s===2)], hit=N.filter(n=>n.s===1), pct=a=>a.length?Math.round(100*a.reduce((x,n)=>x+(n.s===1?(n.q===2?1:.7):0),0)/a.length):0;
-  const resta=Math.ceil(50*r.stray/Math.max(1,N.length)), all=Math.max(0,pct(N)-resta), night=r.L.id==='night', key=r.L.id+(r.pitch?'-dark':''), old=set.best[key]||0;
-  const val=night?hit.length:all, rec=val>old; if(rec){set.best[key]=val;save('best',set.best)}
-  const clean=hit.length===N.length&&!r.stray&&N.length;
-  $('rank').textContent=night?hit.length===1?'1 gota atrapada':`${hit.length} gotas atrapadas`:clean?'Ni una gota al piso':all>=88?'Sequito':all>=60?'Apenas salpicado':'Hecho una sopa';
+  const r=run, N=[...r.viejas,...r.notes.filter(n=>n.s===1||n.s===2)], hit=N.filter(n=>n.s===1);
+  const night=r.L.id==='night', c=califica(N,r.stray), key=r.L.id+(r.pitch?'-dark':''), old=set.best[key]||0, val=night?hit.length:c.val, rec=val>old; if(rec){set.best[key]=val;save('best',set.best)}
+  $('rank').textContent=night?hit.length===1?'1 gota atrapada':`${hit.length} gotas atrapadas`:['Hecho una sopa','Con los calcetines mojados','Apenas salpicado','Sequito','Ni una gota al piso','Ni una gota al piso'][c.r-1];
+  $('sello').innerHTML=night?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=night?'':explica(c,r.stray);
   $('line').textContent=(night?(r.water>=1?'El ático terminó inundado. ':'')+`Duraste ${Math.floor(r.dura/60)}:${String(Math.floor(r.dura%60)).padStart(2,'0')}.`:`Atrapaste ${hit.length} de ${N.length} gotas.`)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
-    +(night?'':` Calificación: ${all}%${r.stray?` (${r.stray} ${r.stray===1?'toque':'toques'} de más te ${r.stray===1?'quitó':'quitaron'} ${resta}%)`:''}.`)+(rec?' ¡Nuevo récord!':old?` Récord: ${old}${night?'':'%'}.`:'');
-  $('meters').innerHTML=[['A tiempo',pct(N.filter(n=>n.side<0))],['Contratiempo',pct(N.filter(n=>n.side>0))]].map(([a,p])=>`<div class="meter"><span>${a}</span><div><i style="width:${p}%"></i></div><span>${p}%</span></div>`).join('');
+    +(rec?' ¡Nuevo récord!':old?night?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
+  $('meters').innerHTML=[['A tiempo',N.filter(n=>n.side<0)],['Contratiempo',N.filter(n=>n.side>0)]].map(([a,x])=>{const h=x.filter(n=>n.s===1).length;return `<div class="meter"><span>${a}</span><div><i style="width:${x.length?100*h/x.length:0}%"></i></div><span aria-label="${h} de ${x.length}">${h}/${x.length}</span></div>`}).join('');
   const avg=r.errs.length?Math.round(1000*r.errs.reduce((a,b)=>a+b,0)/r.errs.length):0;
   /* el promedio solo dice algo si los toques van juntos: también cuenta qué tan regados cayeron y cuántas gotas se fueron */
   const ayuda='Cada cambio tiene su propio sonido. Practica en Aprende las señales y luego juega de oído.', riega=r.errs.length?1000*Math.sqrt(r.errs.reduce((a,b)=>a+(b-avg/1000)**2,0)/r.errs.length):0, m=Math.abs(avg), prom=`En promedio tocaste ${m} ms ${avg<0?'antes':'después'} de tiempo.`;
   $('tip').textContent=r.errs.length<8?ayuda:m>30?prom+' Si te pasa siempre, ajusta Sonido y sincronía.':hit.length<.7*N.length?ayuda:m>12?prom:riega<=28?'Tus toques cayeron justo en el centro del tiempo.':riega<=42?'Vas a tiempo: casi todos tus toques cayeron cerca del centro.':'Unos toques salieron antes y otros después, sin irse hacia un solo lado.';
-  clearInterval(timer); mode='done'; show(); $('again2').focus();
+  clearInterval(timer); mode='done'; show(); $('donep').scrollTop=0; $('again2').focus({preventScroll:true});
 }
 
 /* ---------- timing check ---------- */
@@ -634,7 +656,9 @@ function scene(now,bt,tsec){
   // roof
   path(()=>{g.moveTo(0,0);g.lineTo(W,0);g.lineTo(W,top_+150*s);g.lineTo(Math.min(W,cx+330*s),top_);g.lineTo(Math.max(0,cx-330*s),top_);g.lineTo(0,top_+150*s);g.closePath()},pal.roof,INK,5);
   g.strokeStyle='#ffffff1f';g.lineWidth=3;g.beginPath();for(let i=1;i<4;i++){const y=top_*i/4;g.moveTo(0,y+110*s*i/4);g.lineTo(Math.max(0,cx-330*s),y);g.lineTo(Math.min(W,cx+330*s),y);g.lineTo(W,y+110*s*i/4)}g.stroke();
-  // floor
+  piso();
+}
+function piso(){
   g.fillStyle=mix(pal.roof,'#000000',.15);g.fillRect(0,floor,W,H-floor);
   g.fillStyle=INK;g.fillRect(0,floor-2.5,W,5);
   g.strokeStyle='#ffffff14';g.lineWidth=3;g.beginPath();for(let i=-7;i<8;i++){g.moveTo(cx+i*110*s,floor+4);g.lineTo(cx+i*250*s,H)}g.stroke();
@@ -655,14 +679,30 @@ function pipes(now,bt){
     g.restore();
   }
 }
-function bells(now){
+/* Tres campanas: la cámara da un paso hacia la campana que suena, en cada uno de los tres toques, y para el tiempo siguiente ya está de vuelta.
+   Sale solo de now, el reloj de la canción: no guarda nada, así que aguanta pausas y cualquier velocidad de cuadros.
+   Si en ese compás caen gotas, el paso es corto y los tubos y la cacerola siguen a la vista. */
+const CAMPX=[-54,-2,52]; let cam=null;
+function camara(r,now){
+  if(calm||!run||run.pitch||mode!=='play'&&mode!=='pause')return null;
+  const k=r.strikes.find(k=>k.b&&now>=k.t&&now<k.t+k.b); if(!k)return null;
+  const alto=floor-top_, medio=(top_+floor)/2, tope=Math.min(1.6,(W/2-6)/(178*s),(alto-20)/(alto-196*s));
+  const pose=i=>{if(i<0)return [1,0,0]; const z=k.solo?[1.8,2.6,3.6][i]:1+(tope-1)*[.4,.7,1][i];
+    return k.solo?[z,cx-z*(cx+CAMPX[i]*s),Math.min(0,medio-z*(top_+(40+i*3)*s))]:[z,cx*(1-z),Math.min(0,medio-z*(medio-98*s))]};
+  const a=pose(k.i-1), b=pose(k.i), p=Math.min(1,(now-k.t)/.11)-1, e=1+2.2*p**3+1.2*p*p, q=k.i===2?Math.max(0,Math.min(1,(k.t+k.b-NUDGE-now)/.09))**3:1;
+  const [z,x,y]=b.map((v,j)=>{const w=a[j]+(v-a[j])*e, o=j?0:1; return o+(w-o)*q}); return {z,x,y};
+}
+const enCam=()=>{if(cam){g.beginPath();g.rect(0,0,W,floor);g.clip();g.transform(cam.z,0,0,cam.z,cam.x,cam.y)}}, conCam=f=>{g.save();enCam();f();g.restore()};
+/* luz: a oscuras solo se ve la campana que acaba de sonar */
+function bells(now,luz){
   const r=run;
-  [-54,-2,52].forEach((x,i)=>{
+  CAMPX.forEach((x,i)=>{
     let ago=9; if(r)for(const k of r.strikes){if(k.t>now)break;if(k.i===i)ago=now-k.t}
-    const a=calm?0:Math.sin(ago*15)*Math.exp(-ago*2.4)*.5, hit=Math.exp(-ago*3.5), z=.78+i*.14;
-    g.save();g.translate(cx+x*s,top_);g.scale(s,s);g.rotate(a);
+    const a=calm?0:Math.sin(ago*15)*Math.exp(-ago*2.4)*.5, hit=Math.exp(-ago*3.5), z=.78+i*.14; if(luz&&hit<.03)return;
+    g.save();if(luz)g.globalAlpha=Math.min(1,hit*1.6);g.translate(cx+x*s,top_);g.scale(s,s);g.rotate(a);
     path(()=>{g.moveTo(0,0);g.lineTo(0,26)},null,INK,5);g.translate(0,22);g.scale(z,z);
     if(hit>.03)path(()=>g.arc(0,24,36+(1-hit)*26,0,7),null,`rgba(255,255,255,${hit})`,6);
+    if(hit>.35){const d=calm?50:44+(1-hit)*30, rayos=()=>{for(let q=0;q<5;q++){const a=q*.56+.45,l=d+16*hit;g.moveTo(Math.cos(a)*d,24+Math.sin(a)*d);g.lineTo(Math.cos(a)*l,24+Math.sin(a)*l)}};g.lineCap='round';path(rayos,null,INK,10);path(rayos,null,'#fff6c2',4);g.lineCap='butt'}
     path(()=>g.arc(Math.sin(ago*15-.9)*-9*Math.min(1,hit*2),44,7,0,7),'#c9284a',INK,4);
     path(()=>{g.moveTo(-25,40);g.quadraticCurveTo(-16,30,-15,14);g.quadraticCurveTo(-12,-2,0,-2);g.quadraticCurveTo(12,-2,15,14);g.quadraticCurveTo(16,30,25,40);g.closePath()},hit>.25?'#fff6c2':'#ffc531',INK,5);
     path(()=>{g.moveTo(9,8);g.quadraticCurveTo(11,28,17,37);g.lineTo(5,37);g.quadraticCurveTo(6,20,3,4);g.closePath()},'#d98a1e');
@@ -774,14 +814,14 @@ function drips(r,now){
   }
 }
 function particles(dt,flip){
-  const put=()=>{g.save();if(flip){g.translate(0,top_+floor);g.scale(1,-1)}g.translate(cx,floor-60*s);g.scale(s,s)};
+  const put=()=>{g.save();if(flip){g.translate(0,top_+floor);g.scale(1,-1)}enCam();g.translate(cx,floor-60*s);g.scale(s,s)};
   put();
   for(let i=fx.length-1;i>=0;i--){const f=fx[i];f.life-=dt;if(f.life<=0){fx.splice(i,1);continue}
     if(f.k==='txt')continue; f.vy+=(f.k==='b'?-60:900)*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;
     if(f.k==='b')path(()=>g.arc(f.x,f.y,f.r,0,7),'#ffffff66',INK,3);else path(()=>g.arc(f.x,f.y,f.r,0,7),'#bfe4ff',INK,2.5)}
   g.restore();
   g.save();g.translate(cx,flip?top_+60*s:floor-60*s);g.scale(s,s);g.textAlign='center';
-  for(const f of fx)if(f.k==='txt'){const k=f.life/f.max,y=(flip?-f.y:f.y)-(1-k)*34;g.globalAlpha=Math.min(1,k*2);g.font=`900 ${Math.max(24,17/s)}px Grandstander,sans-serif`;g.lineWidth=7;g.strokeStyle=INK;g.lineJoin='round';g.strokeText(f.txt,f.x*1.05,y);g.fillStyle='#fff';g.fillText(f.txt,f.x*1.05,y);g.globalAlpha=1}
+  for(const f of fx)if(f.k==='txt'){const k=f.life/f.max;let y=(flip?-f.y:f.y)-(1-k)*34;if(cam)y=(Math.min(floor-20,cam.y+cam.z*(floor+(y-60)*s))-floor)/s+60;g.globalAlpha=Math.min(1,k*2);g.font=`900 ${Math.max(24,17/s)}px Grandstander,sans-serif`;g.lineWidth=7;g.strokeStyle=INK;g.lineJoin='round';g.strokeText(f.txt,f.x*1.05,y);g.fillStyle='#fff';g.fillText(f.txt,f.x*1.05,y);g.globalAlpha=1}
   g.restore();
 }
 function strip(r,now){
@@ -863,14 +903,15 @@ function frame(p){
   // the weather follows the song: a new sky for each part, rain at the tempo of the music, and stillness when it stops
   const fl=run?.L.flat?.[Math.max(0,bi)], flip=!calm&&!!fl&&run.L.id==='hipo'&&run.L.parts[fl.j][0]==='De cabeza'&&mode!=='done';
   if(fl&&mode==='play')look=WX[fl.wx];
+  cam=camara(r,now);
   rainT+=dt*(bar.ty==='S'&&run?0:run?.L.id==='bells'&&bi>>3===6?.45:fl?.5/bar.b:1);
   if(!(pit&&sp.dark>.985)){
     const id=(run?run.L:look).id; if(flip){g.save();g.translate(0,top_+floor);g.scale(1,-1)}
-    scene(now,bt,rainT);if(id==='bells')bells(now);if(id==='cumbia')flags(bt);lamp(rainT,bt);pipes(sec,bt);drips(r,now);snail(sec,bt);water(sec);
+    conCam(()=>{scene(now,bt,rainT);if(id==='bells')bells(now);if(id==='cumbia')flags(bt);lamp(rainT,bt);pipes(sec,bt);drips(r,now);snail(sec,bt);water(sec)});if(cam)piso();
     if(flip){g.fillStyle=pal.roof;g.fillRect(0,floor+3,W,H);g.restore();g.fillStyle=mix(pal.roof,'#000000',.15);g.fillRect(0,0,W,top_-3);g.fillRect(0,floor+3,W,H-floor)}
   }else drips(r,now);
   // pitch dark hides everything that could give the rhythm away: the eyes stay centred and still
-  if(sp.dark>.01){g.fillStyle=`rgba(12,8,38,${(pit?1:.93)*sp.dark})`;g.fillRect(0,0,W,H);if(sp.dark>.3)snail(sec,pit?0:bt,true,pit)}
+  if(sp.dark>.01){g.fillStyle=`rgba(12,8,38,${(pit?1:.93)*sp.dark})`;g.fillRect(0,0,W,H);if(sp.dark>.3)conCam(()=>{if(!pit&&run?.L.id==='bells')bells(now,1);snail(sec,pit?0:bt,true,pit)})}
   if(sp.flash>.01){g.fillStyle=`rgba(255,255,255,${sp.flash*.7})`;g.fillRect(0,0,W,H)}
   particles(dt,flip&&!pit);
   if(pit&&mode==='play'&&bi<2){g.font=`900 ${Math.min(34,W*.07)}px Grandstander,sans-serif`;g.textAlign='center';g.fillStyle='#fff';g.fillText('Solo escucha',cx,(62+top_)/2)}
@@ -887,7 +928,7 @@ function frame(p){
 /* ---------- controls ---------- */
 function levels(){
   const f=document.activeElement?.closest?.('#levels button')?.dataset.i;
-  $('levels').innerHTML=LV.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}"  style="background:${l.wall};color:${l.txt}"><b>${l.name}</b><span>${l.note}</span><span>${((l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+b+(l.id==='night'?' gotas':'%'):l.id==='night'?'Sin fin':'<i>: '+(l.sub||l.bpm+' bpm')+'</i>')).replace(/(\d+)( a )?(\d*) bpm/,m=>m.replaceAll(' ','\u00a0'))}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
+  $('levels').innerHTML=LV.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}"  style="background:${l.wall};color:${l.txt}"><b>${l.name}</b><span>${l.note}</span><span>${((l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+(l.id==='night'?b+' gotas':letraDe(b)||'sin letra'):l.id==='night'?'Sin fin':'<i>: '+(l.sub||l.bpm+' bpm')+'</i>')).replace(/(\d+)( a )?(\d*) bpm/,m=>m.replaceAll(' ','\u00a0'))}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(LV[b.dataset.i])});
 for(const ev of['pointerover','focusin'])$('levels').addEventListener(ev,e=>{const b=e.target.closest('button');if(b)look=LV[b.dataset.i]});

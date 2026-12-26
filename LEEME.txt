@@ -1,5 +1,5 @@
 DE OÍDO
-Once juegos de ritmo y una demo.
+Once juegos de ritmo.
 
 IMPORTANTE: si abres index.html con doble clic, el menú se ve bien pero las
 canciones no cargan. No es una falla: los navegadores no dejan que una página
@@ -28,3 +28,6 @@ Con Python instalado, abre una terminal dentro de esta carpeta y escribe:
 Luego abre http://localhost:8000 en tu navegador.
 
 Los récords se guardan en el navegador de cada quien.
+
+Las voces de A la cuerda se hicieron con la voz mexicana «claude» de Piper
+(licencia Apache 2.0).

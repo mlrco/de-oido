@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>De oído</title>
-<meta name="description" content="De oído es el menú de once juegos de ritmo y una demo que se pueden jugar con los ojos cerrados: ¡Salud!, Turno de tlacuache, La ola, Manos en la masa, Contragotas, Mano a mano, ¿A qué piso?, Paso a pasito, Tieso y Suelta, Yunque y Chispa, ¡Eco, eco! y la demo de A la cuerda. Van del más sencillo al más complejo y cada tarjeta lo marca con notas musicales. Desde aquí se abre cada juego, se ve qué niveles ya se jugaron y con qué récord, y la sincronía del toque se comparte entre todos. Cada tarjeta muestra a los personajes de su juego.">
+<meta name="description" content="De oído es el menú de once juegos de ritmo que se pueden jugar con los ojos cerrados: ¡Salud!, Turno de tlacuache, La ola, Manos en la masa, Contragotas, Mano a mano, ¿A qué piso?, Paso a pasito, A la cuerda, Yunque y Chispa y ¡Eco, eco! Van del más sencillo al más complejo y cada tarjeta lo marca con notas musicales. Desde aquí se abre cada juego, se ve qué niveles ya se jugaron y con qué récord, y la sincronía del toque se comparte entre todos. Cada tarjeta muestra a los personajes de su juego.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Boogaloo&family=Caprasimo&family=Baloo+2:wght@800&family=Chango&family=Dela+Gothic+One&family=Grandstander:wght@900&family=Londrina+Solid:wght@900&family=Modak&family=Outfit:wght@400;600&family=Racing+Sans+One&family=Sansita+Swashed:wght@900&family=Titan+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Bagel+Fat+One&family=Boogaloo&family=Caprasimo&family=Baloo+2:wght@800&family=Chango&family=Dela+Gothic+One&family=Grandstander:wght@900&family=Londrina+Solid:wght@900&family=Modak&family=Outfit:wght@400;600&family=Sansita+Swashed:wght@900&family=Titan+One&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#21142f);--ink:light-dark(#2a1838,#fff6ea);--soft:light-dark(#6b5a78,#c9b8d6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -41,7 +41,7 @@ header p{max-width:25em;color:var(--soft);padding-bottom:5px}
 #marco{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1d1740;z-index:5}
 </style>
 <main id="menu">
-  <header><h1>De oído</h1><p>Once juegos de ritmo y una demo. Todos se pueden jugar con los ojos cerrados.</p></header>
+  <header><h1>De oído</h1><p>Once juegos de ritmo. Todos se pueden jugar con los ojos cerrados.</p></header>
   <div id="juegos"></div>
   <p id="nota">Las notas dicen qué tan complejo es cada juego, no qué tan difíciles son sus canciones. Cada punto es un nivel y se llena cuando ya tienes récord. Si ajustas el volumen o la sincronía en un juego, el cambio vale para todos.</p>
 </main>
@@ -50,8 +50,8 @@ header p{max-width:25em;color:var(--soft);padding-bottom:5px}
 /* cx es qué tan complejo es, de 1 a 4 (van en ese orden). pre es el prefijo con que cada juego guarda sus datos en este navegador; los niveles van en el orden de su menú */
 const NOTAS=['Sencillo','Intermedio','Complejo','Muy complejo'];
 const J=[
- {id:'salud',cx:1,pre:'salud',n:'¡Salud!',f:'400 clamp(23px,3vw,32px) Caprasimo,"Cooper Black",Georgia,serif',d:'Dos respiros y… ¡achú! Tapa el estornudo justo a tiempo.',c:'#f6e2bd',t:'#4a1328',img:'salud',alt:'Una zorrita del desierto con lentes lee sin inmutarse en una biblioteca mientras le tapa la nariz a una vaca con su pañuelo; la rodean un elefante, un pato, un colibrí y un perezoso',y:'52%',niv:['sala','gripa','polen','polvo','epidemia','noche']},
- {id:'cuerda',cx:1,pre:'cuerda',n:'A la cuerda',f:'400 clamp(25px,3.4vw,36px) Boogaloo,"Trebuchet MS",sans-serif',d:'Demo de una canción: la rima avisa y tú brincas.',c:'#cbe35f',t:'#23304a',img:'cuerda',alt:'Una gata brinca la cuerda que giran un robot y una liebre en el patio de una escuela',y:'45%',niv:['demo']},
+ {id:'salud',cx:1,pre:'salud',n:'¡Salud!',f:'400 clamp(23px,3vw,32px) Caprasimo,"Cooper Black",Georgia,serif',d:'Dos respiros y… ¡achú! Tapa el estornudo justo a tiempo.',c:'#f6e2bd',t:'#4a1328',img:'salud',alt:'Una zorrita del desierto con lentes lee sin inmutarse en una biblioteca mientras le tapa la nariz a una vaca con su pañuelo; la rodean un elefante, un pato, un colibrí y un perezoso',y:'52%',niv:['sala','gripa','aire','clima','polvo','polen','epidemia','noche']},
+ {id:'cuerda',cx:1,pre:'cuerda',n:'A la cuerda',f:'400 clamp(25px,3.4vw,36px) Boogaloo,"Trebuchet MS",sans-serif',d:'La rima grita qué va a hacer la cuerda, y tú brincas.',c:'#cbe35f',t:'#23304a',img:'cuerda',alt:'Una gata brinca la cuerda que giran un robot y una liebre en el patio de una escuela',y:'45%',niv:['demo','parque','azotea','gimnasio','teatro','tren','recreo']},
  {id:'tlacuache',cx:1,pre:'tlacuache',n:'Turno de tlacuache',f:'900 clamp(24px,3.4vw,32px) "Sansita Swashed",Georgia,serif',d:'Atrapa lo que lanza el sapo. Cada cosa suena y tarda distinto.',c:'#c93324',t:'#fff3d9',img:'tl',alt:'Un sapo cocinero y una tlacuacha colgada de la cola en un puesto de comida',y:'30%',g:'88%',niv:['dos','hora','apagon','tianguis','quincena','turno']},
  {id:'ola',cx:2,pre:'ola',n:'La ola',f:'900 clamp(27px,3.6vw,38px) "Londrina Solid","Arial Black",sans-serif',d:'Levanta tu tarjeta justo cuando te llega la ola.',c:'#8f7bf0',t:'#1c1440',img:'ola',alt:'Una tribuna de pingüinos levanta tarjetas que forman una cara; en medio, un pollito gris con bufanda naranja',y:'55%',niv:['primer','porra','extra','penales','nevada','casa']},
  {id:'masa',cx:2,pre:'masa',n:'Manos en la masa',f:'400 clamp(21px,2.8vw,30px) Modak,"Arial Black",sans-serif',d:'Voltea la masa entre mazazo y mazazo. Cada vez más rápido.',c:'#6d46b8',t:'#fff4d9',img:'masa',alt:'Un gorila panadero levanta un mazo gigante mientras una ratona voltea la masa junto al horno',y:'78%',g:'70%',niv:['harina','horneada','pico','urgente','bodas','madre']},
@@ -59,7 +59,6 @@ const J=[
  {id:'mano',cx:2,pre:'mano',n:'Mano a mano',f:'400 clamp(23px,3.1vw,32px) Anton,Impact,sans-serif',d:'Dos manos: copia igualito cada golpe.',c:'#ffc71f',t:'#1d1740',img:'mano',alt:'Un armadillo y una cuya con máscaras de lucha libre en un ring',y:'32%',niv:['uno','dos','tres','mascara','campal','limite']},
  {id:'piso',cx:3,pre:'piso',n:'¿A qué piso?',f:'400 clamp(21px,2.9vw,30px) "Titan One","Trebuchet MS",sans-serif',d:'Cada huésped canta su orden. Toca, sostén o desliza.',c:'#ff8bad',t:'#1b1233',img:'piso',alt:'Una pingüina botones, una morsa, un flamenco, una rana, un loro y tres ratones en una gabardina, apretados en un elevador',y:'78%',g:'70%',niv:['checkin','desayuno','gala','trabado','cien','sinfin']},
  {id:'pasito',cx:3,pre:'pasito',n:'Paso a pasito',f:'800 clamp(22px,3vw,31px) "Baloo 2",sans-serif',d:'Camina en cinco, en siete y en trece.',c:'#3f7d4e',t:'#fffaf0',img:'pasito',alt:'Un ñandú de patas largas y su pollita caminan juntos',y:'22%',g:'45%',niv:['pasto','arroyo','salina','leguas','mundo','sinfin']},
- {id:'patin',cx:3,pre:'patin',n:'Tieso y Suelta',f:'400 clamp(22px,2.9vw,31px) "Racing Sans One","Arial Black",sans-serif',d:'La misma figura, derechita o con swing. El platillo avisa.',c:'#a9e3ea',t:'#14213d',img:'patin',alt:'Un robot de lámina, una gata naranja y una liebre patinan sobre hielo',y:'70%',niv:['vuelta','corto','libre','triple','negro','derrita']},
  {id:'yunque',cx:4,pre:'yunque',n:'Yunque y Chispa',f:'400 clamp(18px,2.4vw,25px) "Dela Gothic One",sans-serif',d:'Dos manos, dos ritmos distintos a la vez.',c:'#0f4753',t:'#ffeedd',img:'yunque',alt:'Una danta herrera y una cacomixtle golpean el mismo yunque; en el cielo, un triángulo dentro de un cuadrado marca la cuenta de cada quien',y:'78%',niv:['sal','pan','flan','sopa','banquete','eterna']},
  {id:'eco',cx:4,pre:'eco',n:'¡Eco, eco!',f:'400 clamp(17px,2.2vw,24px) Chango,"Arial Black",sans-serif',d:'Repite lo de hace un compás mientras oyes el que sigue.',c:'#ffa25e',t:'#2a1a3e',img:'eco',alt:'Una cabra montés de cuernos enormes canta desde un risco y una cabrita con gorro le contesta desde el de enfrente',y:'60%',niv:['colina','vals','fiebre','avalancha','oxigeno','infinito']}];
 const $=i=>document.getElementById(i), lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -83,9 +82,9 @@ function cierra(callado){
 const ruta=()=>{const id=location.hash.slice(1);J.some(q=>q.id===id)?abre(id):abierto&&cierra()};
 const ve=id=>{try{location.hash=id}catch{}ruta();if(id&&abierto!==id)abre(id);if(!id&&abierto)cierra()};
 $('juegos').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ve(b.dataset.id)});
-/* el ajuste se comparte en cuanto cambia, aunque cierres la página dentro del juego */
 /* abierto con doble clic desde el disco: el navegador no deja leer las canciones */
 if(location.protocol==='file:')document.getElementById('nota').textContent='Abriste la carpeta desde tu computadora, y así el navegador no deja cargar las canciones. Súbela a una página web; en LEEME.txt dice cómo.';
+/* el ajuste se comparte en cuanto cambia, aunque cierres la página dentro del juego */
 addEventListener('storage',e=>{const j=J.find(q=>q.id===abierto),k=j&&AJ.find(k=>e.key===j.pre+'.'+k),v=k&&lee(e.key,null);if(k&&v!==null)for(const o of J)if(o!==j)pon(o.pre+'.'+k,v)});
 addEventListener('hashchange',ruta);
 addEventListener('message',e=>{if(marco&&e.source===marco.contentWindow&&e.data==='hub:volver')ve('')});

@@ -7,11 +7,11 @@ const HUB=location.hash==='#dentro'&&parent!==window, volver=()=>parent.postMess
 /* El menú en pantallas chicas: las reglas siempre se leen sobre color liso, los niveles se pueden recorrer,
    y la última línea de cada nivel (dificultad, récord, descarga o error) nunca se esconde. */
 const CSS=`#menu{max-height:calc(100vh - var(--cab,0px));max-height:calc(100dvh - var(--cab,0px));overflow-y:auto;overscroll-behavior:contain}
-button{touch-action:manipulation}header.franja{background:inherit;padding-bottom:8px}#teclas{display:none}
+button{touch-action:manipulation}#learnmsg.fija{position:sticky;bottom:-16px;background:inherit;padding-block:9px 12px;font-weight:700}header.franja{background:inherit;padding-bottom:8px}#teclas{display:none}
 @media(hover:hover) and (min-width:681px) and (min-height:561px){#teclas{display:block;margin-top:2px}}
 @media(max-height:560px),(max-width:680px) and (max-height:860px){#levels span:not(:last-child){display:none}}
 @media(max-width:680px) and (max-height:860px){header p{font-size:16px}#menu{padding-block:10px 12px}#foot{margin-top:10px;gap:6px}#foot button{font-size:14px;padding:6px 12px}}`;
-const CSS2=`#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
+const CSS2=`.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
 #aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#17102b;border:3px solid #17102b;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}#aviso.arriba{bottom:auto;top:66px}`;
 let vuelve=null; /* a dónde regresa el foco al cerrar un panel */
 let G,ac,master,room,bus=null,noise,songF=null,songA=null,timer=0,mode='menu',run=null,cal=null,drift=null,look=0;
@@ -20,7 +20,7 @@ const set={vol:80,lag:0,guide:true,dark:false,best:{}};
 /* lo guardado puede venir dañado: cada ajuste vuelve a un valor con el que se pueda jugar */
 const entre=(v,a,b,d)=>typeof v==='number'&&v>=a&&v<=b?v:d, sano={vol:v=>entre(v,0,100,80),lag:v=>entre(v,-100,250,0),guide:v=>!!v,dark:v=>!!v,best:v=>Object.fromEntries(Object.entries(v&&typeof v==='object'?v:{}).filter(([,x])=>typeof x==='number'&&x>0))};
 /* cuánto se sube o se baja cada juego para que todos suenen igual de fuerte */
-const GANA={salud:1.41,cuerda:1.15,tlacuache:1.51,ola:0.83,masa:0.91,mano:0.73,piso:1.17,pasito:1.38,patin:1.24,yunque:0.64,eco:1.02}, nivel=()=>{if(master)master.gain.value=(set.vol/100)**1.6*(GANA[G.id]||1)};
+const GANA={salud:1.34,cuerda:1.13,tlacuache:1.51,ola:0.83,masa:0.91,mano:0.73,piso:1.17,pasito:1.38,yunque:0.64,eco:1.02}, nivel=()=>{if(master)master.gain.value=(set.vol/100)**1.6*(GANA[G.id]||1)};
 
 /* ---------- sonido ---------- */
 function audio(){
@@ -95,7 +95,7 @@ function crece(r){
   r.ev.splice(0,r.ei); r.ei=0; r.ev.sort((x,y)=>x.t-y.t); r.notes.sort((x,y)=>x.t-y.t);
   /* lo que ya pasó se resume, para que una partida de horas pese lo mismo que una de un minuto */
   let k=0; while(k<r.notes.length&&r.notes[k].t<a-12&&r.notes[k].s)k++;
-  for(const n of r.notes.splice(0,k)){if(n.burn)r.quemadas++;if(!n.no&&!n.auto&&(n.s===1||n.s===2))r.viejas.push({s:n.s,q:n.q,group:n.group})}
+  for(const n of r.notes.splice(0,k)){if(n.burn)r.quemadas++;if(!n.no&&!n.auto&&(n.s===1||n.s===2))r.viejas.push({s:n.s,q:n.q,group:n.group,t:n.t,lane:n.lane,cola:n.cola})}
   for(const q of r.poda||[]){const x=r[q];let i=0;while(i<x.length-6&&(x[i].t2??x[i].t??x[i])<a-14)i++;x.splice(0,i-i%2)}
 }
 function acaba(){ if(run?.mas&&[...run.viejas,...run.notes].some(n=>n.s===1||n.s===2)){ac.resume().catch(()=>{});finish()}else leave() }
@@ -149,7 +149,7 @@ const WIN=.11, TIGHT=.045, NUDGE=.03;
 /* en los juegos con palanca (G.gestos), n.par es la nota de soltar y n.up la marca; se suelta con un poquito más de margen */
 const SOLTAR=.13, lim=n=>n.up?SOLTAR:WIN;
 const judged=()=>heard()-run.start-set.lag/1000+NUDGE;
-function lose(n,why){ n.s=2; if(n.par)n.par.s=2; if(run.hold?.n===n)run.hold=null; run.combo=0; pega(n); if(!run.L.lesson||!n.auto)muffle(); G.onMiss(n,why) }
+function lose(n,why){ n.s=2; if(n.par){n.par.s=2;n.par.cola=1} if(run.hold?.n===n)run.hold=null; run.combo=0; pega(n); if(!run.L.lesson||!n.auto)muffle(); G.onMiss(n,why) }
 /* lane: 0 o 1 en los juegos de dos manos (mitad izquierda o derecha de la pantalla o del teclado) */
 function tap(lag,lane=0,id,span=0){
   if(mode==='cal'){calTap(lag);return} if(mode!=='play')return;
@@ -188,25 +188,46 @@ function step(now){
   $('bar').firstElementChild.style.width=run.mas?100*run.life+'%':Math.min(100,100*Math.max(0,now)/run.len)+'%'; if(run.mas){$('bar').classList.toggle('poca',run.life<.3); $('aviso').hidden=now>5.5} $('combo').textContent=run.combo>2?run.combo+' seguidas':'';
   if((run.L.endless&&run.life<=0)||!run.mas&&now>run.len+(run.tail??.6))finish();
 }
+/* ---------- calificación ----------
+   Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
+   Los topes de A, B y C crecen con lo larga que sea la canción. El récord se guarda como letra*1000 + (999 - errores). */
+const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
+function califica(N,mas){
+  const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
+  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,Math.max(1,Math.round(tot*.02)),Math.max(3,Math.round(tot*.05)),Math.max(6,Math.round(tot*.1))];
+  const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
+  return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
+}
+const cuantos=(n,a,b)=>`${n} ${n===1?a:b}`;
+function explica(c,sobra,trampa=0){
+  if(c.r===6)return 'Ni un error. Más arriba no hay nada.';
+  if(c.r===5)return `Ni un error. ${c.centro} de ${c.tot} toques cayeron justo al centro: con ${c.ss} sacas SS.`;
+  const mas=c.van>c.fallos, p=[c.fallos&&cuantos(c.fallos,'fallo','fallos')+(mas?` que se ${c.fallos===1?'llevó':'llevaron'} ${c.van}`:''),sobra&&cuantos(sobra,'toque de más','toques de más'),trampa&&cuantos(trampa,'que no debías tocar','que no debías tocar')].filter(Boolean);
+  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.r===4?'Sin errores sacas S.':`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
+}
+function sello(r){
+  const [f,t]=[0,['#8d8799','#fff'],['#ef8a2b','#1b1430'],['#2f6bde','#fff'],['#238a55','#fff'],['#ffc93c','#1b1430'],['#ffc93c','#1b1430']][r], oro=r>4;
+  let p='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,R=oro?44+(i%4===0?3:i%2?0:-4):43;p+=(i?'L':'M')+(50+Math.cos(a)*R).toFixed(1)+' '+(50+Math.sin(a)*R).toFixed(1)}
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}</text></svg>`
+}
 function finish(){
   const r=run,N=[...r.viejas,...r.notes.filter(n=>!n.no&&!n.auto&&(n.s===1||n.s===2))],hit=N.filter(n=>n.s===1),burn=r.quemadas+r.notes.filter(n=>n.burn).length;
   if(r.mas&&songA){const g=songA.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.3)}
-  const pct=a=>a.length?Math.round(100*a.reduce((x,n)=>x+(n.s===1?(n.q===2?1:.7):0),0)/a.length):0;
   clearInterval(timer);
   if(r.L.lesson){const p=r.L.panel;leave(p||'learn');(p?$('extramsg'):$('learnmsg')).textContent=`Hiciste ${hit.length} de ${N.length}. ${hit.length>=N.length-1?'¡Ya la tienes!':'Toca otra vez para repetirla.'}`;return}
-  const mas=r.stray+burn, resta=Math.ceil(50*(r.stray+burn*2)/Math.max(1,N.length)), all=Math.max(0,pct(N)-resta),key=r.L.id+(r.pitch?'-dark':''),old=set.best[key]||0,val=r.L.endless?hit.length:all,rec=val>old;
+  const T=G.text, sin=r.L.endless, c=califica(N,r.stray+burn), key=r.L.id+(r.pitch?'-dark':''), old=set.best[key]||0, val=sin?hit.length:c.val, rec=val>old;
   if(rec){set.best[key]=val;save('best',set.best)}
-  const clean=hit.length===N.length&&!r.stray&&!burn&&N.length, T=G.text;
-  $('rank').textContent=r.L.endless?T.endless(hit.length):clean?T.ranks[0]:all>=88?T.ranks[1]:all>=60?T.ranks[2]:T.ranks[3];
-  $('line').textContent=(r.L.endless&&r.life<=0?T.over+' ':'')+(r.mas?`Duraste ${Math.floor(Math.max(0,r.now)/60)}:${String(Math.floor(Math.max(0,r.now)%60)).padStart(2,'0')}. `:'')+T.count(hit.length,N.length)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
-    +(r.L.endless?'':` Calificación: ${all}%${mas?` (${mas} ${mas===1?'toque':'toques'} de más te ${mas===1?'quitó':'quitaron'} ${resta}%)`:''}.`)+(rec?' ¡Nuevo récord!':old?` Récord: ${old}${r.L.endless?'':'%'}.`:'');
+  $('rank').textContent=sin?T.endless(hit.length):T.ranks[c.r>4?0:5-c.r];
+  $('sello').innerHTML=sin?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=sin?'':explica(c,r.stray,burn);
+  $('line').textContent=(sin&&r.life<=0?T.over+' ':'')+(r.mas?`Duraste ${Math.floor(Math.max(0,r.now)/60)}:${String(Math.floor(Math.max(0,r.now)%60)).padStart(2,'0')}. `:'')+T.count(hit.length,N.length)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
+    +(rec?' ¡Nuevo récord!':old?sin?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
   const by={}; for(const n of N)(by[n.group]=by[n.group]||[]).push(n);
-  $('meters').innerHTML=Object.entries(by).map(([a,x])=>`<div class="meter"><span>${a}</span><div><i style="width:${pct(x)}%"></i></div><span>${pct(x)}%</span></div>`).join('');
+  $('meters').innerHTML=Object.keys(by).length<2?'':Object.entries(by).map(([a,x])=>{const h=x.filter(n=>n.s===1).length;return `<div class="meter"><span>${a}</span><div><i style="width:${100*h/x.length}%"></i></div><span aria-label="${h} de ${x.length}">${h}/${x.length}</span></div>`}).join('');
   const avg=r.errs.length?Math.round(1000*r.errs.reduce((a,b)=>a+b,0)/r.errs.length):0;
   /* el promedio solo dice algo si los toques van juntos: también cuenta qué tan regados cayeron y cuántas notas se fueron */
   const riega=r.errs.length?1000*Math.sqrt(r.errs.reduce((a,b)=>a+(b-avg/1000)**2,0)/r.errs.length):0, m=Math.abs(avg), prom=`En promedio tocaste ${m} ms ${avg<0?'antes':'después'} de tiempo.`;
   $('tip').textContent=burn?T.burnt(burn):r.errs.length<8?T.help:m>30?prom+' Si te pasa siempre, ajusta Sonido y sincronía.':hit.length<.7*N.length?T.help:m>12?prom:riega<=28?'Tus toques cayeron justo en el centro del tiempo.':riega<=42?'Vas a tiempo: casi todos tus toques cayeron cerca del centro.':'Unos toques salieron antes y otros después, sin irse hacia un solo lado.';
-  mode='done'; G.onDone?.(r,all,$); show(); $('again2').focus();
+  mode='done'; G.onDone?.(r,c,$); show(); $('donep').scrollTop=0; $('again2').focus({preventScroll:true});
 }
 
 /* ---------- sincronía ---------- */
@@ -247,7 +268,7 @@ function frame(p){
 }
 function levels(){
   const f=document.activeElement?.closest?.('#levels button')?.dataset.i;
-  $('levels').innerHTML=G.levels.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}" style="--c:${l.color};--t:${l.ink}"><b>${l.name}</b><span>${l.note}</span><span>${(l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+b+(l.endless?'':'%'):l.sub?(l.niv?': ':'')+l.sub.replaceAll(' ','\u00a0'):'')}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
+  $('levels').innerHTML=G.levels.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}" style="--c:${l.color};--t:${l.ink}"><b>${l.name}</b><span>${l.note}</span><span>${(l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+(l.endless?b:letraDe(b)||'sin letra'):l.sub?(l.niv?': ':'')+l.sub.replaceAll(' ','\u00a0'):'')}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
   $('intro').textContent=set.dark?`${G.text.dark}: la escena se apaga y juegas solo con los sonidos. Los récords de este modo van aparte.`:G.text.intro;
 }
 function start(game){
@@ -258,7 +279,7 @@ function start(game){
 <nav id="menu"><div><div id="levels"></div><div id="foot">${HUB?'<button id="hub">Todos los juegos</button>':''}<button id="dark" aria-pressed="false">${T.dark}</button><button id="openlearn">${T.learn}</button>${G.panel?`<button id="openextra">${G.panel.name}</button>`:''}<button id="opencast">Personajes</button><button id="openset">Sonido y sincronía</button></div></div></nav>
 <p id="aviso" role="status"${G.avisoArriba?' class="arriba"':''} hidden></p><div id="hud" hidden><button id="pause">Pausa</button><svg id="rayo" viewBox="0 0 17 22" aria-hidden="true" hidden><path d="M10 1 2 12.5h5L5.5 21 15 8.8H9.6z"/></svg><div id="bar"><i></i></div><div id="combo"></div></div>
 <div class="over" id="pausep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="En pausa"><h2>En pausa</h2><p id="pausamsg" role="status"></p><div class="row"><button class="go" id="resume">Seguir</button><button id="again1">Empezar de nuevo</button><button id="quit1">${T.quit}</button></div></div></div>
-<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><h2 id="rank"></h2><p id="line"></p><div id="meters"></div><p id="tip"></p><div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">${T.other}</button></div></div></div>
+<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2></div><p id="fallas"></p><p id="line"></p><div id="meters"></div><p id="tip"></p><div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">${T.other}</button></div></div></div>
 <div class="over" id="learnp" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="${T.learn}"><h2>${T.learn}</h2><p>${T.learnp}</p><div id="calls">${G.lessons.map((c,i)=>`<button data-i="${i}"><b>${c.name}</b><span>${c.desc}</span></button>`).join('')}</div><p id="learnmsg" role="status">${T.learnend}</p><div class="row"><button class="go" id="closelearn">Listo</button></div></div></div>
 ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="${G.panel.name}"><h2>${G.panel.name}</h2><div id="extra"></div><div class="row"><button class="go" id="closeextra">Listo</button></div></div></div>`:''}
 <div class="over" id="castp" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="Personajes"><h2>Personajes</h2><div id="cast">${G.cast.map(c=>`<figure><canvas width="440" height="340" aria-label="${c.name}"></canvas><figcaption><b>${c.name}</b><span>${c.desc}</span></figcaption></figure>`).join('')}</div><div class="row"><button class="go" id="closecast">Listo</button></div></div></div>
@@ -286,6 +307,8 @@ ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dial
   $('pad').addEventListener('pointerdown',e=>{if(mode==='cal'){e.preventDefault();tap(lagOf(e))}}); $('pad').onclick=()=>{if(mode==='set')calStart()};
   /* si el volumen o la sincronía cambian en otra pestaña, aquí también */
   addEventListener('storage',e=>{for(const k of['vol','lag'])if(e.key===G.id+'.'+k){set[k]=sano[k](load(k,set[k]));nivel();sync()}});
+  /* en pantallas chicas la lista es larga: lo que avisa la práctica (carga, resultado) se queda pegado abajo; el consejo no */
+  const mira=()=>$('learnmsg').classList.toggle('fija',$('learnmsg').textContent!==T.learnend); new MutationObserver(mira).observe($('learnmsg'),{childList:true,characterData:true,subtree:true});
   addEventListener('resize',size); levels(); size(); show(); document.fonts?.ready.then(measure); requestAnimationFrame(frame);
 }
 /* práctica: una base sencilla de compases a cierto tempo */
