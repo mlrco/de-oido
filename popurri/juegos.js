@@ -1005,7 +1005,7 @@ Core.pon(G,{S,ola,vacio,st,now});
 {
 /* bars: cada compás es [segundo en que empieza, segundos por tiempo, qué hace la cuerda]
    e entra (gira sola), n normal, p al doble, t a la mitad, c cojeando, r a contratiempo, z tres por cada dos tiempos, a detenida, g brinco grande (un salto, dos vueltas), f fin. av: [segundo, aviso, compás donde manda] */
-const DATA={"demo": {"size": 0, "voces": 0}, "parque": {"size": 0, "voces": 0}, "azotea": {"size": 0, "voces": 0}, "gimnasio": {"size": 0, "voces": 0}, "teatro": {"size": 0, "voces": 0}, "tren": {"size": 0, "voces": 0}, "recreo": {"size": 0, "voces": 0}}, BANCO={"m":{"pimienta":[58.2507,1.002,0,0.0554],"alto":[59.3027,1.187,0,0.041],"entra":[60.5397,2.422,0,0.1119],"pica":[63.0117,2.452,0,0.0717],"@entra18":[65.9137,1.995,0,0.1119],"@v19":[67.9586,2.09,0,0.1398],"@pimienta20":[70.0986,0.84,0,0.0554],"@v20":[70.9886,1.065,0,0.0398],"@v21":[72.1036,2.0,0,0.0717],"@brinco22":[74.1536,1.095,0,0.055],"@v22":[75.2985,1.145,0,0.1186],"@alto24":[76.4935,0.985,0,0.041],"@v24":[77.5285,1.165,0,0.1376],"@sigue37":[78.7434,1.08,0,0.16],"@pimienta38":[79.8734,0.815,0,0.0554],"@v38":[80.7384,1.04,0,0.0398],"@v39":[81.8284,1.945,0,0.0717],"@pimienta49":[83.8234,0.805,0,0.0554],"@v49":[84.6783,1.025,0,0.0398],"@alto50":[85.7533,0.95,0,0.041],"@v50":[86.7533,1.005,0,0.054]}};
+const DATA={"demo": {"size": 0, "voces": 0}, "parque": {"size": 0, "voces": 0}, "azotea": {"size": 0, "voces": 0}, "gimnasio": {"size": 0, "voces": 0}, "teatro": {"size": 0, "voces": 0}, "tren": {"size": 0, "voces": 0}, "recreo": {"size": 0, "voces": 0}}, BANCO={"m":{"picante":[58.2507,0.997,0,0.0506],"alto":[59.2977,1.187,0,0.041],"entra":[60.5347,2.422,0,0.1119],"pica":[63.0067,2.452,0,0.0717],"@entra18":[65.9087,1.995,0,0.1119],"@v19":[67.9537,2.09,0,0.1387],"@picante20":[70.0937,0.835,0,0.0506],"@v20":[70.9786,1.065,0,0.0398],"@v21":[72.0936,2.0,0,0.0717],"@brinco22":[74.1436,1.095,0,0.055],"@v22":[75.2886,1.145,0,0.1186],"@alto24":[76.4835,0.985,0,0.041],"@v24":[77.5185,1.165,0,0.1376],"@sigue37":[78.7335,1.08,0,0.16],"@picante38":[79.8634,0.81,0,0.0506],"@v38":[80.7234,1.04,0,0.0398],"@v39":[81.8134,1.945,0,0.0717],"@picante49":[83.8084,0.8,0,0.0506],"@v49":[84.6584,1.025,0,0.0398],"@alto50":[85.7333,0.95,0,0.041],"@v50":[86.7333,1.005,0,0.054]}};
 const {osc,hiss,kit,calm}=Core;
 const S={
   /* la cuerda contra el piso */
@@ -1024,9 +1024,9 @@ const S={
   palma(t){hiss(t,.07,.2,'bandpass',1500,1.1)},
   aplauso(t){for(let k=0;k<46;k++)hiss(t+k*.032+Math.random()*.03,.05,.13*Math.min(1,k/8)*(k>32?(46-k)/14:1),'bandpass',1100+Math.random()*1300,.9)}
 };
-const TX={tortuga:'¡Tortuga!',cojito:'¡De cojito!',reves:'¡Al revés!',trenzado:'¡Trenzado!',pimienta:'¡Pimienta!',alto:'¡Alto!',brinco:'¡Brinco grande!',sigue:'¡Sigue!',entra:'¡Lista, entra!'};
-const LETRA={'una gata de calcetas':'Una gata de calcetas','fue a comprar tres bicicletas':'fue a comprar tres bicicletas','y les echó':'y les echó…','pica pica pica pica':'¡pica, pica, pica, pica!','pica pica':'¡pica, pica!','estornudó la campana':'Estornudó la campana','y se cayó la ventana':'y se cayó la ventana','quién trajo más':'¿Quién trajo más?','el robot cuenta los pasos':'El robot cuenta los pasos','con los dedos en los vasos':'con los dedos en los vasos','se le atora':'Se le atora…','prisa ya pasó de enero':'Prisa ya pasó de enero','porque comió':'porque comió…','y perdió todo el sombrero':'y perdió todo el sombrero','una nube pasa lejos':'Una nube pasa lejos','la gata dio un':'La gata dio un…','y se peinó en los espejos':'y se peinó en los espejos','y luego dio un':'Y luego dio un…','y dijo ya':'y dijo: ¡ya!','ya la cuerda va volando':'Ya la cuerda va volando','échale más':'¡Échale más!','quién puso más':'¿Quién puso más?','ya tocaron':'Ya tocaron…'};
-const GR={n:'La cuerda',p:'¡Pimienta!',g:'¡Brinco grande!',t:'¡Tortuga!',c:'¡De cojito!',r:'¡Al revés!',z:'¡Trenzado!'};
+const TX={tortuga:'¡Tortuga!',cojito:'¡De cojito!',reves:'¡Al revés!',trenzado:'¡Trenzado!',picante:'¡Picante!',alto:'¡Alto!',brinco:'¡Brinco grande!',sigue:'¡Sigue!',entra:'¡Lista, entra!'};
+const LETRA={'una gata de turbante':'Una gata de turbante','fue a comprar un elefante':'fue a comprar un elefante','y les echó':'y les echó…','pica pica pica pica':'¡pica, pica, pica, pica!','pica pica':'¡pica, pica!','estornudó el vigilante':'Estornudó el vigilante','y se cayó del estante':'y se cayó del estante','quién trajo más':'¿Quién trajo más?','el robot cuenta los pasos':'El robot cuenta los pasos','con los dedos en los vasos':'con los dedos en los vasos','se le atora':'Se le atora…','prisa corre por delante':'Prisa corre por delante','porque comió':'porque comió…','y se le derrite un guante':'y se le derrite un guante','una nube pasa lejos':'Una nube pasa lejos','la gata dio un':'La gata dio un…','y se peinó en los espejos':'y se peinó en los espejos','y luego dio un':'Y luego dio un…','y dijo ya':'y dijo: ¡ya!','ya la cuerda va delante':'Ya la cuerda va delante','échale más':'¡Échale más!','quién puso más':'¿Quién puso más?','ya tocaron':'Ya tocaron…'};
+const GR={n:'La cuerda',p:'¡Picante!',g:'¡Brinco grande!',t:'¡Tortuga!',c:'¡De cojito!',r:'¡Al revés!',z:'¡Trenzado!'};
 /* en qué tiempos del compás pega la cuerda */
 const PEGA={u:[0],w:[0,.5,1],e:[0,1,2,3],n:[0,1,2,3],g:[0,1,2,3],p:[0,.5,1,1.5,2,2.5,3,3.5],t:[0,2],c:[0,1.5,2,3.5],r:[.5,1.5,2.5,3.5],z:[0,2/3,4/3,2,8/3,10/3]},PASO={p:.5,z:2/3};
 /* arma vueltas de cuerda y brincos. La regla completa: se brinca en cada golpe, menos en el segundo del brinco grande */
@@ -1040,12 +1040,12 @@ function vueltas(r,B){
   }
   for(const s of r.sl){if(s.aire)continue;s.aire=1;const p=Math.min(s.a,.62);if(p>.36&&s.t>p)r.ev.push({t:s.t-p*.42,f:z=>S.aire(z,p*.4)})}
 }
-/* cuánto dura en el aire: en ¡tortuga! flota, en ¡pimienta! apenas despega */
+/* cuánto dura en el aire: en ¡tortuga! flota, en ¡picante! apenas despega */
 const vuelo=(p,b,q)=>q==='t'?Math.min(.8,p*.72):Math.min(.34,Math.max(.12,(q==='p'?.88:.6)*Math.min(p,b)));
 function build(L){
   const r={notes:[],ev:[],sl:[],av:[],bars:[],letra:[],len:0,tail:.9};
   if(L.lesson){
-    const b=.58,T0=.35;let t=T0,auto=true;const B=[],EMP={pimienta:2.5,alto:2,brinco:2,sigue:2,entra:0,tortuga:1,cojito:2,reves:2,trenzado:2};r.tail=.35;
+    const b=.58,T0=.35;let t=T0,auto=true;const B=[],EMP={picante:2.5,alto:2,brinco:2,sigue:2,entra:0,tortuga:1,cojito:2,reves:2,trenzado:2};r.tail=.35;
     L.seq.forEach(([q,av],i)=>{
       B.push([t,b,q,auto]);const T=t;if(av){r.av.push([T+EMP[av]*b,av,T+4*b]);r.ev.push({t:T+EMP[av]*b-.14,justo:1,f:z=>S.canta(z+.14,av)})}
       if('ptcrz'.includes(q))r.ev.push({t:T+PEGA[q][0]*b-.14,justo:1,f:z=>S.canta(z+.14,q==='p'?'pica':'='+q)});
@@ -1064,7 +1064,7 @@ function build(L){
 
 /* El recreo eterno: cada lugar está grabado haciendo las ocho cosas que puede hacer la cuerda, con sus cuatro acordes, y al jugar se corta el compás que toque.
    Para cambiar de lugar la cuerda siempre se detiene y se oye "¡lista, entra!" ya con la velocidad nueva. */
-const TIPOS='npagtcrz',QUE={p:'pimienta',a:'alto',g:'brinco',t:'tortuga',c:'cojito',r:'reves',z:'trenzado'},az=a=>a[Math.random()*a.length|0];
+const TIPOS='npagtcrz',QUE={p:'picante',a:'alto',g:'brinco',t:'tortuga',c:'cojito',r:'reves',z:'trenzado'},az=a=>a[Math.random()*a.length|0];
 function sinFin(L,r){
   const T=L.data.temas,V=T.map(s=>60/s.b);let j=0,t=.1;r.poda=['bars','sl'];r.secs=[];
   r.mas=()=>{const [p,k]=j<T.length?[j,0]:Core.otra(r,V,118,176,3),s=T[p],rit=2**(k/12),b=s.b/rit,D=4*b;r.ult=p;r.secs.push({t,n:s.n});
@@ -1080,7 +1080,7 @@ function sinFin(L,r){
     const B=[];let par=0;
     q.forEach((c,i)=>{const T0=t+i*D,sig=q[i+1]||'a',z=s.z+(TIPOS.indexOf(c)*4+i%4)*4*s.b;
       r.ev.push({t:T0,justo:1,f:y=>Core.corte(y,L.buf,L.lead+z,D,rit)});B.push([T0,b,c]);
-      const av=i===0?'entra':c==='a'&&sig==='n'?'sigue':sig!=='n'?QUE[sig]:null,EMP={pimienta:2.5,alto:2,brinco:2,sigue:2,entra:0,tortuga:1,cojito:2,reves:2,trenzado:2};
+      const av=i===0?'entra':c==='a'&&sig==='n'?'sigue':sig!=='n'?QUE[sig]:null,EMP={picante:2.5,alto:2,brinco:2,sigue:2,entra:0,tortuga:1,cojito:2,reves:2,trenzado:2};
       if(av){r.av.push([T0+EMP[av]*b,av,T0+D]);voz(av,T0+EMP[av]*b)}
       if(c==='n'){if(!av){const e=i%4%2+2*(par%2);voz('v'+e,T0);r.letra.push([T0,s.r[e]]);if(i%2)par++}else if(av==='tortuga'){voz('y',T0);r.letra.push([T0,'Y la…'])}else if(Math.random()<.7){const e=Math.random()*2|0;voz('m'+e,T0);r.letra.push([T0,s.m[e]])}}
       else if(j<9){if(!av)voz('='+c,T0+PEGA[c]?.[0]*b);else if(av!=='tortuga')voz('-'+c,T0+PEGA[c]?.[0]*b)}});
@@ -1327,13 +1327,13 @@ function draw(g,V,o){
 }
 /* el grito del que da vuelta a la cuerda, con una sílaba a la vez */
 function globo(g,a,t,s,W){
-  const T=TX[a[1]],k=Math.min(1,(t-a[0]+.02)/.09),c={tortuga:'#a5d98a',cojito:'#ffb26b',reves:'#c3b0f2',trenzado:'#ffa9c8',pimienta:ROJ,alto:'#fff',brinco:LIM,sigue:'#ffd64f',entra:'#ffd64f'}[a[1]],z=36;g.font=`400 ${z}px Boogaloo,"Trebuchet MS",sans-serif`;const w=g.measureText(T).width/2+20;
-  g.save();g.translate(0,-248);g.scale(.72+.28*k,.72+.28*k);g.rotate(-.03);t_(g,c,5,()=>g.roundRect(-w,-27,w*2,54,16));for(const e of[-1,1]){t_(g,c,5,()=>{g.moveTo(e*(w-34),22);g.lineTo(e*(w-10),46);g.lineTo(e*(w-14),20)});f(g,c,()=>g.rect(e*(w-24)-12,12,24,12))}g.fillStyle=a[1]==='pimienta'?'#fffdf2':INK;g.textAlign='center';g.textBaseline='middle';g.fillText(T,0,2);g.restore();
+  const T=TX[a[1]],k=Math.min(1,(t-a[0]+.02)/.09),c={tortuga:'#a5d98a',cojito:'#ffb26b',reves:'#c3b0f2',trenzado:'#ffa9c8',picante:ROJ,alto:'#fff',brinco:LIM,sigue:'#ffd64f',entra:'#ffd64f'}[a[1]],z=36;g.font=`400 ${z}px Boogaloo,"Trebuchet MS",sans-serif`;const w=g.measureText(T).width/2+20;
+  g.save();g.translate(0,-248);g.scale(.72+.28*k,.72+.28*k);g.rotate(-.03);t_(g,c,5,()=>g.roundRect(-w,-27,w*2,54,16));for(const e of[-1,1]){t_(g,c,5,()=>{g.moveTo(e*(w-34),22);g.lineTo(e*(w-10),46);g.lineTo(e*(w-14),20)});f(g,c,()=>g.rect(e*(w-24)-12,12,24,12))}g.fillStyle=a[1]==='picante'?'#fffdf2':INK;g.textAlign='center';g.textBaseline='middle';g.fillText(T,0,2);g.restore();
 }
 function part(g){for(const q of st.fx){const k=Math.max(0,q.v/q.m);g.globalAlpha=Math.min(1,k*2.2);if(q.txt){g.font=`400 ${q.z}px Boogaloo,"Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='alphabetic';g.lineWidth=8;g.lineJoin='round';g.strokeStyle=INK;g.strokeText(q.txt,q.x,q.y);g.fillStyle=q.c;g.fillText(q.txt,q.x,q.y)}else f(g,q.c,()=>g.ellipse(q.x,q.y,q.r*(1.5-k*.5),q.r*(1.5-k*.5),0,0,7));g.globalAlpha=1}}
 const di=(txt,x,y,z,c=PAP,v=.75)=>st.fx.push({txt,x,y,z,c,v,m:v,vy:-30});
 const LEC=[['La cuerda','Brinca cada vez que pega en el piso',[['e','entra'],['n'],['n','alto'],['a','entra'],['n'],['n'],['n'],['n','alto'],['f']]],
-  ['¡Pimienta!','La cuerda va al doble durante un compás: ocho brincos',[['e','entra'],['n','pimienta'],['p'],['n','alto'],['a','entra'],['n','pimienta'],['p'],['n'],['n','pimienta'],['p'],['n','alto'],['f']]],
+  ['¡Picante!','La cuerda va al doble durante un compás: ocho brincos',[['e','entra'],['n','picante'],['p'],['n','alto'],['a','entra'],['n','picante'],['p'],['n'],['n','picante'],['p'],['n','alto'],['f']]],
   ['¡Alto!','La cuerda se queda arriba. No brinques hasta después de "¡sigue!"',[['e','entra'],['n','alto'],['a','sigue'],['n','alto'],['a','entra'],['n','alto'],['a','sigue'],['n'],['n','alto'],['a','sigue'],['n','alto'],['f']]],
   ['¡Brinco grande!','Un solo salto para dos vueltas: déjala pasar una vez',[['e','entra'],['n','brinco'],['g'],['n','alto'],['a','entra'],['n','brinco'],['g'],['n'],['n','brinco'],['g'],['n','alto'],['f']]],
   ...[['¡Tortuga!','La cuerda va a la mitad: solo dos brincos en el compás','t','tortuga'],['¡De cojito!','La cuerda cojea: largo, corto, largo, corto','c','cojito'],['¡Al revés!','La cuerda cae justo entre un tiempo y otro','r','reves'],['¡Trenzado!','Tres brincos parejitos donde cabían dos','z','trenzado']].map(([a,b,c,d])=>[a,b,[['e','entra'],['n',d],[c],['n','alto'],['a','entra'],['n',d],[c],['n'],['n',d],[c],['n','alto'],['f']]])];
@@ -1348,7 +1348,7 @@ const G={
   lessons:LEC.map(([name,desc,seq])=>({name,desc,id:'prac',seq})),
   cast:[{name:'Suelta',desc:'Brinca como si no le importara. Si se atora, sí le importa.',draw(g,t){g.translate(2,14);g.scale(.66,.66);const q=(t%.62)/.62,h=q<.62?Math.sin(Math.PI*q/.62)**.7:0,m=t%7>5.4?-2:0;sombra(g,1-h*.3);g.translate(0,m?0:-h*24);suelta(g,t,{h:m?0:h*.8,mood:m})}},
     {name:'Tieso',desc:'Da vueltas perfectas, en ocho pasos exactos.',draw(g,t){g.translate(-14,12);g.scale(.7,.7);const a=Math.round((t%.62)/.62*8)/8*Math.PI*2;sombra(g);tieso(g,t,{mano:[64-Math.sin(a)*8,-104+Math.cos(a)*16],f:a,p:Math.floor(t/.31)})}},
-    {name:'Prisa',desc:'Quisiera darle al doble todo el tiempo. Por eso grita ¡pimienta!',draw(g,t){g.translate(-16,12);g.scale(.72,.72);const a=(t%.5)/.5*Math.PI*2;sombra(g);prisa(g,t,{mano:[54-Math.sin(a)*8,-94+Math.cos(a)*18],canta:t%2<.9&&Math.sin(t*22)>0})}}],
+    {name:'Prisa',desc:'Quisiera darle al doble todo el tiempo. Por eso grita ¡picante!',draw(g,t){g.translate(-16,12);g.scale(.72,.72);const a=(t%.5)/.5*Math.PI*2;sombra(g);prisa(g,t,{mano:[54-Math.sin(a)*8,-94+Math.cos(a)*18],canta:t%2<.9&&Math.sin(t*22)>0})}}],
   build,draw,tick:mover,
   reset(){Object.assign(st,{hit:-9e9,mal:-9e9,bufa:-9e9,sig:0,timb:-9e9,big:0,racha:0,q:'n',k:0});st.fx.length=0},
   onTap(){},
