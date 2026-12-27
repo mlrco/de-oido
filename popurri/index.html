@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<title>Popurrí</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Caprasimo&family=Londrina+Solid:wght@900&family=Mali:wght@700&family=Modak&family=Sansita+Swashed:wght@900&family=Sansita:wght@400;700&family=Sniglet:wght@400;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#0d0720;--pap:#fff6e3;--sol:#ffe14d}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--ink);color:var(--pap);font:400 17px/1.4 Sansita,"Trebuchet MS",sans-serif;overflow:hidden}
+h1,h2,p,figure{margin:0}button,input{font:inherit}h2,#levels b,#calls b,#cast b,#combo{font-family:Boogaloo,"Trebuchet MS",sans-serif;font-weight:400}
+button{min-height:44px;border:3px solid var(--ink);border-radius:12px;background:var(--pap);color:var(--ink);font-weight:700;padding:7px 18px;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none;user-select:none;-webkit-user-select:none}
+header{position:fixed;inset:0 0 auto;padding:clamp(12px,2.6vh,26px) 16px 12px;text-align:center;pointer-events:none;background:var(--ink)}
+h1{display:flex;justify-content:center;gap:clamp(3px,.7vmin,7px);font-size:clamp(40px,9vmin,76px);line-height:1}
+h1 i{font-style:normal;display:grid;place-items:center;width:.98em;height:1.12em;border-radius:.14em;color:var(--ink)}
+h1 i{background:none;border:.055em solid var(--n);color:#fff;text-shadow:0 0 .08em var(--n),0 0 .3em var(--n);box-shadow:0 0 .22em var(--n),inset 0 0 .22em var(--n)}
+h1 .t{font:900 1em/1 "Sansita Swashed",Georgia,serif;--n:#ff3fa4}h1 .m{font:400 1.02em/1 Modak,"Arial Black",sans-serif;--n:#2fe6ff}h1 .s{font:400 .92em/1 Caprasimo,Georgia,serif;--n:#ff5f7e}
+h1 .o{font:900 1.08em/1 "Londrina Solid","Arial Black",sans-serif;--n:#c8ff3d}h1 .c{font:400 1.08em/1 Boogaloo,"Trebuchet MS",sans-serif;--n:#ff8a2b}
+h1 i:nth-of-type(odd){transform:rotate(-4deg) translateY(3%)}h1 i:nth-of-type(even){transform:rotate(3deg) translateY(-3%)}
+.solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header p{margin:14px auto 0;max-width:33em;text-wrap:balance}
+#menu{position:fixed;inset:auto 0 0;padding:16px;background:var(--ink)}#menu>div{max-width:760px;margin:auto}
+#levels button{display:grid;grid-template-columns:1fr auto;column-gap:16px;width:100%;text-align:start;padding:11px 20px 13px;border:0;border-radius:16px;background:var(--c);color:var(--t);line-height:1.2;transition:transform .12s}
+#levels button:hover{transform:scale(1.015)}#levels b{font-size:31px;line-height:1;grid-row:1/3;align-self:center}#levels span{display:block!important;font-size:15px;font-weight:700;text-align:end}
+#foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#foot button{border-color:#5a4d80;background:var(--ink);color:var(--pap);font-size:15px;padding:6px 14px}#foot button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
+#hud{position:fixed;inset:0 0 auto;padding:10px 12px;display:flex;gap:12px;align-items:center;pointer-events:none}#hud button{pointer-events:auto;padding:4px 16px}
+#bar{flex:1;height:14px;border-radius:9px;background:var(--pap);border:3px solid var(--ink);overflow:hidden}#bar i{display:block;height:100%;width:0;background:var(--sol)}
+#combo{font-size:23px;min-width:104px;text-align:end;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill}
+.over{position:fixed;inset:0;display:grid;place-items:center;padding:16px;overflow:auto;background:#0d0720c4}
+.card{width:min(100%,470px);background:var(--pap);color:var(--ink);border:5px solid var(--ink);border-radius:22px;padding:24px}.card.big{width:min(100%,720px)}
+.card h2{font-size:35px;line-height:1.02}.card p{margin-top:8px}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}.row button{background:#fff}.row .go{background:var(--sol)}
+.meter{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;margin-top:9px;font-weight:700}.meter div{height:16px;border-radius:9px;background:#e4d8c4;overflow:hidden}.meter i{display:block;height:100%;background:#c4207a}.meter span:last-child{text-align:end}
+.card label{display:block;margin-top:16px;font-weight:700}.card input[type=range]{width:100%;height:44px;accent-color:#c4207a;margin:0;display:block}.card input[type=checkbox]{width:24px;height:24px;accent-color:#c4207a;vertical-align:-6px;margin:0 10px 0 0}
+#pad{width:100%;min-height:90px;margin-top:8px;border-radius:16px;background:var(--sol);font-size:18px;touch-action:none}
+#calls{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-top:14px}#calls button{text-align:start;padding:9px 14px;background:#fff;line-height:1.25}#calls b{display:block;font-size:22px}#calls span{font-weight:400;font-size:15px}
+#cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin-top:14px}#cast canvas{width:100%;height:auto;display:block;background:#2b1470;border-radius:14px}#cast b{display:block;font-size:24px;margin-top:6px}#cast span{font-size:15px;line-height:1.35;display:block}
+@media(max-width:680px){#levels button{display:block;text-align:center;padding:9px 14px 11px}#levels b{font-size:30px}#levels span{font-size:14px;text-align:center}#levels b+span{margin-top:3px}}@media(max-width:400px){.meter{grid-template-columns:8em minmax(0,1fr) 3.2em}}
+@media(max-height:560px){header p{display:none}header{padding-block:8px}h1{font-size:36px}}
+</style>
+</head>
+<body>
+<script src="core.js"></script>
+<script src="juegos.js"></script>
+<script>
+{
+/* tramos: [juego, compás donde empieza, cuántos dura, vuelta]. Todo lo demás dice en qué tiempo cae cada señal; lo escribe arma.py */
+const PLAN={"bpm":[126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,126,128,128,128,128,128,128,128,128,130,130,130,130,130,130,130,130,132,132,132,132,132,132,134,134,134,134,134,134,134,134,134,134,134,134,134,134,134],"tramos":[["tlacuache",0,2,0],["tlacuache",2,4,1],["masa",6,4,1],["salud",10,4,1],["ola",14,4,1],["cuerda",18,8,2],["tlacuache",26,2,2],["salud",28,2,2],["masa",30,2,2],["ola",32,2,2],["tlacuache",34,1,3],["masa",35,1,3],["salud",36,1,3],["ola",37,1,3],["cuerda",38,2,3],["maquina",40,15,4]],"tl":["........","........","l...l...","l.l.l...","e...e...","l.l.....","........","........","........","........","........","........","........","........","........","........","........","........","........","........","........","........","........","........","........","......l.","h.h.l...","l.l.....","........","........","........","........","........","......l.","l.l.....","........","........","........","........","........","........","........","........","....l...","....l...","....l...","....l...","....l...","....l...","....l...","....l...","......l.","........","........","........"],"lad":"7276818488727681848872768184887276818488727781848974798386917276818488727681848872778184897479838691727681848872768184887276818488767983889172768184887277818489727679848874798386917276818488727681848872778184897479838691727681848872767984887277818489747983869172768184887479838691727681848876798388917277818489747983869172768184887479838691727579848772758084877277808489747782868972757984877477828689727579848772757984877275798487727580848772758084877277808489727780848974778286897477828689727580848774778286897477828689727579848774778286897275798487","ma":[{"x":24,"mv":"NNDNNDN","pd":"pan","gr":"dale","n":3.5,"k":9,"ch":[[9,0,4],[9,0,4],[5,9,0],[7,11,2]]},{"x":120,"mv":"RN","pd":"dona","gr":"","n":1.5,"k":9,"ch":[[5,9,0],[7,11,2]]},{"x":140,"mv":"D","pd":"cuerno","gr":"","n":0.5,"k":0,"ch":[[8,0,3]]}],"mz":[[164,165,72],[168,169,75],[172,173,80],[176,177,84],[180,181,72],[184,185,77],[188,189,82],[192,193,86],[196,197,72],[200,201,77],[207,208,79]],"km":0,"sa":[[39,"V",9],[42,"V",9],[44.5,"C",9],[48,"E",9],[52,"C",9],[111,"C",9],[113,"V",9],[116,"C",9],[143,"V",0],[182,"V",0],[186,"V",0],[190,"V",0],[194,"V",0],[198,"V",0],[206,"V",0]],"ol":[["i",26.19048,0.47619,57,[87.8083,2.015,0.0396]],["b",28.57143,0.47619,57,[89.8732,1.994,0.0411]],["d",30.95238,0.47619,57,[91.917,1.59,0.0879]],["q",32.38095,0.47619,57,[93.557,1.619,0.1188]],["s",59.9011,0.461538,57,[95.226,1.551,0.1037]],["q",61.28571,0.461538,57,[96.8272,1.577,0.1188]],["d",69.05495,0.454545,60,[98.4546,1.525,0.0879]],["i",87.50135,0.447761,60,[100.0296,1.902,0.0396]],["i",89.29239,0.447761,60,[100.0296,1.902,0.0396]],["b",95.11329,0.447761,60,[101.9811,1.904,0.0411]],["s",97.79986,0.447761,60,[103.9346,1.519,0.1037]],["g",99.5909,0.447761,60,[105.5033,1.548,0.1]]],"cu":[[18,"e","","entra"],[19,"n","ya la cuerda va volando",""],[20,"n","échale más","pimienta"],[21,"p","pica pica pica pica",""],[22,"n","quién trajo más","brinco"],[23,"g","",""],[24,"n","ya tocaron","alto"],[25,"a","",""],[37,"","","sigue"],[38,"n","échale más","pimienta"],[39,"p","pica pica pica pica",""],[49,"n","échale más","pimienta"],[50,"p","pica pica","alto"],[51,"a","",""],[52,"u","",""],[53,"w","",""],[54,"u","",""]],"av":{"entra":0,"pimienta":2.5,"alto":2,"sigue":2,"brinco":2},"M":40,"entra":{"masa":1,"tlacuache":3,"salud":5,"ola":7,"cuerda":9},"pasos":{"masa":[5,9,13,17,21,25,29,33,37,41,48,52,52.5,53,56],"tlacuache":[15.0,19.0,23.0,27.0,31.0,35.0,39.0,43.0,48.0,52,52.5,53,56],"salud":[24,28,32,36,40,48,52,52.5,53,56],"ola":[30,34,48,52,52.5,53,56],"cuerda":[36,37,38,39,40.0,40.5,41.0,41.5,42.0,42.5,43.0,43.5,48,52,52.5,53,56]},"fin":218};
+const J=Core.juegos, {con,calm}=Core, INK='#0d0720', ORDEN=['tlacuache','masa','salud','ola','cuerda'];
+const NOM={tlacuache:'Turno de tlacuache',masa:'Manos en la masa',salud:'¡Salud!',ola:'La ola',cuerda:'A la cuerda'};
+/* un archivo de sonidos para los cinco: cada juego lo ve como si fuera su banco de siempre. El bombo es de la máquina */
+const BANCO={song:'banco.mp3',data:{size:1287150,m:{"bombo": [65.5137, 0.35, 0, 0.0]}}};
+for(const k of ORDEN)if(J[k].bank)Object.defineProperties(J[k].bank,{buf:{get:()=>BANCO.buf},lead:{get:()=>BANCO.lead}});
+const BAR=[0];for(const b of PLAN.bpm)BAR.push(BAR.at(-1)+240/b);
+const T=x=>{const i=Math.max(0,Math.min(PLAN.bpm.length-1,Math.floor(x/4)));return BAR[i]+(x-i*4)*60/PLAN.bpm[i]};
+/* y al revés: en qué tiempo de la canción va el segundo t */
+const enX=t=>{let i=BAR.findLastIndex(b=>b<=t);i=Math.max(0,Math.min(PLAN.bpm.length-1,i));return i*4+(t-BAR[i])*PLAN.bpm[i]/60};
+const TRAMO=PLAN.tramos.map(([k,c,n,v])=>({k,c,n,v,t:BAR[c],fin:BAR[c+n]})), MQ=TRAMO.at(-1), Q=(m,x=0)=>(PLAN.M+m)*4+x;
+/* la máquina: en qué segundo entra cada quien. El orden de las viñetas es el orden en que entran */
+const FILA_=['masa','tlacuache','salud','ola','cuerda'], ENTRA=FILA_.map(k=>({k,t:k==='masa'?MQ.t:T(Q(PLAN.entra[k]))}));
+const dentro=t=>ENTRA.filter(e=>e.t<=t+.001).map(e=>e.k);
+/* lo que cada juego cree que es su nivel */
+const NIV={tlacuache:{id:'dos',sky:['#5b3a86','#c06a9a']},masa:{id:'harina'},salud:{id:'sala'},ola:{id:'primer',letra:1},cuerda:{id:'demo'}};
+
+/* ---------- partida: cada juego arma sus propias señales con sus propias funciones; aquí solo se dice en qué tiempo */
+const bx=x=>60/PLAN.bpm[Math.max(0,Math.min(PLAN.bpm.length-1,Math.floor((x+1)/4)))];
+const ARMA={
+  tlacuache:()=>J.tlacuache.build({data:{bpm:PLAN.bpm,lad:PLAN.lad,parts:[['',PLAN.tl,'']]}}),
+  masa(){const {horneada,S}=J.masa._,r={notes:[],ev:[],P:[],G:[],S:[],H:[],total:PLAN.ma.length+1};
+    const grito=(x,k)=>{for(const [s,txt,y,d] of[['da','¡Da',-1,.45],['le','le!',-.5,.42]]){const t=T(x+y),t2=T(x+y+d);r.G.push({t,t2,txt,k:1});r.ev.push({t:t-.15,justo:1,f:w=>S.grita(w+.15,s,k,t2-t,.8)})}};
+    for(const z of PLAN.ma){const q=x=>T(z.x+x);if(z.gr)grito(z.x,z.k);horneada(r,z,q);r.ev.push({t:q(z.n*4-.95),f:S.din})}
+    /* en la máquina solo queda lo de siempre, una vez por compás: el mazo en el uno y tú en el dos */
+    const a=PLAN.mz,q=x=>T(a[0][0]+x);grito(a[0][0],PLAN.km);r.S.push({t:q(0),fin:T(a.at(-1)[1])+.5,t2:T(a.at(-1)[1])+1.4,pd:'pizza',auto:false,T:q,n:12,tu:q(1)});
+    for(const [x,y,m] of a){const t=T(x),F={N:[],t},n={t:T(y),s:0,m,F,g:'N',group:'Normales',b:T(y+1)-T(y)};F.N.push(n);r.notes.push(n);r.P.push({t,k:0,vuelo:0});r.ev.push({t,justo:1,f:w=>S.pum(w,0)})}
+    return r},
+  salud(){const {estornudo,vacio}=J.salud._,r=vacio('VEC');for(const [x,w,k] of PLAN.sa)estornudo(r,T(x),bx(x),w,0,k,1);return r},
+  ola(){const {ola,vacio}=J.ola._,r=vacio();for(const [w,t,b,K,v] of PLAN.ol)ola(r,w,t,b,K,1,BANCO,v);return r},
+  cuerda(){const {vueltas,vuelo}=J.cuerda._,r={notes:[],ev:[],sl:[],av:[],bars:[],letra:[]};
+    vueltas(r,PLAN.cu.filter(c=>c[1]).map(([b,q])=>[BAR[b],60/PLAN.bpm[b],q]));
+    for(const [b,,ver,av] of PLAN.cu){const can=(n,t,v)=>r.ev.push({t:t-.17,justo:1,f:z=>Core.silaba(z+.17,n,0,v)});
+      if(av){const t=T(b*4+PLAN.av[av]);r.av.push([t,av,BAR[b+1]]);can('@'+av+b,t,.8)} if(ver){r.letra.push([BAR[b],ver]);can('@v'+b,BAR[b],.58)}}
+    return r}
+};
+/* en los últimos gritos todos se mueven con la porra: notas de mentiras, que solo sirven para que cada juego reaccione */
+const compas=(k,t,m)=>({tlacuache:{k:'l',m,fin:1},masa:{m,F:{N:[]},g:'N'},salud:{w:'V'}}[k]);
+function build(L){
+  if(L.gk){const r=con(L.gk,()=>J[L.gk].build(L));r.sub={[L.gk]:r};for(const e of r.ev){const f=e.f;e.f=z=>con(L.gk,()=>f(z))}return r}
+  const r={sub:{},notes:[],ev:[],len:T(PLAN.fin)+.9,tail:1.5};let N=[];
+  for(const k of ORDEN){const s=r.sub[k]=con(k,ARMA[k]);s.L=NIV[k];
+    for(const n of s.notes){n.gk=k;n.group=NOM[k];N.push(n)}
+    for(const e of s.ev)r.ev.push({t:e.t,justo:e.justo,f:z=>con(k,()=>e.f(z))})}
+  /* cuando varios juegos piden lo mismo en el mismo instante es un solo toque: uno manda y los demás lo siguen */
+  N.sort((a,b)=>a.t-b.t);const F0=T(Q(12))+.05;
+  for(let i=0;i<N.length;){let j=i+1;while(j<N.length&&N[j].t-N[i].t<.012)j++;const a=N.slice(i,j),n=a.find(q=>q.par)||a.find(q=>q.gk==='ola')||a.find(q=>q.gk==='cuerda')||a[0];i=j;
+    if(a.length>1)n.con=a.filter(q=>q!==n);
+    if(n.t>F0&&!n.up)n.con=[...(n.con||[]),...['tlacuache','masa','salud'].map(k=>({t:n.t,s:0,gk:k,deco:1,...compas(k,n.t,[72,75,79,84][i%4])}))];
+    if(n.t>=MQ.t){n.maq=1;n.group='La máquina'}r.notes.push(n)}
+  /* las señales de quienes ya llevan un rato en la máquina bajan de volumen para dejarle lugar al que entra */
+  const mz=(m,v,x=0)=>r.ev.push({t:T(Q(m,x))-.06,justo:1,f:z=>Core.mezcla(v,z)});
+  mz(0,.95);mz(3,{masa:.8});mz(5,{masa:.7,tlacuache:.66});mz(7,{salud:.62,tlacuache:.6,masa:.62});mz(9,{salud:.3,tlacuache:.32,masa:.45,cuerda:.9});mz(11,{salud:.62,tlacuache:.55,masa:.7,ola:1.05,cuerda:.8});
+  return r;
+}
+const de=(r,t)=>r.L?.gk?{k:r.L.gk,v:0,t:0,n:99}:TRAMO.findLast(s=>s.t<=t+.001)||TRAMO[0];
+const todas=n=>[n,...(n.con||[])];
+let ahora=null;
+
+/* ---------- escena */
+const VS={}, vista=(k,V)=>{const q=VS[k]??={};return Object.assign(q,{W:V.W,H:V.H,top:64,floor:V.H*(J[k].floor||.86),goalTop:64,goalFloor:V.H*(J[k].floor||.86),dark:V.dark,calm})};
+/* dónde está quien juega en cada escena (en las medidas de esa escena), cuánto espacio pide y con qué medidas calcula su tamaño ese juego */
+const FOCO={tlacuache:[142,-240,150,290,490,478],masa:[70,-120,215,220,440,345],salud:[64,-145,232,230,468,372],ola:[-30,-250,170,210,444,427],cuerda:[0,-84,165,190,424,300]},
+  FILA={tlacuache:[10,-236,400,300],masa:[0,-146,400,236],salud:[0,-150,440,220],ola:[-10,-236,400,215],cuerda:[0,-92,400,200]};
+/* hasta dónde agranda cada juego su propio dibujo; de ahí para arriba lo agranda la viñeta */
+const TOPE={tlacuache:1.45,masa:1.6,salud:1.5,ola:1.7,cuerda:1.6};
+function cuadro(g,k,c,V,o){
+  const [fx,fy,aw,ah]=(c.fila?FILA:FOCO)[k],[,,,,mw,mh]=FOCO[k];
+  /* si a la viñeta le sobra espacio (cuando apenas hay una o dos) se ve el lugar completo, no solo al personaje */
+  const z=c.fila?1:Math.min(1,Math.max(0,(c.w/c.h-.95)/.6)),X=fx*(1-z),AW=aw+(mw*.94-aw)*z,AH=ah+(mh*1.06-ah)*z,Y=fy+(-mh*.46-fy)*z,S0=Math.min(c.w/AW,c.h/AH),S=Math.min(TOPE[k],S0),ex=S0/S,cw=c.w/ex,ch=c.h/ex,W=Math.max(cw+2*Math.abs(X)*S+40,mw*S),h=mh*S,floor=ch+Math.abs(Y)*S+h,q={W,H:floor+ch,top:floor-h,floor,goalTop:floor-h,goalFloor:floor,dark:0,calm};
+  g.save();g.beginPath();c.p.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();g.translate(c.cx,c.cy);g.scale(ex,ex);g.translate(-W/2-X*S,-floor-Y*S);
+  con(k,()=>J[k].draw(g,q,o));g.restore();
+}
+/* viñetas con cortes en diagonal: a lo ancho o a lo alto, lo que deje más grandes a los personajes. an: cuánto mide cada una (entre todas suman 1) */
+let lento=.016,cuad=0;
+const apaisado=(W,H)=>W/5/H>.34||W>H*1.25;
+function vinetas(g,V,o,y0,y1,ks=ORDEN,an=ks.map(()=>1/ks.length),pasos=0){
+  const {W}=V,H=y1-y0,ancho=apaisado(W,H),L=[],d=ancho?Math.min(26,W*.02):Math.min(16,H*.02);let ac=0;
+  ks.forEach((k,i)=>{const a=ac,b=i===ks.length-1?1:ac+an[i],e=q=>q<=.001||q>=.999?0:d;ac=b;if(b-a<.004)return;
+    L.push(ancho?{k,p:[[a*W+e(a),y0],[b*W+e(b),y0],[b*W-e(b),y1],[a*W-e(a),y1]],w:W*(b-a),h:H,cx:(a+b)/2*W,cy:(y0+y1)/2}:{k,fila:1,p:[[0,y0+a*H+e(a)],[W,y0+a*H-e(a)],[W,y0+b*H-e(b)],[0,y0+b*H+e(b)]],w:W,h:H*(b-a),cx:W/2,cy:y0+(a+b)/2*H})});
+  /* si el aparato no alcanza con cuatro o cinco escenas a la vez, se turnan: la mitad en un cuadro y la otra mitad en el que sigue */
+  const turno=pasos&&L.length>3&&lento>.023?++cuad:-1;L.forEach((c,i)=>{if(turno<0||(i+turno)%2===0)cuadro(g,c.k,c,V,o(c.k))});
+  g.strokeStyle=INK;g.lineWidth=ancho?9:8;g.lineCap='square';g.beginPath();for(const c of L.slice(1)){g.moveTo(...c.p[0]);g.lineTo(...(ancho?c.p[3]:c.p[1]))}g.stroke();
+  if(pasos>0)for(const c of L)secuencia(g,c,ancho,y1,pasos,V);
+}
+/* la tira de pasos de cada viñeta: ocho casillas por compás, prendidas donde ese juego pone su golpe */
+const LUZ={masa:'#2fe6ff',tlacuache:'#ff3fa4',salud:'#ff5f7e',ola:'#c8ff3d',cuerda:'#ff8a2b'};
+function secuencia(g,c,ancho,y1,x,V_){
+  const xm=x-Q(0),b=Math.floor(xm/4),ah=(xm-b*4)*2,G=PLAN.pasos[c.k],w=ancho?Math.min(c.w*.8,300):Math.min(c.w*.62,260),u=w/8,h=ancho?Math.min(24,u*.9):13,x0=c.cx-w/2+(ancho?Math.min(14,V_.W*.011):0),y=ancho?c.p[0][1]+62:c.p[3][1]-h-11;
+  g.save();g.fillStyle='#0d0720d0';g.beginPath();g.roundRect(x0-6,y-6,w+12,h+12,8);g.fill();
+  for(let q=0;q<8;q++){const on=G.some(z=>Math.abs(z-b*4-q/2)<.1),aq=Math.floor(ah)===q,k=aq?1-(calm?0:(ah-q)*.7):0;g.globalAlpha=on?.7+.3*k:.26+.4*k;g.fillStyle=on?LUZ[c.k]:'#8b7fc0';g.beginPath();g.roundRect(x0+q*u+2,y-(on&&aq&&!calm?3*k:0),u-4,h,4);g.fill();if(on&&aq){g.globalAlpha=.35*k;g.fillStyle=LUZ[c.k];g.beginPath();g.roundRect(x0+q*u-3,y-6,u+6,h+12,7);g.fill()}}
+  g.restore();
+}
+const fx=[];
+function fiesta(V,n=90){if(calm)return;for(let i=0;i<n;i++)fx.push({x:Math.random()*V.W,y:-20-Math.random()*V.H*.5,vx:(Math.random()-.5)*60,vy:180+Math.random()*220,a:Math.random()*6,c:NEO.TODOS[i%6],r:4+Math.random()*5,v:2.6})}
+/* un poco antes de cada cambio se limpia el juego que entra: nada de lo que quedó en el aire la vez pasada */
+const LIMPIA=[...TRAMO.slice(0,-1),...ENTRA];
+function prepara(r,t){for(const s of LIMPIA){if(r.listo?.has(s)||t<s.t-.35)continue;(r.listo??=new Set).add(s);if(s.t<.1)continue;const h=de(r,t),hoy=h===MQ?dentro(t):[h.k];if(!hoy.includes(s.k)){con(s.k,()=>J[s.k].reset(r.sub[s.k]));if(s.k==='tlacuache')for(const n of r.sub.tlacuache.vuelo)if(n.t0<s.t-1)n.fin=1}}}
+let Vh=null;
+function draw(g,V,o){
+  Vh=V;lento+=(Math.min(.1,o.dt||.016)-lento)*.06;const r=o.run;if(!r){NEO.x=o.sec*2.1;vinetas(g,V,()=>o,V.top,V.floor);return}
+  const t=r.now,s=ahora=de(r,t);NEO.x=r.L.gk?Math.max(0,t*1.75):Math.max(0,enX(t));if(!r.L.gk)prepara(r,t);
+  if(s!==MQ){con(s.k,()=>J[s.k].draw(g,vista(s.k,V),{...o,run:r.sub[s.k]}));return}
+  /* la máquina: cada quien que entra empuja a los demás. De pie, las viñetas van una sobre otra y dejan libres la barra de arriba y el renglón de la letra */
+  const pie=!apaisado(V.W,V.H),z=Math.min(34,V.W*.082),A=ENTRA.map((e,i)=>i?Math.min(1,Math.max(0,(t-e.t)/(calm?.01:.22))):1).map(u=>1-(1-u)**3),S=A.reduce((a,b)=>a+b,0),x=enX(t);
+  if(pie){g.fillStyle=INK;g.fillRect(0,0,V.W,V.H)}
+  vinetas(g,V,k=>({...o,run:r.sub[k]}),pie?62:0,pie?V.H-z*2.7:V.H,FILA_,A.map(u=>u/S),x<Q(11)?x:x<Q(12)?0:-1);
+  /* justo antes del ¡ya! se apagan las luces */
+  if(x>=Q(11)&&x<Q(12)){g.fillStyle=`rgba(13,7,32,${.62*Math.min(1,(x-Q(11))*4)})`;g.fillRect(0,0,V.W,V.H)}
+}
+/* a oscuras no se dibuja nada, pero las medidas de cada escena sí hacen falta para poner los ojos en su lugar */
+const nada=Object.assign(document.createElement('canvas'),{width:8,height:8}).getContext('2d');
+function tick(o){const r=o.run,s=ahora=de(r,r.now);NEO.x=r.L.gk?Math.max(0,r.now*1.75):Math.max(0,enX(r.now));if(!r.L.gk)prepara(r,r.now);
+  const ks=s===MQ?dentro(r.now):[s.k];for(const k of ks)con(k,()=>{if(Vh&&o.ojos!==0&&(r.med??={})[k+s.t]===undefined){r.med[k+s.t]=1;J[k].draw(nada,vista(k,Vh),{...o,run:r.sub[k]})}J[k].tick?.({...o,run:r.sub[k]})})}
+const LETRA={tlacuache:['900','"Sansita Swashed",Georgia,serif','#ff3fa4'],masa:['400','Modak,"Arial Black",sans-serif','#2fe6ff'],salud:['400','Caprasimo,Georgia,serif','#ff5f7e'],ola:['900','"Londrina Solid","Arial Black",sans-serif','#c8ff3d'],cuerda:['400','Boogaloo,"Trebuchet MS",sans-serif','#ff8a2b'],maquina:['400','Boogaloo,"Trebuchet MS",sans-serif','#ffe14d']};
+/* la primera vez que sale cada juego, su nombre en neón y con su propia letra */
+function etiqueta(g,V,k,txt,u){const [w,fa,c]=LETRA[k],z=Math.min(30,V.W*.07,V.H*.058),e=calm?1:Math.min(1,u/.12),fnt=`${w} ${z}px ${fa}`;g.save();g.font=fnt;const a=g.measureText(txt).width+z*1.5,h=z*1.75;g.translate(V.W/2,k==='salud'||V.H<480&&/^La m/.test(txt)?V.H-h*.9:(k==='maquina'?112:72)+h/2);g.rotate(-.025);g.scale(.7+.3*e,.7+.3*e);
+  g.fillStyle=INK;g.beginPath();g.roundRect(-a/2-5,-h/2-5,a+10,h+10,14);g.fill();NEO.tubo(g,c,3.4,()=>g.roundRect(-a/2,-h/2,a,h,10),.8);NEO.letras(g,txt,0,z*.06,fnt,c,.5+.5*NEO.p);g.restore()}
+/* quién manda en la máquina: de quién es la letra de abajo y a quién le cuentan los toques de más */
+const manda=t=>{const x=enX(t);return x>=Q(11)?'ola':x>=Q(9)?'cuerda':dentro(t).at(-1)};
+function over(g,V,o){
+  const r=o.run;if(r&&['play','pause'].includes(o.mode)){const t=r.now,s=de(r,t),mq=s===MQ,k=mq?manda(t):s.k;
+    if(r.L.gk||!['masa','salud'].includes(k))con(k,()=>J[k].over?.(g,vista(k,V),{...o,run:r.sub[k]}));
+    if(!o.pit&&!r.L.gk){if((s.v===1||s.c===TRAMO[5].c)&&t-s.t<1.7)etiqueta(g,V,s.k,NOM[s.k],t-s.t);
+      if(mq){const x=enX(t);if(x<Q(2))etiqueta(g,V,'maquina','La máquina: entran uno por uno',t-s.t);else if(x>=Q(8)&&x<Q(9))etiqueta(g,V,'maquina','¡Tú eres el bombo!',t-T(Q(8)))}}}
+  for(let i=fx.length-1;i>=0;i--){const q=fx[i];if((q.v-=o.dt)<=0||q.y>V.H+20){fx.splice(i,1);continue}q.x+=q.vx*o.dt;q.y+=q.vy*o.dt;q.a+=o.dt*4;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.r,-q.r*.55,q.r*2,q.r*1.1);g.restore()}
+}
+const quien=()=>!ahora?'tlacuache':ahora===MQ?manda(Core.run?.now||MQ.t):ahora.k;
+/* lo que pasa con una nota le pasa al juego que la puso */
+const reparte=(L,s,q,fn)=>{const by={};for(const n of L)for(const m of todas(n)){if(m.deco&&s===2)continue;m.s=s;if(q!==undefined)m.q=q;(by[m.gk||quien()]??=[]).push(m)}for(const k in by)con(k,()=>fn(J[k],by[k]))};
+const tarjeta=(k,name,desc,o)=>({gk:k,name,desc,id:'prac',...o});
+const G={
+  id:'popurri',gestos:1 /* el gol se aguanta */,name:'<span class="solo">Popurrí</span><i class="t" aria-hidden="true">P</i><i class="o" aria-hidden="true">o</i><i class="s" aria-hidden="true">p</i><i class="m" aria-hidden="true">u</i><i class="c" aria-hidden="true">r</i><i class="t" aria-hidden="true">r</i><i class="s" aria-hidden="true">í</i>',
+  songVol:1.06,floor:.86,bank:BANCO,get night(){return J[quien()].night},
+  text:{scene:'Escena: los cinco juegos, de noche y con luces de fiesta, se van turnando la pantalla. Cuál toca se oye justo antes de cada cambio',intro:'Cinco juegos en una sola canción. Justo antes de cada cambio se oye el que sigue, y al final entran todos juntos, uno por uno.',
+    dark:'Con los ojos cerrados',learn:'Práctica',quit:'Salir al menú',other:'Volver al menú',guide:'Mostrar las ayudas de cada juego',
+    learnp:'Una señal de cada juego, igual que en el juego original. Primero se toca sola y luego te toca a ti.',learnend:'Un truco: no pienses en cuál juego sigue. Oye la señal y tus manos se acuerdan.',
+    ranks:['¡Eres el bombo!','Casi ni se notaron los cambios','Se te cruzaron un par de juegos','Llegabas tarde a cada mudanza','Se fue la luz en plena fiesta'],count:(a,b)=>`Acertaste ${a} de ${b}.`,help:'Fíjate en el último tiempo antes de cada cambio: ahí se oye el juego que sigue.',burnt:()=>'',endless:()=>'',over:''},
+  levels:[{id:'techno',name:'Techno',note:'Cinco juegos y una máquina de ritmo',niv:'Media',sub:'126 a 134 bpm',song:'popurri.mp3',data:{size:2086706},color:'#ff3fa4',ink:INK}],
+  lessons:[tarjeta('tlacuache','Limón, huevo y elote','Turno de tlacuache. El tic-tic cae un tiempo después; el cacareo, uno y medio; el silbido, dos',{map:['........','l...l...','h.......','e.......','h...l...','l...l...','h.......','e.......','h...l...','........']}),
+    tarjeta('masa','¡Doble! y ¡rápido!','Manos en la masa. ¡PUM! y volteas. Con “¡doble!”, dos y dos; con “¡rápido!”, entre golpe y golpe',{demo:'NDNRN',tu:'NNDNRNDN'}),tarjeta('salud','La vaca y el colibrí','¡Salud! La vaca respira dos veces; el colibrí, cuatro rapiditas. Siempre igual de separados',{demo:'V0 C4',nd:8,tu:'V0 C4 V8 C10 V12',nt:16,van:'VC'}),
+    tarjeta('ola','Los gritos','La ola. La primera palabra dice cuál grito es',{demo:'i4 b4 q4 s4',tu:'i4 b4 q4 s4 d4 g4',letra:1}),tarjeta('cuerda','¡Pimienta! y ¡brinco grande!','A la cuerda. Un brinco por golpe; con “¡pimienta!”, el doble',{seq:[['e','entra'],['n','pimienta'],['p'],['n','alto'],['a','entra'],['n'],['n','pimienta'],['p'],['n','alto'],['f']]})],
+  cast:[['tlacuache',0],['masa',1],['salud',0],['ola',0],['cuerda',0]].map(([k,i])=>({...J[k].cast[i],draw:(g,t)=>con(k,()=>J[k].cast[i].draw(g,t))})),
+  build,draw,tick,over,
+  reset(r){ahora=null;fx.length=0;for(const k of ORDEN)con(k,()=>J[k].reset(r?.sub?.[k]||null))},
+  onTap(l){con(quien(),()=>J[quien()].onTap?.(l))},
+  onLibre(){con('ola',()=>J.ola.onLibre?.())},
+  onHit(all,q,why){const n=all[0];if(n.maq&&!n.up)Core.muestra(Core.ac.currentTime,'bombo',0,n.con?.some(m=>m.deco)?.95:.62);reparte(all,1,q,(j,L)=>j.onHit(L,q,j===J[n.gk]?why:''));if(n.t>=T(Q(12))-.01&&!n.up&&Vh)fiesta(Vh,n.par?120:45)},
+  onMiss(n,why){reparte([n],2,undefined,(j,L)=>j.onMiss(L[0],j===J[n.gk]?why:''))},
+  onStray(){con(quien(),()=>J[quien()].onStray())},
+  onBurn(n){con(n.gk||quien(),()=>J[n.gk||quien()].onBurn(n))},
+  eyes(g,V,o){const k=quien();con(k,()=>J[k].eyes(g,vista(k,V),{...o,run:o.run?.sub?.[k]||null}))}
+};
+/*hook*/
+Core.start(G);
+}
+</script>
+</body>
+</html>

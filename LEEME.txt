@@ -1,5 +1,5 @@
 DE OÍDO
-Once juegos de ritmo.
+Doce juegos de ritmo y un popurrí.
 
 IMPORTANTE: si abres index.html con doble clic, el menú se ve bien pero las
 canciones no cargan. No es una falla: los navegadores no dejan que una página
