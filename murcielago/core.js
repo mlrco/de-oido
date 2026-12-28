@@ -106,7 +106,7 @@ function acaba(){ if(run?.mas&&[...run.viejas,...run.notes].some(n=>n.s===1||n.s
 const SUBE=.0155, BAJA=.125;
 function peso(n){ let k=0,a=-9; for(const x of run.notes){if(x.t<n.t-.012)continue;if(x.t>n.t+8)break;if(x.no||x.auto||x.t-a<.012&&!G.lanes)continue;a=x.t;k++} return 8/Math.max(4,Math.min(32,k)) }
 function pega(n){ const gemela=!G.lanes&&run.notes.some(x=>x!==n&&x.s===2&&Math.abs(x.t-n.t)<.012); if(n.F)n.F.mal=1; run.life=Math.max(0,run.life-(gemela?0:run.L.endless?BAJA*(G.duro||1)*peso(n):.06)) }
-function sobra(){ run.stray++; run.combo=0; run.life=Math.max(0,run.life-.03) }
+function sobra(t){ run.stray++; run.sueltos.push(t); run.combo=0; run.life=Math.max(0,run.life-.03) }
 
 /* ---------- partida ---------- */
 let quiero=null; /* lo último que se tocó: si mientras carga se toca otra cosa o se sale, lo anterior ya no arranca */
@@ -116,7 +116,7 @@ function play(L){
   audio().then(()=>{
     if(quiero!==L)return; quiero=null; relA=-1;
     if(L.song)for(const x of G.levels)if(x!==L){x.buf=null;if(x.voz&&x.voz!==L.voz)x.voz.buf=null}
-    newBus(); run=G.build(L); run.L=L; Object.assign(run,{ei:0,combo:0,top:0,stray:0,errs:[],grace:-1,life:.7,viejas:[],quemadas:0,pitch:set.dark&&!L.lesson,start:ac.currentTime+.5-(run.salta||0)});
+    newBus(); run=G.build(L); run.L=L; Object.assign(run,{ei:0,combo:0,top:0,stray:0,sueltos:[],errs:[],grace:-1,life:.7,viejas:[],quemadas:0,pitch:set.dark&&!L.lesson,start:ac.currentTime+.5-(run.salta||0)});
     run.notes.sort((a,b)=>a.t-b.t); run.ev.sort((a,b)=>a.t-b.t); drift=null; songF=songA=null;
     /* run.salta: una canción puede empezar más adelante, para no repetir una entrada larga que ya se vio */
     const S0=run.salta||0; while(run.ei<run.ev.length&&run.ev[run.ei].t<S0)run.ei++;
@@ -163,7 +163,7 @@ function tap(lag,lane=0,id,span=0){
   if(bad&&bd>WIN){bad.s=2;bad.burn=1;run.combo=0;pega(bad);muffle();G.onBurn(bad);return}
   if(otra&&bd>WIN){lose(otra,'¡la otra!');return}
   run.toq=t; const H=best?best.H:run.H&&t>run.H.a-.3&&t<run.H.b+.3?run.H:null; if(H?.sobran>0&&(!best||bd>lim(best))){H.sobran--;return}
-  if(!best||bd>.2){ if(run.notes[0]&&t>run.notes[0].t-.3)sobra(); G.onStray();return }
+  if(!best||bd>.2){ if(run.notes[0]&&t>run.notes[0].t-.3)sobra(t); G.onStray();return }
   const e=-lejos(best); if(bd>lim(best)){lose(best,e<0?'muy pronto':'muy tarde');return}
   /* un juego puede rechazar un toque que cayó cerca pero en el lugar equivocado (tieso cuando tocaba con swing) */
   const mal=G.juicio?.(best,e); if(mal){lose(best,mal);return}
@@ -180,7 +180,7 @@ function pone(e,lag){ const p={x:e.clientX,y:e.clientY,ini:e.timeStamp,reja:!!es
 function mueve(e,lagOf){ const p=dedos.get(e.pointerId); if(!p?.reja||p.ya||mode!=='play')return;
   const L=e.getCoalescedEvents?.(); for(const q of L?.length?L:[e]){const d=Math.hypot(q.clientX-p.x,q.clientY-p.y); if(d<4)p.ini=q.timeStamp;else if(d>=18){p.ya=1;tap(lagOf(q),1,e.pointerId,Math.min(.09,(q.timeStamp-p.ini)/1000));return}else if(q.timeStamp-p.ini>160){p.x=q.clientX;p.y=q.clientY;p.ini=q.timeStamp}} }
 function quita(e,lag){ const p=dedos.get(e.pointerId); if(!p)return; dedos.delete(e.pointerId); if(mode!=='play')return;
-  if(p.reja&&!p.ya){const t=judged()-lag,n=esReja(t); if(n&&Math.abs(n.t-t)<WIN+.03)lose(n,'¡desliza!');else{sobra();G.onStray()}} suelta(lag,e.pointerId) }
+  if(p.reja&&!p.ya){const t=judged()-lag,n=esReja(t); if(n&&Math.abs(n.t-t)<WIN+.03)lose(n,'¡desliza!');else{sobra(t);G.onStray()}} suelta(lag,e.pointerId) }
 function land(all,e,auto){
   const q=Math.abs(e)<=TIGHT?2:1; for(const n of all){n.s=1;n.q=q}
   if(!auto){run.errs.push(e);run.combo+=all.length;run.top=Math.max(run.top,run.combo);run.life=Math.min(1,run.life+(!run.L.endless?.012:all[0].F?.mal?0:SUBE*peso(all[0])))}
@@ -196,11 +196,15 @@ function step(now){
 }
 /* ---------- calificación ----------
    Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
-   Los topes de A, B y C crecen con lo larga que sea la canción. El récord se guarda como letra*1000 + (999 - errores). */
+   Los topes de A, B y C crecen con lo larga que sea la canción, y llevan unos cuantos fijos para que las cortas no salgan más duras. El récord se guarda como letra*1000 + (999 - errores).
+   Un toque muy a destiempo deja dos huellas: la nota que se fue y el toque que cayó en nada. juntos() las empareja para que cuente como un solo error. */
+function juntos(N,sueltos){const F=N.filter(n=>n.s===2&&!n.cola&&!n.burn).map(n=>n.t).sort((a,b)=>a-b);let c=0;for(const s of sueltos){let k=-1;for(let i=0;i<F.length;i++)if(Math.abs(F[i]-s)<=.35&&(k<0||Math.abs(F[i]-s)<Math.abs(F[k]-s)))k=i;if(k>=0){F.splice(k,1);c++}}return c}
+/* un récord de antes, con los topes de ahora */
+const aldia=(b,c)=>{const e=999-b%1000,r=b/1000|0;return b<1000||r>4?b:Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1)*1000+999-e};
 const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
 function califica(N,mas){
   const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
-  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,Math.max(1,Math.round(tot*.02)),Math.max(3,Math.round(tot*.05)),Math.max(6,Math.round(tot*.1))];
+  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,1+Math.round(tot*.02),2+Math.round(tot*.06),4+Math.round(tot*.1)];
   const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
   return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
 }
@@ -221,10 +225,10 @@ function finish(){
   if(r.mas&&songA){const g=songA.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.3)}
   clearInterval(timer);
   if(r.L.lesson){const p=r.L.panel;leave(p||'learn');(p?$('extramsg'):$('learnmsg')).textContent=`Hiciste ${hit.length} de ${N.length}. ${hit.length>=N.length-1?'¡Ya la tienes!':'Toca otra vez para repetirla.'}`;return}
-  const T=G.text, sin=r.L.endless, c=califica(N,r.stray+burn), key=r.L.id+(r.pitch?'-dark':''), old=set.best[key]||0, val=sin?hit.length:c.val, rec=val>old;
+  const T=G.text, sin=r.L.endless, sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr+burn), key=r.L.id+(r.pitch?'-dark':''), old=sin?set.best[key]||0:aldia(set.best[key]||0,c), val=sin?hit.length:c.val, rec=val>old;
   if(rec){set.best[key]=val;save('best',set.best)}
   $('rank').textContent=sin?T.endless(hit.length):T.ranks[c.r>4?0:5-c.r];
-  $('sello').innerHTML=sin?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=sin?'':explica(c,r.stray,burn);
+  $('sello').innerHTML=sin?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=sin?'':explica(c,sobr,burn);
   $('line').textContent=(sin&&r.life<=0?T.over+' ':'')+(r.mas?`Duraste ${Math.floor(Math.max(0,r.now)/60)}:${String(Math.floor(Math.max(0,r.now)%60)).padStart(2,'0')}. `:'')+T.count(hit.length,N.length)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
     +(rec?' ¡Nuevo récord!':old?sin?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
   const by={}; for(const n of N)(by[n.group]=by[n.group]||[]).push(n);

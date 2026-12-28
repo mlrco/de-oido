@@ -426,7 +426,7 @@ function build(L){
     t+=b*n/2;
     if(end){const z=T0; at(z,x=>{S.kick(x);S.boom(x);L.ch[0].forEach((m,j)=>S.plink(x+j*.05,m+12,.16))})}
   };
-  const r={L,bars,notes,ev,strikes,knocks,hics,held:null,ei:0,len:0,start:0,combo:0,top:0,stray:0,water:0,errs:[],grace:-1,viejas:[]};
+  const r={L,bars,notes,ev,strikes,knocks,hics,held:null,ei:0,len:0,start:0,combo:0,top:0,stray:0,sueltos:[],water:0,errs:[],grace:-1,viejas:[]};
   if(noche){let hecho=0;r.mas=()=>{map=noche(hecho+12);for(const z=hecho+8;hecho<z;hecho++)pone(map[hecho],hecho);r.len=t}}
   else{[...map].forEach(pone);ev.sort((a,b)=>a.t-b.t);r.len=t}
   return r;
@@ -521,7 +521,7 @@ function tap(lag,id){
   if(!run.mas&&t>(run.ultima??=Math.max(...run.notes.map(n=>n.t)))+1)return;
   sp.vp=9;
   for(const n of run.notes){ if(n.t>t+.3)break; if(n.s||n.head)continue; const d=Math.abs(n.t-t); if(d<bd){bd=d;best=n} }
-  if(!best||bd>.2){ S.clonk(ac.currentTime); if(t>run.notes[0].t-.3){run.stray++; run.combo=0; run.water=Math.min(1,run.water+(run.mas?.043:.03)); mood(-1,260)} return }
+  if(!best||bd>.2){ S.clonk(ac.currentTime); if(t>run.notes[0].t-.3){run.stray++; run.sueltos.push(t); run.combo=0; run.water=Math.min(1,run.water+(run.mas?.043:.03)); mood(-1,260)} return }
   const e=t-best.t;
   if(bd>WIN){soak(best,e<0?'muy pronto':'muy tarde');return}
   best.s=1; best.q=bd<=TIGHT?2:1; best.e=e; run.errs.push(e); run.combo++; run.top=Math.max(run.top,run.combo);
@@ -542,11 +542,15 @@ function splash(side,n,y){for(let i=0;i<n;i++)fx.push({k:'d',x:side*118+(Math.ra
 
 /* ---------- calificación ----------
    Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
-   Los topes de A, B y C crecen con lo larga que sea la canción. El récord se guarda como letra*1000 + (999 - errores). */
+   Los topes de A, B y C crecen con lo larga que sea la canción, y llevan unos cuantos fijos para que las cortas no salgan más duras. El récord se guarda como letra*1000 + (999 - errores).
+   Un toque muy a destiempo deja dos huellas: la nota que se fue y el toque que cayó en nada. juntos() las empareja para que cuente como un solo error. */
+function juntos(N,sueltos){const F=N.filter(n=>n.s===2&&!n.cola&&!n.burn).map(n=>n.t).sort((a,b)=>a-b);let c=0;for(const s of sueltos){let k=-1;for(let i=0;i<F.length;i++)if(Math.abs(F[i]-s)<=.35&&(k<0||Math.abs(F[i]-s)<Math.abs(F[k]-s)))k=i;if(k>=0){F.splice(k,1);c++}}return c}
+/* un récord de antes, con los topes de ahora */
+const aldia=(b,c)=>{const e=999-b%1000,r=b/1000|0;return b<1000||r>4?b:Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1)*1000+999-e};
 const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
 function califica(N,mas){
   const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
-  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,Math.max(1,Math.round(tot*.02)),Math.max(3,Math.round(tot*.05)),Math.max(6,Math.round(tot*.1))];
+  const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,1+Math.round(tot*.02),2+Math.round(tot*.06),4+Math.round(tot*.1)];
   const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
   return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
 }
@@ -564,9 +568,9 @@ function sello(r){
 }
 function finish(){
   const r=run, N=[...r.viejas,...r.notes.filter(n=>n.s===1||n.s===2)], hit=N.filter(n=>n.s===1);
-  const night=r.L.id==='night', c=califica(N,r.stray), key=r.L.id+(r.pitch?'-dark':''), old=set.best[key]||0, val=night?hit.length:c.val, rec=val>old; if(rec){set.best[key]=val;save('best',set.best)}
+  const night=r.L.id==='night', sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr), key=r.L.id+(r.pitch?'-dark':''), old=night?set.best[key]||0:aldia(set.best[key]||0,c), val=night?hit.length:c.val, rec=val>old; if(rec){set.best[key]=val;save('best',set.best)}
   $('rank').textContent=night?hit.length===1?'1 gota atrapada':`${hit.length} gotas atrapadas`:['Hecho una sopa','Con los calcetines mojados','Apenas salpicado','Sequito','Ni una gota al piso','Ni una gota al piso'][c.r-1];
-  $('sello').innerHTML=night?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=night?'':explica(c,r.stray);
+  $('sello').innerHTML=night?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=night?'':explica(c,sobr);
   $('line').textContent=(night?(r.water>=1?'El ático terminó inundado. ':'')+`Duraste ${Math.floor(r.dura/60)}:${String(Math.floor(r.dura%60)).padStart(2,'0')}.`:`Atrapaste ${hit.length} de ${N.length} gotas.`)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
     +(rec?' ¡Nuevo récord!':old?night?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
   $('meters').innerHTML=[['A tiempo',N.filter(n=>n.side<0)],['Contratiempo',N.filter(n=>n.side>0)]].map(([a,x])=>{const h=x.filter(n=>n.s===1).length;return `<div class="meter"><span>${a}</span><div><i style="width:${x.length?100*h/x.length:0}%"></i></div><span aria-label="${h} de ${x.length}">${h}/${x.length}</span></div>`}).join('');
