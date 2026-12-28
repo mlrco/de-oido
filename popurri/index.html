@@ -77,7 +77,7 @@ const ARMA={
     for(const [x,y,m] of a){const t=T(x),F={N:[],t},n={t:T(y),s:0,m,F,g:'N',group:'Normales',b:T(y+1)-T(y)};F.N.push(n);r.notes.push(n);r.P.push({t,k:0,vuelo:0});r.ev.push({t,justo:1,f:w=>S.pum(w,0)})}
     return r},
   salud(){const {estornudo,vacio}=J.salud._,r=vacio('VEC');for(const [x,w,k] of PLAN.sa)estornudo(r,T(x),bx(x),w,0,k,1);return r},
-  ola(){const {ola,vacio}=J.ola._,r=vacio();for(const [w,t,b,K,v] of PLAN.ol)ola(r,w,t,b,K,1,BANCO,v);return r},
+  ola(){const {ola,vacio}=J.ola._,r=vacio();PLAN.ol.forEach(([w,t,b,K,v],i)=>ola(r,w,t,b,K,1,BANCO,v,{esp:i===5?1:0}));return r},
   cuerda(){const {vueltas,vuelo}=J.cuerda._,r={notes:[],ev:[],sl:[],av:[],bars:[],letra:[]};
     vueltas(r,PLAN.cu.filter(c=>c[1]).map(([b,q])=>[BAR[b],60/PLAN.bpm[b],q]));
     for(const [b,,ver,av] of PLAN.cu){const can=(n,t,v)=>r.ev.push({t:t-.17,justo:1,f:z=>Core.silaba(z+.17,n,0,v)});
