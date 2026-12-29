@@ -14,6 +14,7 @@ h1,h2,p,figure{margin:0}button,input{font:inherit}h1,h2,#levels b,#calls b,#cast
 button{min-height:44px;border:3px solid var(--ink);border-radius:22px;background:var(--papel);color:var(--ink);font-weight:700;padding:7px 18px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--papel);outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:680px) and (min-height:481px){body #levels .meds{top:50%;right:7px;translate:0 -50%}body #levels b:has(.meds){padding:0!important}body #levels button:has(.meds){padding-inline-end:42px}body #levels button:has(.med+.med){padding-inline-end:70px}body #levels button:has(.med4){padding-inline-end:54px}body #levels button:has(.med+.med4){padding-inline-end:88px}}
 </style>
 <style>header p{color:var(--ink);font-weight:600;font-size:18px}h1{letter-spacing:.01em}button{border-radius:12px}#levels button{border-radius:14px}.card{border-radius:18px;--titulo:#b8341f}#calls button,#cast canvas{border-radius:12px}#bar,.meter div{border-radius:4px}#foot button[aria-pressed=true]{color:var(--papel)}</style>
 </head>
@@ -995,7 +996,7 @@ function draw(g,V,o){
   if(uF_(C)&&!calm){sueno(g,V,C,c);ondas(g,V,1.5+15*((C.uF-14)/2)**3,t);return}
   // un error: el sueño tiembla y se le abre un hoyo. Cada vez se asoma una sola cosa de afuera; todas juntas, hasta el final
   const m=t-st.mal,hoyo=r&&m>=0&&m<.5&&C.uF<0;sueno(g,V,C,c,hoyo);if(!hoyo)return;
-  const D=[[M.vx,M.vy-44*M.kv,92*M.kv],[Math.max(-M.hw+90,-140),M.yQ-16,84],[M.tx(false)+44*M.kt,M.yT-50*M.kt,88],[M.vx+66*M.kv,M.vy-24*M.kv,78*M.kv]][st.hoy%4],R=D[2]*(calm?1:sale(m/.13)*(1-sua((m-.34)/.16)));
+  const D=[[M.vx,M.vy-44*M.kv,92*M.kv],[Math.max(-M.hw+90,-140),M.yQ-16,84],[M.tx(false)+44*M.kt,M.yT-50*M.kt,88],[M.vx+66*M.kv,M.vy-24*M.kv,78*M.kv]][((st.hoy||0)%4+4)%4],R=D[2]*(calm?1:sale(m/.13)*(1-sua((m-.34)/.16)));
   if(R>2){const borde=()=>{g.beginPath();for(let i=0;i<=40;i++){const a=i*.15708,q=R*(1+(calm?0:.05*Math.sin(a*6+m*30)));g[i?'lineTo':'moveTo'](D[0]+Math.cos(a)*q,D[1]+Math.sin(a)*q)}g.closePath()};
     g.save();if(calm)g.globalAlpha=lim((.5-m)*6);g.save();mira_(g,V,C,c);borde();g.restore();g.save();g.clip();real(g,V,C,c);g.restore();mira_(g,V,C,c);borde();g.lineWidth=11;g.strokeStyle=INK;g.lineJoin='round';g.stroke();g.lineWidth=5;g.strokeStyle='#e6fbff';g.stroke();g.restore()}
   g.save();mira_(g,V,C,c);part(g,1);tuPico(g,C,C.P.ln);pintaBola(g,C);part(g,0);g.restore();if(!calm)ondas(g,V,11*Math.exp(-m/.16),m);
@@ -1895,7 +1896,7 @@ function jugada(r,e,auto){
   if(k==='t'){ev(T,z=>NUEVO.tren(S,z,m[0],m[1]));av(T,.35,'silbato');r.tren.push({t:T+b,fa:.68},{t:q.K-.45*b,fa:.88,va:1});ev(T+b,z=>NUEVO.sube(z));r.sacude.push([T+b,.45]);for(let x=1;x<(e.va||3)-.49;x+=.5){ev(T+x*b,z=>NUEVO.chucu(z,x%1===0));av(T+x*b,.06,'chucu')}}
   if(k==='g'){ev(T,z=>S.globo(z,m[0],m[1],b));av(T,.35,'globo')}
   if(k==='r'){r.sacude.push([T,q.run?.35+.45*(q.run[0]+1)/q.run[1]:.4]);r.ev.push({t:T-b-.14,justo:1,f:z=>S.rasca(z+.14,e.gr||60,b)});av(T-b,.2,'rasca');ev(T,z=>S.remate(z,m[0]));av(T,.25,'remate')}
-  if(k==='x'&&q.ant?.k!=='x')ev(T,z=>S.cachar(z,m[0]));
+  if(k==='x'&&(w!=='m'||q.ant?.k!=='x'))ev(T,z=>S.cachar(z,m[0])); // en la subasta el segundo no se ve: sigue colgado del cuerno
   if(k==='F'){ev(T,z=>S.mega(z,m[0],b));av(T,.35,'mega');r.sacude.push([T,.8]);
     if(w==='m'){[94,91,88].forEach((n,j)=>{const x=6+2*j,V=['una','dos','tres'][j];ev(T+x*b,z=>Sm.cuenta(z,n,j));av(T+x*b,.25,'cuenta');r.ev.push({t:T+(x-1)*b-.14,justo:1,f:z=>Sm.canta(z+.14,V,.8+j*.05)});av(T+(x-1)*b,.5,'canta')});for(const [x,m] of[[3.9,91],[5,86]])ev(T+x*b,z=>Sm.pinza(z,m,.8))}
     else [94,91,88].forEach((n,j)=>{ev(T+(8+j)*b,z=>S.cuenta(z,n,j));av(T+(8+j)*b,.25,'cuenta')});
@@ -1947,24 +1948,26 @@ const FRASES=[
   ['p r r g','g p r r','p d p d','r r y p p'],
   ['r r g p','g d g','r r p d y','r r y r r y'],
   ['r r r r d','r r r r p','gc p r r','r r p r r','p e p d','p~ d g y','gc d p y','d p~ d p'],
-  ['r r r y r y','r r r r r z','gc gc p','r r d r r z','d e d e','gc r r p','r r gc e','p e gc y','gc gc e','e p d p~','g gc d']];
+  ['r r r y r y','r r r r r z','gc gc p','r r d r r z','d e d e','gc r r p','r r gc e','p e gc y','gc gc e','e p d p~','g gc d'],
+  /* a fondo: la campanita ya no descansa */
+  ['p~ p~ p~ p~','gc p~ gc','p~ gc gc','r r gc p~','r r p~ gc','e p~ e p~','p~ e p~ d','gc r r p~','e e p~ p~','r r r r r z','p~ d gc y']];
 const TRENES=['p t t','t p t','t t p','T t p','t T p','p T t','tc p t'];
 const cerca=(pcs,m)=>{for(let d=0;d<7;d++)for(const e of[1,-1])if(pcs.includes(((m+d*e)%12+12)%12))return m+d*e;return m};
 const LAR={...DUR,z:1};
 function sinfin(L,r){
   const T=L.data.secs,E0=L.data.E;let j=0,t=0,a=0,cual=-1,A=[],ult='',mel=80,nv=0;r.mas=()=>{
     const ahora=r.now??0;let p=j,k=0;
-    if(j>=T.length){const calma=(j-T.length)%7===6,min=Math.min(136,122+(j-T.length)),c=[];T.forEach((s,i)=>{if(i===cual||!i)return;for(let q=-3;q<=3;q++){const v=60/s.b*2**(q/12);if(calma?s.calma&&Math.abs(q)<2:!s.calma&&v>=min&&v<=156)c.push([i,q])}});[p,k]=c[Math.random()*c.length|0]}
+    if(j>=T.length){const [mi,ma]=Core.ritmo(r,122,156,1.28),h=Core.hondo(r),calma=(j-T.length)%7===6&&(h<3||(j-T.length)%14===13),al=calma?3:3+Math.ceil(12*Math.log2(ma/156)-.01),salta=Math.random()<.3+h*.2;let c=[];for(let lo=mi;c.length<4&&lo>90;lo*=.96){c=[];T.forEach((s,i)=>{if(i===cual||!i||salta&&!calma&&s.w===T[cual].w)return;for(let q=-3;q<=al;q++){const v=60/s.b*2**(q/12);if(calma?s.calma&&Math.abs(q)<2:!s.calma&&v>=lo&&v<=ma)c.push([i,q])}});if(calma&&c.length)break}[p,k]=c[Math.random()*c.length|0]}
     cual=p;const s=T[p],rit=2**(k/12),b=s.b/rit,n=s.n,mc=s.m||4,CH=s.ch.map(c=>c.map(x=>((x+k)%12+12)%12)),ac=x=>CH[Math.max(0,Math.min(CH.length-1,Math.floor(x/mc+1e-6)))],u={...s,t,b,a,ch:CH};r.secs.push(u);if(!a)r.secs[0].a=0;
     r.ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+s.t,(n+1)*b,rit)});
     const q0=r.R.length,av0=r.avisos.length,fijo=E0.filter(e=>e.s===p);let kk=0;
     if(fijo.length)for(const e of fijo)jugada(r,{...e,...de(u,e,()=>kk++),b,T:t+(e.T-s.t)/rit,fin:t+(e.fin-s.t)/rit,m:e.m.map(x=>x&&x+k),gr:e.gr&&e.gr+k,c:e.c?[t+(e.c[0]-s.t)/rit,e.c[1]+k,e.c[2]+k]:null});
     else if(p){// la frase: del nivel que toca, y que no choque con lo que quedó de la anterior
-      const niv=Math.min(FRASES.length-1,Math.max(1,Math.floor(j*.55))),pasado=r.R.at(-1),libre=!pasado||Math.max(pasado.h||0,pasado.cn?.t||0)<t-1.2*b;let fr='',v=0;
-      do{const B=s.w==='m'&&j>2&&Math.random()<(s.st==='tren'?1:.45)?TRENES:FRASES[j<2?0:Math.random()<.7?niv:Math.max(1,niv-1)];fr=B[Math.random()*B.length|0]}while(v++<40&&(fr===ult||fr[0]==='r'&&!libre));ult=fr;let x=0;
+      const hh=Core.hondo(r),niv=Math.random()<hh*.3?7:Math.min(6,Math.max(1,Math.floor(j*.55))),pasado=r.R.at(-1),libre=!pasado||Math.max(pasado.h||0,pasado.cn?.t||0)<t-1.2*b;let fr='',v=0;
+      do{const B=s.w==='m'&&j>2&&Math.random()<(s.st==='tren'?1:.45)?TRENES:FRASES[j<2?0:Math.random()<.7+Math.min(.25,hh*.06)?niv:Math.max(1,niv-1)];fr=B[Math.random()*B.length|0]}while(v++<40&&(fr===ult||fr[0]==='r'&&!libre));ult=fr;let x=0;
       for(const w of fr.split(' ')){const f=w[0],K=f==='T'?4:f==='t'?3:f==='g'?3:1,h=f==='T'?5:f==='t'?4:f==='g'?4:f==='d'?3:f==='e'?2.5:f==='r'?1:2,o={b,T:t+x*b,fin:t+(x+LAR[f])*b,w:s.w,js:s.js,gr:cerca(ac(x-1),61)};
         if(f!=='z'){if('yx'.includes(f))jugada(r,{...o,k:'x',m:[cerca(ac(x),68),0,0]});
-          else{const sube=f==='r'?3:mel>84?-3:2,mm=cerca(ac(x+h).filter(c=>c!==((mel%12)+12)%12),Math.min(88,Math.max(77,mel+sube)));mel=mm>=88?78:mm;const c=w.includes('c')||f==='g'&&j>6&&Math.random()<.35?x+1:w.includes('~')?x+h+.5:null;
+          else{const sube=f==='r'?3:mel>84?-3:2,mm=cerca(ac(x+h).filter(c=>c!==((mel%12)+12)%12),Math.min(88,Math.max(77,mel+sube)));mel=mm>=88?78:mm;const c=w.includes('c')||f==='g'&&j>6&&Math.random()<.35+Math.min(.4,hh*.1)?x+1:w.includes('~')?x+h+.5:null;
             jugada(r,{...o,...(s.w==='s'&&(f==='r'||f==='p')?{vu:s.js===8}:{}),k:f==='T'?'t':f==='e'?'d':f,va:K,v2:f==='e'?1.5:undefined,m:[cerca(ac(x),f==='g'?55:f==='r'?mm-10:64),cerca(ac(x+K),60),mm,cerca(ac(x+(f==='e'?1.5:2)),63)],c:c!=null?[t+c*b,cerca(ac(c+.5).filter(q=>ac(c).includes(q)),91),cerca(ac(c+1),96)]:null})}}
         x+=LAR[f]}}
     // la banda se agacha un poquito en cada aviso

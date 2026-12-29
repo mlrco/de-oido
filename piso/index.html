@@ -74,8 +74,8 @@ const S={
 /* '2+3+b': cada + encima la orden siguiente, que empieza dos tiempos antes */
 function lee(txt){let x=0;const o=[];for(const w of txt.split(' ')){const q=w.split('+');q.forEach((c,j)=>{if(c==='-'){x+=4;return}o.push([x,c]);x+=(c==='A'||c==='T'?8:4)-(j+1<q.length?2:0)})}return [o,x]}
 /* ocho compases de órdenes al azar. Las encimadas siempre cierran en la barra, el loro solo repite órdenes cortas y antes de la reja hay por lo menos un tiempo libre */
-function pide(j,ant){
-  const r=Math.random,pool=['12c','123cc','123cb','123cbA','1234cbAm','1234ccbATm'][Math.min(5,j)].replace(/$/,j>6?'34bm':''),encima=j<6?0:Math.min(.8,.3+.06*(j-6)),out=[];
+function pide(j,ant,h=0){
+  const r=Math.random,pool=['12c','123cc','123cb','123cbA','1234cbAm','1234ccbATm'][Math.min(5,j)].replace(/$/,j>6?'34bm':''),encima=j<6?0:Math.min(.8+Math.min(.17,h*.035),.3+.06*(j-6)),out=[];
   let x=0,ult=ant&&!'AT'.includes(ant)?ant:null,previa='';
   const corta=c=>!'AT'.includes(c),sirve=(c,sig)=>!(c==='m'&&!ult)&&c!==previa&&!(c==='m'&&previa==='m')&&(!sig||c!=='c');
   const mete=(c,paso)=>{out.push([x,c]);x+=paso;previa=c;if(corta(c)){if(c!=='m')ult=c}else ult=null};
@@ -83,7 +83,7 @@ function pide(j,ant){
     const q=32-x;
     if(r()<encima&&q>=8){
       // una cadena: cada orden empieza dos tiempos antes de que termine la anterior
-      for(let vez=0;vez<40;vez++){const n=2+(r()*Math.min(6,2+(j-5)/2)|0),w=[];let a=ult,p=previa,t=0,ok=1,real=a;
+      for(let vez=0;vez<40;vez++){const n=2+(r()*Math.min(6+Math.min(2,h*.4),2+(j-5)/2)|0),w=[];let a=ult,p=previa,t=0,ok=1,real=a;
         for(let k=0;k<n&&ok;k++){const fin=k===n-1;let c=pool[r()*pool.length|0];if(c===p&&c!=='m'||c==='m'&&(!a||p==='m')||c==='c'&&!fin){ok=0;break}
           if(c==='c'&&real==='4'){ok=0;break}w.push([t,c]);t+=(corta(c)?4:8)-(fin?0:2);p=c;if(c==='m')real=a;else{real=c;a=corta(c)?c:null}}
         if(ok&&t%4===0&&t<=q&&n>1){for(const [y,c] of w){out.push([x+y,c]);previa=c;if(corta(c)){if(c!=='m')ult=c}else ult=null}x+=t;break}}
@@ -111,10 +111,10 @@ function build(L){
   function eterno(){
     const D=L.data,B=D.secs.map((s,i)=>i>5?s[1]:0),TONO=[0,2,-1,3,0,2,-2,1,-1,0];let j=0,previa=null;lad='';
     const r={notes,ev,O,secs,bpm,T,at,len:0,tail:.9,poda:['O']};
-    r.mas=()=>{const [p,k]=j<D.secs.length?[j,TONO[j]]:Core.otra(r,B,160,188),rit=2**(k/12),b0=bpm.length,z0=[...Array(p).keys()].reduce((a,q)=>a+8*240/D.secs[q][1],0),v=D.voces[p];r.ult=p;
-      secs.push({b:b0,n:`Piso ${(j+1)*10}`,o:j>5&&Math.random()<.2?'o':'',t});ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+z0,8*240/D.secs[p][1]/rit,rit)});
+    r.mas=()=>{const [p,k]=j<D.secs.length?[j,TONO[j]]:Core.otra(r,B,160,188,3,1.17),rit=2**(k/12),b0=bpm.length,z0=[...Array(p).keys()].reduce((a,q)=>a+8*240/D.secs[q][1],0),v=D.voces[p];r.ult=p;
+      secs.push({b:b0,n:`Piso ${(j+1)*10}`,o:j>5&&Math.random()<.2+Math.min(.25,Core.hondo(r)*.05)?'o':'',t});ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+z0,8*240/D.secs[p][1]/rit,rit)});
       for(let i=0;i<8;i++){bpm.push(D.secs[p][1]*rit);T.push(t);t+=240/bpm.at(-1);for(let q=0;q<5;q++)lad+=+D.lad.substr((p*8+i)*10+q*2,2)+k}
-      const [o,u]=pide(j,previa);previa=u;/* los dos primeros compases son para agarrar el ritmo */lista=(j?o:o.filter(q=>q[0]>=8)).map(([x,c])=>[b0*4+x,c]);const n0=O.length;lista.forEach(pon);
+      const [o,u]=pide(j,previa,Core.hondo(r));previa=u;/* los dos primeros compases son para agarrar el ritmo */lista=(j?o:o.filter(q=>q[0]>=8)).map(([x,c])=>[b0*4+x,c]);const n0=O.length;lista.forEach(pon);
       for(const F of O.slice(n0)){const q=v[NOM[F.c]];ev.push({t:Math.max(0,F.t-q[2]/rit),justo:1,f:z=>Core.corte(z,L.voz.buf,L.voz.lead+q[0],q[1]/rit,rit,G.vozVol)},{t:F.t-.04,f:z=>Core.duck(z,.2)},{t:F.syl.at(-1),f:z=>{if(!O.some(X=>X!==F&&X.t-.05<=F.syl.at(-1)&&X.syl.at(-1)>F.syl.at(-1)+.02))Core.duck(z,.5)}})}
       j++;r.len=t};
     return r}

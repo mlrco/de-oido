@@ -12,8 +12,8 @@ button{touch-action:manipulation}#learnmsg.fija{position:sticky;bottom:-16px;bac
 @media(hover:hover) and (min-width:681px) and (min-height:561px){#teclas{display:block;margin-top:2px}}
 @media(max-height:560px),(max-width:680px) and (max-height:860px){#levels span:not(:last-child){display:none}}
 @media(max-width:680px) and (max-height:860px){header p{font-size:16px}#menu{padding-block:10px 12px}#foot{margin-top:10px;gap:6px}#foot button{font-size:14px;padding:6px 12px}}`;
-const CSS2=`.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
-#aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#17102b;border:3px solid #17102b;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}#aviso.arriba{bottom:auto;top:66px}`;
+const CSS2=()=>MEDCSS+`#levels button{position:relative;overflow:visible}#levels b:has(.meds){padding-inline-end:12px}#levels b:has(.med+.med){padding-inline-end:36px}#levels .meds{position:absolute;top:-16px;right:-9px;display:flex;align-items:center;gap:1px;pointer-events:none;font-style:normal;z-index:1}.meds .med{width:27px;height:auto}.meds .med4{width:45px;margin:-8px -5px -8px 0}#medal{flex:none;width:62px}#medal:has(.med4){width:92px}#medal:empty,#premio:empty{display:none}#premio{font-weight:800}@media(max-width:680px){.meds .med{width:24px}.meds .med4{width:39px}#medal{width:50px}#medal:has(.med4){width:72px}.cabeza{gap:10px}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #medal{animation:medal .5s cubic-bezier(.2,1.6,.4,1) .55s both}@keyframes medal{from{transform:translateY(-46px) scale(.4);opacity:0}}}.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
+#aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#17102b;border:3px solid #17102b;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}#aviso.arriba{bottom:auto;top:66px}#aviso.hud{top:9px;bottom:auto;left:108px;right:10px;transform:none;width:auto;max-width:400px;margin:0 auto;font-size:15px;line-height:1.15;padding:6px 10px;z-index:3}`;
 let vuelve=null; /* a dónde regresa el foco al cerrar un panel */
 let G,ac,master,room,bus=null,noise,songF=null,songA=null,timer=0,mode='menu',run=null,cal=null,drift=null,look=0;
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(G.id+'.'+k))??d}catch{return d}}, save=(k,v)=>{try{localStorage.setItem(G.id+'.'+k,JSON.stringify(v));return true}catch{return false}};
@@ -56,7 +56,7 @@ let sonando=[]; const calla=()=>{for(const q of sonando)try{q.stop()}catch{}sona
 function newBus(){ calla(); if(bus)bus.disconnect(); bus=ac.createGain(); bus.connect(master);
   for(const k in juegos){const b=ac.createGain(),c=ac.createGain(); b.gain.value=c.gain.value=SFX[k]; b.connect(bus); c.connect(room); buses[k]=b; salas[k]=c} }
 /* de quién es lo que se está haciendo. Todo es síncrono, así que basta con ponerlo antes y quitarlo después */
-const juegos={}, buses={}, salas={}, SFX={tlacuache:1.268,cuerda:0.8,salud:1.126,ola:0.697,masa:0.764}; let quien=null;
+const juegos={}, buses={}, salas={}, SFX={valle:0.966,murcielago:1.193,cuerda:0.8,salud:1.126,ola:0.697}; let quien=null;
 function con(k,fn){ const a=[bus,room,quien], s=run?.sub?.[k]; if(s&&s!==run){s.start=run.start;s.now=run.now;s.life=run.life;s.combo=run.combo}
   if(bus&&buses[k]){bus=buses[k];room=salas[k]} quien=k; try{return fn()}finally{[bus,room,quien]=a} }
 /* v: un número para todos, o cuánto le toca a cada juego */
@@ -97,7 +97,12 @@ function corte(t,buf,de,dur,rit=1,vol){
   q.connect(a).connect(vol===undefined?songF:bus); q.start(z,de+tarde*rit); q.stop(t+dur+.01);
 }
 /* cuando ya pasaron todas las partes: cualquiera de las rápidas, subida o bajada de tono, sin repetir la anterior */
-function otra(r,B,min,max,tono=3){ const c=[]; B.forEach((b,i)=>{for(let k=-tono;k<=tono;k++){const v=b*2**(k/12);if(v>=min&&v<=max&&i!==r.ult)c.push([i,k])}}); return c[Math.random()*c.length|0] }
+/* minutos que van desde que se acabó la primera pasada */
+const hondo=r=>r.h0===undefined?0:Math.max(0,r.len-r.h0)/60;
+/* con los minutos, el tramo más lento que puede salir se acerca al más rápido, y los dos suben hasta `tope` veces (a los cinco minutos) */
+function ritmo(r,min,max,tope=1.2){ r.h0??=r.len; const h=hondo(r), f=1+(tope-1)*Math.min(1,h/5); return [(min+(max-min)*Math.min(.8,.35+.15*h))*f,max*f] }
+function otra(r,B,min,max,tono=3,tope){ const [a,z]=ritmo(r,min,max,tope), alto=tono+Math.ceil(12*Math.log2(z/max)-.01); let c=[];
+  for(let lo=a;c.length<4&&lo>min*.7;lo*=.96){c=[];B.forEach((b,i)=>{for(let k=-tono;k<=alto;k++){const v=b*2**(k/12);if(b&&v>=lo&&v<=z&&i!==r.ult)c.push([i,k])}})} return c[Math.random()*c.length|0] }
 function crece(r){
   const a=ac.currentTime-r.start; if(r.len-a>16)return; while(r.len-a<30)r.mas();
   r.ev.splice(0,r.ei); r.ei=0; r.ev.sort((x,y)=>x.t-y.t); r.notes.sort((x,y)=>x.t-y.t);
@@ -113,8 +118,13 @@ function acaba(){ if(run?.mas&&[...run.viejas,...run.notes].some(n=>n.s===1||n.s
    Si la frase (n.F) ya lleva un error, el resto de sus aciertos no devuelve energía. */
 const SUBE=.0155, BAJA=.125;
 function peso(n){ let k=0,a=-9; for(const x of run.notes){if(x.t<n.t-.012)continue;if(x.t>n.t+8)break;if(x.no||x.auto||x.t-a<.012&&!G.lanes)continue;a=x.t;k++} return 8/Math.max(4,Math.min(32,k)) }
-function pega(n){ const gemela=!G.lanes&&run.notes.some(x=>x!==n&&x.s===2&&Math.abs(x.t-n.t)<.012); if(n.F)n.F.mal=1; run.life=Math.max(0,run.life-(gemela?0:run.L.endless?BAJA*(G.duro||1)*peso(n):.06)) }
-function sobra(t){ run.stray++; run.sueltos.push(t); run.combo=0; run.life=Math.max(0,run.life-.03) }
+function pega(n){ const gemela=!G.lanes&&run.notes.some(x=>x!==n&&x.s===2&&Math.abs(x.t-n.t)<.012); if(n.F)n.F.mal=1; run.life=Math.max(0,run.life-(gemela?0:run.L.endless?Math.min(.5,BAJA*(G.duro||1)*peso(n)*caro(n.t)):.06)) }
+/* A fondo: desde el minuto 2 de un nivel sin fin, cada error cuesta más y cada acierto devuelve menos, y eso ya no para de subir. Cada tres minutos se avisa. */
+const caro=t=>1+.35*Math.max(0,(t-120)/60), poco=t=>1/(1+.25*Math.max(0,(t-120)/60));
+const VECES=['','','el doble','el triple','cuatro veces más','cinco veces más','seis veces más','siete veces más','ocho veces más','nueve veces más'];
+const AVISO0='No tiene fin y cada vez se pone más difícil. La barra es tu energía: baja con cada error y sube con cada acierto.';
+function avisa(t){ const k=Math.floor((t-120)/180), u=t-120-k*180, si=t<5.5||k>=0&&u<4.5, e=$('aviso'); if(si){const x=t<5.5?AVISO0:!k?'¡A fondo! Desde aquí cada error cuesta más.':`Minuto ${2+3*k}. Cada error ya cuesta ${VECES[Math.min(9,Math.floor(caro(t)))]}.`;if(e.textContent!==x)e.textContent=x;e.classList.toggle('hud',t>=5.5)} e.hidden=!si }
+function sobra(t){ run.stray++; run.sueltos.push(t); run.combo=0; run.life=Math.max(0,run.life-.03*(run.L.endless?caro(t):1)) }
 
 /* ---------- partida ---------- */
 let quiero=null; /* lo último que se tocó: si mientras carga se toca otra cosa o se sale, lo anterior ya no arranca */
@@ -191,7 +201,7 @@ function quita(e,lag){ const p=dedos.get(e.pointerId); if(!p)return; dedos.delet
   if(p.reja&&!p.ya){const t=judged()-lag,n=esReja(t); if(n&&Math.abs(n.t-t)<WIN+.03)lose(n,'¡desliza!');else{sobra(t);G.onStray()}} suelta(lag,e.pointerId) }
 function land(all,e,auto){
   const q=Math.abs(e)<=TIGHT?2:1; for(const n of all){n.s=1;n.q=q}
-  if(!auto){run.errs.push(e);run.combo+=all.length;run.top=Math.max(run.top,run.combo);run.life=Math.min(1,run.life+(!run.L.endless?.012:all[0].F?.mal?0:SUBE*peso(all[0])))}
+  if(!auto){run.errs.push(e);run.combo+=all.length;run.top=Math.max(run.top,run.combo);run.life=Math.min(1,run.life+(!run.L.endless?.012:all[0].F?.mal?0:SUBE*peso(all[0])*poco(all[0].t)))}
   G.onHit(all,q,auto?'':q===1?(e<0?'un pelito antes':'un pelito tarde'):'');
 }
 function step(now){
@@ -199,46 +209,90 @@ function step(now){
   for(const n of run.notes){ if(n.t>jt)break; if(n.s)continue;
     if(n.auto){if(now>=n.t&&!n.no)land(run.notes.filter(m=>!m.s&&!m.no&&Math.abs(m.t-n.t)<.012),0,true)}
     if(n.s)continue; if(jt>n.t+lim(n)){if(n.no){n.s=3;G.onDodge?.(n)}else if(n.t<run.grace){n.s=9;if(n.par)n.par.s=9}else if(n.H?.faltan>0&&jt-(run.toq??-9)<.3){n.H.faltan--;n.s=n.q=1;run.top=Math.max(run.top,++run.combo)}else lose(n,'')} }
-  $('bar').firstElementChild.style.width=run.mas?100*run.life+'%':Math.min(100,100*Math.max(0,now)/run.len)+'%'; if(run.mas){$('bar').classList.toggle('poca',run.life<.3); $('aviso').hidden=now>5.5} $('combo').textContent=run.combo>2?run.combo+' seguidas':'';
+  $('bar').firstElementChild.style.width=run.mas?100*run.life+'%':Math.min(100,100*Math.max(0,now)/run.len)+'%'; if(run.mas){$('bar').classList.toggle('poca',run.life<.3); avisa(now)} $('combo').textContent=run.combo>2?run.combo+' seguidas':'';
   if((run.L.endless&&run.life<=0)||!run.mas&&now>run.len+(run.tail??.6))finish();
 }
+/*PON MEDALLA*/
+/*MEDALLA*/
+/* ---------- medallas ----------
+   Bronce con C, plata con B o A, oro con A+ o S, y el diamante con SS. Con D no se pasa. Los récords de oído (ciego) ganan un juego aparte de las mismas, con un ojo cerrado.
+   b es un récord: letra*1000 + (999 - errores), y medio punto más si la A es A+ */
+const errDe=b=>999-Math.floor(b%1000), esMas=b=>(b/1000|0)===4&&(b%1>0||errDe(b)<=1);
+const grado=b=>{const r=!(b>=1000)?0:b/1000|0;return r>=6?4:r===5||esMas(b)?3:r>=3?2:r===2?1:0};
+const METAL=['','bronce','plata','oro','diamante'];
+function medalla(n,ciego){
+  if(!n)return '';
+  const K='#1b1430',P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,L=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,B=`stroke="${K}" stroke-width="6" stroke-linejoin="round"`,
+    ojo=(x,y,k,c,w)=>L(`M${x-15*k} ${y-3*k}Q${x} ${y+13*k} ${x+15*k} ${y-3*k}M${x-12.5*k} ${y+3*k}l${-4.5*k} ${5*k}M${x-4.5*k} ${y+7*k}l${-2*k} ${6.5*k}M${x+4.5*k} ${y+7*k}l${2*k} ${6.5*k}M${x+12.5*k} ${y+3*k}l${4.5*k} ${5*k}`,c,w);
+  const di=`Medalla de ${METAL[n]}${ciego?' de oído':''}`;let s='';
+  if(n<4){
+    const [a,b,c]=[,['#dc8d52','#f7c096','#a3562a'],['#cdd5e6','#f6f9ff','#8390ad'],['#ffc62e','#ffeb9c','#cf8410']][n],[l1,l2]=ciego?['#6c58e0','#4a39b0']:['#f0506a','#c32c4c'];
+    s=P('M24 5H46L60 42L40 50Z',l1,B)+P('M76 5H54L40 42L60 50Z',l2,B);
+    let p='';for(let i=0;i<64;i++){const q=i/64*Math.PI*2,R=33.5+2.4*Math.cos(q*16);p+=(i?'L':'M')+(50+Math.cos(q)*R).toFixed(1)+' '+(67+Math.sin(q)*R).toFixed(1)}
+    s+=P(p+'Z',a,B)+`<circle cx="50" cy="67" r="23.500" fill="${ciego?'#2a1f5c':a}" stroke="${c}" stroke-width="3.600"/>`;
+    s+=ciego?ojo(50,63.5,1.02,b,4.6):P('M45.500 49.500h7c1 6 4.500 8 8.500 11.500 5 4.500 5.500 10.500 1.800 16-.4-5.500-4-9-10.300-10.500V76a8.600 7.200 0 1 1-7-6.700z',c);
+    s+=L('M24.500 60A27.600 27.600 0 0 1 40 41.500',b,4.4);
+  }else{
+    // el diamante: cada cara brilla a su tiempo
+    const C=ciego?['#7c5cff','#5a3fe0','#3b2a9e','#8f7bff','#4a35c4','#2d1f7d','#6a4df0','#241866']:['#b9f4ff','#7fe0ff','#ffc2ea','#fff6c9','#5cc6ff','#c9b2ff','#9af0dc','#7aa8ff'],F=[[22,22,36,42,6,42],[22,22,50,22,36,42],[50,22,64,42,36,42],[50,22,78,22,64,42],[78,22,94,42,64,42],[6,42,36,42,50,98],[36,42,64,42,50,98],[64,42,94,42,50,98]];
+    s=P('M22 22H78L94 42L50 98L6 42Z',K,`stroke="${K}" stroke-width="12" stroke-linejoin="round"`)+F.map((q,i)=>P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,C[i])+P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,'#fff',`class="fa" style="--d:${[0,.25,.5,.75,1,.35,.7,1.05][i]}s"`)).join('')+L('M6 42H94M22 22L36 42L50 22L64 42L78 22M36 42L50 98L64 42',ciego?'#1b1430':'#ffffff',2.2,'opacity=".7"');
+    const S=x=>`M${x+15} 41C${x+12} 34 ${x} 34 ${x} 43C${x} 52 ${x+16} 49 ${x+16} 59C${x+16} 69 ${x+2} 69 ${x} 61`;
+    s+=ciego?ojo(50,52,1.5,K,13)+ojo(50,52,1.5,'#8ff0ff',6):L(S(29)+S(55),K,17)+L(S(29)+S(55),'#fff',8);
+    const e=(x,y,r,d)=>P(`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`,ciego?'#8ff0ff':'#fff',`class="ch" style="--d:${d}s;transform-origin:${x}px ${y}px" stroke="${K}" stroke-width="3.500" paint-order="stroke"`);
+    s+=e(88,18,14,0)+e(10,74,10,.9)+e(82,86,8,1.6);
+  }
+  return `<svg class="med med${n}" viewBox="${n<4?'9 0 82 108':'0 4 100 104'}" role="img" aria-label="${di}">${s}</svg>`;
+}
+const MEDCSS=`.med{display:block;width:100%;overflow:visible}.med .fa{opacity:.12}.med .ch{scale:.8}@media(prefers-reduced-motion:no-preference){.med .fa{animation:medfa 2.6s var(--d) infinite}.med .ch{animation:medch 2.6s var(--d) infinite}.med4{animation:medva 5.2s ease-in-out infinite}}@keyframes medfa{0%,34%,100%{opacity:.08}14%{opacity:.8}}@keyframes medch{0%,45%,100%{scale:0;rotate:0deg}20%{scale:1;rotate:40deg}}@keyframes medva{0%,100%{rotate:-5deg}50%{rotate:5deg}}`;
+/*FIN MEDALLA*/
 /* ---------- calificación ----------
    Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
    Los topes de A, B y C crecen con lo larga que sea la canción, y llevan unos cuantos fijos para que las cortas no salgan más duras. El récord se guarda como letra*1000 + (999 - errores).
    Un toque muy a destiempo deja dos huellas: la nota que se fue y el toque que cayó en nada. juntos() las empareja para que cuente como un solo error. */
 function juntos(N,sueltos){const F=N.filter(n=>n.s===2&&!n.cola&&!n.burn).map(n=>n.t).sort((a,b)=>a-b);let c=0;for(const s of sueltos){let k=-1;for(let i=0;i<F.length;i++)if(Math.abs(F[i]-s)<=.35&&(k<0||Math.abs(F[i]-s)<Math.abs(F[k]-s)))k=i;if(k>=0){F.splice(k,1);c++}}return c}
 /* un récord de antes, con los topes de ahora */
-const aldia=(b,c)=>{const e=999-b%1000,r=b/1000|0;return b<1000||r>4?b:Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1)*1000+999-e};
-const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
+const aldia=(b,c)=>{const e=errDe(b),r=b/1000|0;return b<1000||r>4?b:(z=>z*1000+999-e+(z===4&&e<=c.topeM?.5:0))(Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1))};
+const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]+(esMas(b)?'+':''):'';
 function califica(N,mas){
   const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
   const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,1+Math.round(tot*.02),2+Math.round(tot*.06),4+Math.round(tot*.1)];
   const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
-  return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
+  /* A+: a lo mucho uno de cada cien, y siempre se vale uno */
+  const topeM=Math.max(1,Math.round(tot*.01)), mas_=r===4&&err<=topeM;
+  return {r,err,fallos,van,centro,tot,ss,tope,topeM,mas:mas_,val:r*1000+999-Math.min(998,err)+(mas_?.5:0)}
 }
 const cuantos=(n,a,b)=>`${n} ${n===1?a:b}`;
 function explica(c,sobra,trampa=0){
   if(c.r===6)return 'Ni un error. Más arriba no hay nada.';
   if(c.r===5)return `Ni un error. ${c.centro} de ${c.tot} toques cayeron justo al centro: con ${c.ss} sacas SS.`;
   const mas=c.van>c.fallos, p=[c.fallos&&cuantos(c.fallos,'fallo','fallos')+(mas?` que se ${c.fallos===1?'llevó':'llevaron'} ${c.van}`:''),sobra&&cuantos(sobra,'toque de más','toques de más'),trampa&&cuantos(trampa,'que no debías tocar','que no debías tocar')].filter(Boolean);
-  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.r===4?'Sin errores sacas S.':`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
+  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.mas?'Sin errores sacas S.':c.r===4?`Con ${c.topeM===1?'un solo error':c.topeM+' o menos'} sacas A+.`:`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
 }
-function sello(r){
+function sello(r,mas){
   const [f,t]=[0,['#8d8799','#fff'],['#ef8a2b','#1b1430'],['#2f6bde','#fff'],['#238a55','#fff'],['#ffc93c','#1b1430'],['#ffc93c','#1b1430']][r], oro=r>4;
   let p='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,R=oro?44+(i%4===0?3:i%2?0:-4):43;p+=(i?'L':'M')+(50+Math.cos(a)*R).toFixed(1)+' '+(50+Math.sin(a)*R).toFixed(1)}
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}</text></svg>`
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}${mas?'+':''}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:mas?42:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}${mas?'+':''}</text></svg>`
+}
+/* las medallas de un nivel, y las del juego: la que ya tienen todos sus niveles. Lo que ganas de oído también vale para las normales */
+const deNivel=(id,ciego)=>Math.max(grado(set.best[id+'-dark']),ciego?0:grado(set.best[id])), delJuego=ciego=>Math.min(...G.levels.filter(l=>!l.endless).map(l=>deNivel(l.id,ciego)));
+const medsDe=l=>{const a=l.endless?0:deNivel(l.id),b=l.endless?0:deNivel(l.id,1);return a?`<em class="meds">${b?medalla(b,1):''}${medalla(a)}</em>`:''};
+/* el renglón del premio: qué medalla ganaste, si es nueva y si con ella ya se la ganó el juego completo. Con D no se pasa */
+function premia(n,ciego,antes,juego,chiste){
+  $('medal').innerHTML=medalla(n,ciego); $('rank').textContent=n?chiste:'Inténtalo de nuevo';
+  const g=delJuego(ciego), de=ciego?' de oído':'';
+  $('premio').textContent=!n?chiste.replace(/([^.!?…])$/,'$1.'):`Medalla de ${METAL[n]}${de}.${n>antes?' ¡Nueva!':''}${g>juego?` Y con esta, ${G.levels.length>1?`ya tienes ${METAL[g]} en todos los niveles`:'también se la gana el juego'}.`:''}`;
 }
 function finish(){
   const r=run,N=[...r.viejas,...r.notes.filter(n=>!n.no&&!n.auto&&(n.s===1||n.s===2))],hit=N.filter(n=>n.s===1),burn=r.quemadas+r.notes.filter(n=>n.burn).length;
   if(r.mas&&songA){const g=songA.gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(0,t,.3)}
   clearInterval(timer);
   if(r.L.lesson){const p=r.L.panel;leave(p||'learn');(p?$('extramsg'):$('learnmsg')).textContent=`Hiciste ${hit.length} de ${N.length}. ${hit.length>=N.length-1?'¡Ya la tienes!':'Toca otra vez para repetirla.'}`;return}
-  const T=G.text, sin=r.L.endless, sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr+burn), key=r.L.id+(r.pitch?'-dark':''), old=sin?set.best[key]||0:aldia(set.best[key]||0,c), val=sin?hit.length:c.val, rec=val>old;
+  const T=G.text, sin=r.L.endless, sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr+burn), key=r.L.id+(r.pitch?'-dark':''), old=sin?set.best[key]||0:aldia(set.best[key]||0,c), val=sin?hit.length:c.val, rec=val>old, ciego=!!r.pitch, antes=deNivel(r.L.id,ciego), juego=delJuego(ciego);
   if(rec){set.best[key]=val;save('best',set.best)}
-  $('rank').textContent=sin?T.endless(hit.length):T.ranks[c.r>4?0:5-c.r];
-  $('sello').innerHTML=sin?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=sin?'':explica(c,sobr,burn);
+  if(sin){$('rank').textContent=T.endless(hit.length);$('medal').innerHTML='';$('premio').textContent=''}else premia(grado(c.val),ciego,antes,juego,T.ranks[c.r>4?0:5-c.r]);
+  $('sello').innerHTML=sin?'':sello(c.r,c.mas); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=sin?'':explica(c,sobr,burn);
   $('line').textContent=(sin&&r.life<=0?T.over+' ':'')+(r.mas?`Duraste ${Math.floor(Math.max(0,r.now)/60)}:${String(Math.floor(Math.max(0,r.now)%60)).padStart(2,'0')}. `:'')+T.count(hit.length,N.length)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
-    +(rec?' ¡Nuevo récord!':old?sin?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
+    +(rec?' ¡Nuevo récord!':old?sin?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${errDe(old)?', con '+cuantos(errDe(old),'error','errores'):''}.`:'':'');
   const by={}; for(const n of N)(by[n.group]=by[n.group]||[]).push(n);
   $('meters').innerHTML=Object.keys(by).length<2?'':Object.entries(by).map(([a,x])=>{const h=x.filter(n=>n.s===1).length;return `<div class="meter"><span>${a}</span><div><i style="width:${100*h/x.length}%"></i></div><span aria-label="${h} de ${x.length}">${h}/${x.length}</span></div>`}).join('');
   const avg=r.errs.length?Math.round(1000*r.errs.reduce((a,b)=>a+b,0)/r.errs.length):0;
@@ -346,7 +400,7 @@ function measure(){
 function size(){const c=$('c'),d=Math.min(2,devicePixelRatio||1);V.W=innerWidth;V.H=innerHeight;c.width=V.W*d;c.height=V.H*d;c.getContext('2d').setTransform(d,0,0,d,0,0);measure();V.top=V.goalTop;V.floor=V.goalFloor}
 function show(){
   const m=mode; $('menu').hidden=$('top').hidden=!['menu','set','cal','learn','cast','extra'].includes(m); $('hud').hidden=!['play','pause'].includes(m);
-  for(const [i,q] of [['pausep','pause'],['donep','done'],['learnp','learn'],['castp','cast'],['extrap','extra']])if($(i))$(i).hidden=m!==q; $('setp').hidden=m!=='set'&&m!=='cal'; $('pause').textContent=run?.L.lesson?'Salir':'Pausa'; const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); $('aviso').hidden=!(sf&&m==='play'&&(run.now??0)<5.5); $('aviso').textContent=sf?'No tiene fin. La barra es tu energía: baja con cada error y sube con cada acierto.':''; $('quit1').textContent=sf?'Terminar y guardar':G.text.quit;
+  for(const [i,q] of [['pausep','pause'],['donep','done'],['learnp','learn'],['castp','cast'],['extrap','extra']])if($(i))$(i).hidden=m!==q; $('setp').hidden=m!=='set'&&m!=='cal'; $('pause').textContent=run?.L.lesson?'Salir':'Pausa'; const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); if(sf&&m==='play')avisa(run.now??0);else{$('aviso').hidden=true;$('aviso').textContent=''} $('quit1').textContent=sf?'Terminar y guardar':G.text.quit;
   /* con un panel abierto, lo de atrás no recibe foco */
   $('menu').inert=$('top').inert=['set','cal','learn','cast','extra'].includes(m); $('hud').inert=m==='pause'; measure();
 }
@@ -367,18 +421,18 @@ function frame(p){
 }
 function levels(){
   const f=document.activeElement?.closest?.('#levels button')?.dataset.i;
-  $('levels').innerHTML=G.levels.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}" style="--c:${l.color};--t:${l.ink}"><b>${l.name}</b><span>${l.note}</span><span>${(l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+(l.endless?b:letraDe(b)||'sin letra'):l.sub?(l.niv?': ':'')+l.sub.replaceAll(' ','\u00a0'):'')}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
+  $('levels').innerHTML=G.levels.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}" style="--c:${l.color};--t:${l.ink}"><b>${medsDe(l)}${l.name}</b><span>${l.note}</span><span>${(l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído:\u00a0':'Récord:\u00a0')+(l.endless?b:letraDe(b)||'sin letra'):l.sub?(l.niv?': ':'')+l.sub.replaceAll(' ','\u00a0'):'')}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
   $('intro').textContent=set.dark?`${G.text.dark}: la escena se apaga y juegas solo con los sonidos. Los récords de este modo van aparte.`:G.text.intro;
 }
 function start(game){
   G=game; for(const k of['vol','lag','guide','dark','best'])set[k]=sano[k](load(k,set[k])); const T=G.text;
   document.body.insertAdjacentHTML('beforeend',`
-<style>${CSS}${CSS2}</style><canvas id="c" tabindex="-1" aria-label="${T.scene}"></canvas>
+<style>${CSS}${CSS2()}</style><canvas id="c" tabindex="-1" aria-label="${T.scene}"></canvas>
 <header id="top"><h1>${G.name}</h1><p id="intro" aria-live="polite"></p><p id="teclas">${T.teclas||'Teclado: barra espaciadora o cualquier letra. Esc pausa.'}</p></header>
 <nav id="menu"><div><div id="levels"></div><div id="foot">${HUB?'<button id="hub">Todos los juegos</button>':''}<button id="dark" aria-pressed="false">${T.dark}</button><button id="openlearn">${T.learn}</button>${G.panel?`<button id="openextra">${G.panel.name}</button>`:''}<button id="opencast">Personajes</button><button id="openset">Sonido y sincronía</button></div></div></nav>
 <p id="aviso" role="status"${G.avisoArriba?' class="arriba"':''} hidden></p><div id="hud" hidden><button id="pause">Pausa</button><svg id="rayo" viewBox="0 0 17 22" aria-hidden="true" hidden><path d="M10 1 2 12.5h5L5.5 21 15 8.8H9.6z"/></svg><div id="bar"><i></i></div><div id="combo"></div></div>
 <div class="over" id="pausep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="En pausa"><h2>En pausa</h2><p id="pausamsg" role="status"></p><div class="row"><button class="go" id="resume">Seguir</button><button id="again1">Empezar de nuevo</button><button id="quit1">${T.quit}</button></div></div></div>
-<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2></div><p id="fallas"></p><p id="line"></p><div id="meters"></div><p id="tip"></p><div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">${T.other}</button></div></div></div>
+<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2><div id="medal"></div></div><p id="premio"></p><p id="fallas"></p><p id="line"></p><div id="meters"></div><p id="tip"></p><div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">${T.other}</button></div></div></div>
 <div class="over" id="learnp" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="${T.learn}"><h2>${T.learn}</h2><p>${T.learnp}</p><div id="calls">${G.lessons.map((c,i)=>`<button data-i="${i}"><b>${c.name}</b><span>${c.desc}</span></button>`).join('')}</div><p id="learnmsg" role="status">${T.learnend}</p><div class="row"><button class="go" id="closelearn">Listo</button></div></div></div>
 ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="${G.panel.name}"><h2>${G.panel.name}</h2><div id="extra"></div><div class="row"><button class="go" id="closeextra">Listo</button></div></div></div>`:''}
 <div class="over" id="castp" hidden><div class="card big" role="dialog" aria-modal="true" aria-label="Personajes"><h2>Personajes</h2><div id="cast">${G.cast.map(c=>`<figure><canvas width="440" height="340" aria-label="${c.name}"></canvas><figcaption><b>${c.name}</b><span>${c.desc}</span></figcaption></figure>`).join('')}</div><div class="row"><button class="go" id="closecast">Listo</button></div></div></div>
@@ -415,6 +469,6 @@ ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dial
 function band(ev,bars,b,root,tri){for(let i=0;i<bars;i++)for(let x=0;x<4;x++){const t=(i*4+x)*b;ev.push({t,f:x%2?kit.snare:kit.kick});for(const q of tri?[0,1/3,2/3]:[0,.5])ev.push({t:t+q*b,f:z=>kit.hat(z,q?.035:.06)});if(x%2===0)ev.push({t,f:z=>kit.bass(z,root+(x?7:0),b*.9)})}}
 /* toca un sonido ya hecho, con algo de sala */
 function suena(b,t,v,sala){const n=ac.createBufferSource(),a=ac.createGain();n.buffer=b;a.gain.value=v;n.connect(a).connect(bus);if(sala){const w=ac.createGain();w.gain.value=sala;a.connect(w).connect(room)}n.start(t)}
-return {start,play,corte,otra,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
+return {start,play,corte,otra,hondo,ritmo,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
   /* solo para pruebas */ _:{tap,suelta,play,crece,get songA(){return songA},swap(o){const k=[ac,bus,room,noise,songA];ac=o.ac;bus=o.bus;room=o.room;noise=o.noise;songA=o.songA||null;if('songF' in o)songF=o.songF;return ()=>{[ac,bus,room,noise,songA]=k}},get noise(){return noise}}};
 })();

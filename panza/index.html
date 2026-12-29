@@ -13,6 +13,7 @@ h1,h2,p,figure{margin:0}button,input{font:inherit}h1,h2,#levels b,#calls b,#cast
 button{min-height:44px;border:3px solid var(--ink);border-radius:22px;background:var(--papel);color:var(--ink);font-weight:900;padding:7px 18px;cursor:pointer}
 button:focus-visible,input:focus-visible{outline:3px solid var(--papel);outline-offset:2px;box-shadow:0 0 0 8px var(--ink)}[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:680px) and (min-height:481px){body #levels .meds{top:50%;right:7px;translate:0 -50%}body #levels b:has(.meds){padding:0!important}body #levels button:has(.meds){padding-inline-end:42px}body #levels button:has(.med+.med){padding-inline-end:70px}body #levels button:has(.med4){padding-inline-end:54px}body #levels button:has(.med+.med4){padding-inline-end:88px}}
 </style>
 </head>
 <body>
@@ -47,8 +48,9 @@ header p{margin:6px auto 0;max-width:36em;text-wrap:balance}
 {
 /* PANZA ARRIBA. Una sola regla de oído: lo que canta alguien cae igualito dos tiempos después (el Sol, cuatro).
    Los pesados (Luna y planeta) rebotan largo y parejo, cada dos tiempos. Los chiquitos usan el hueco que queda en medio:
-   cantan en un hueco y caen en el siguiente, siempre con el mismo ritmo y la misma voz. Nadie avisa mientras otro chiquito está cayendo. */
-const DATA={"facil":{"secs":[{"t":0,"b":0.535714,"n":2,"ch":[[5,9,0],[0,4,7]],"E":[]},{"t":4.28571,"b":0.535714,"n":4,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7]],"E":[[0.0,"L",3,2],[8.0,"L",3,2]]},{"t":12.85714,"b":0.526316,"n":8,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[[0.0,"P",3,2],[1.0,"m",2,2],[8.0,"P",3,2],[9.0,"m",2,2],[16.0,"P",6,2],[17.0,"m",5,2]]},{"t":29.69925,"b":0.508475,"n":8,"ch":[[10,2,5],[0,4,7],[9,0,4],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[0,4,7]],"E":[[0.0,"L",3,2],[2.5,"E",1,2],[8.0,"L",3,2],[10.5,"E",1,2],[16.0,"L",7,2],[18.5,"E",1,2],[22.5,"E",1,2],[26.5,"E",1,2]]},{"t":45.97043,"b":0.5,"n":8,"ch":[[7,11,2],[4,7,11],[9,0,4],[2,6,9],[7,11,2],[4,7,11],[0,4,7],[2,6,9]],"E":[[0.0,"P",3,2],[1.0,"m",2,2],[8.0,"L",3,2],[10.5,"E",1,2],[16.0,"P",4,2],[17.0,"m",3,2],[24.0,"L",3,2],[26.5,"E",1,2]]},{"t":61.97043,"b":0.483871,"n":8,"j":1,"ch":[[7,11,2],[7,11,2],[9,0,4],[2,6,9],[7,11,2],[7,11,2],[9,0,4],[2,6,9]],"E":[[0.0,"L",8,4.0],[2.0,"P",7,4.0],[9.0,"M",7,2],[26.5,"E",1,2]]},{"t":77.45431,"b":0.483871,"n":4,"ch":[[2,6,9],[7,11,2],[7,11,2],[7,11,2]],"E":[[4.0,"S",1,2]]}],"n":105,"size":1760220,"len":85.2},"media":{"secs":[{"t":0,"b":0.47619,"n":2,"ch":[[0,4,7],[7,11,2]],"E":[]},{"t":3.80952,"b":0.47619,"n":8,"ch":[[0,4,7],[9,0,4],[2,5,9],[7,11,2],[4,7,11],[9,0,4],[2,5,9],[7,11,2]],"E":[[0.0,"L",4,2],[2.5,"E",1,2],[8.0,"P",4,2],[9.0,"m",3,2],[16.0,"L",4,2],[18.5,"E",1,2],[24.0,"P",3,2],[25.0,"m",2,2]]},{"t":19.04762,"b":0.46875,"n":8,"ch":[[5,9,0],[7,11,2],[4,7,11],[9,0,4],[2,5,9],[7,11,2],[0,4,7],[7,11,2]],"E":[[0.0,"L",15,2],[3.5,"C",2,2],[11.5,"C",2,2],[19.5,"C",5,2]]},{"t":34.04762,"b":0.454545,"n":8,"ch":[[3,7,10],[3,7,10],[5,8,0],[10,2,5],[3,7,10],[3,7,10],[5,8,0],[10,2,5]],"E":[[0.0,"P",8,2],[1.0,"m",7,2],[7.5,"C",4,2],[16.0,"L",4,2],[18.5,"E",1,2],[24.0,"P",3,2],[25.0,"m",2,2],[27.5,"C",1,2]]},{"t":48.59307,"b":0.447761,"n":8,"ch":[[3,7,10],[0,3,7],[5,8,0],[10,2,5],[7,10,2],[0,3,7],[5,8,0],[10,2,5]],"E":[[0.0,"L",15,2],[2.5,"E",1,2],[7.5,"C",1,2],[10.5,"E",1,2],[14.5,"E",1,2],[19.5,"C",1,2],[22.5,"E",1,2],[27.5,"C",1,2]]},{"t":62.92143,"b":0.434783,"n":8,"j":1,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[[0.0,"L",8,4.0],[2.0,"P",7,4.0],[4.5,"E",1,2],[9.5,"C",4,2],[19.0,"M",5,2]]},{"t":76.83448,"b":0.434783,"n":4,"ch":[[0,4,7],[5,9,0],[5,9,0],[5,9,0]],"E":[[4.0,"S",1,2]]}],"n":140,"size":1732011,"len":83.79},"dificil":{"secs":[{"t":0,"b":0.416667,"n":2,"ch":[[2,5,9],[9,1,4]],"E":[]},{"t":3.33333,"b":0.416667,"n":8,"ch":[[2,5,9],[10,2,5],[7,10,2],[9,1,4],[2,5,9],[10,2,5],[7,10,2],[9,1,4]],"E":[[0.0,"P",4,2],[1.0,"m",3,2],[3.5,"C",2,2],[8.0,"L",4,2],[10.5,"E",1,2],[16.0,"P",4,2],[17.0,"m",3,2],[19.5,"C",2,2],[24.0,"L",3,2],[26.5,"E",1,2]]},{"t":16.66667,"b":0.410959,"n":8,"ch":[[2,5,9],[0,4,7],[10,2,5],[9,1,4],[2,5,9],[0,4,7],[10,2,5],[9,1,4]],"E":[[0.0,"L",15,2],[2.5,"N",1,2],[6.5,"N",1,2],[10.5,"E",1,2],[14.5,"N",1,2],[18.5,"N",1,2],[23.5,"C",1,2],[26.5,"N",1,2]]},{"t":29.81735,"b":0.4,"n":8,"ch":[[5,8,0],[1,5,8],[10,1,5],[0,4,7],[5,8,0],[1,5,8],[10,1,5],[0,4,7]],"E":[[0.0,"P",15,2],[1.0,"m",14,2],[3.5,"C",3,2],[13.5,"C",3,2],[21.5,"C",4,2]]},{"t":42.61735,"b":0.394737,"n":8,"ch":[[5,8,0],[0,3,7],[8,0,3],[7,11,2],[5,8,0],[0,3,7],[10,2,5],[7,11,2]],"E":[[0.0,"L",8,2],[2.5,"N",1,2],[6.5,"E",1,2],[10.5,"N",1,2],[16.0,"P",7,2],[17.0,"m",6,2],[19.5,"C",5,2]]},{"t":55.24893,"b":0.384615,"n":12,"j":1,"ch":[[4,7,11],[2,6,9],[0,4,7],[11,3,6],[4,7,11],[2,6,9],[0,4,7],[11,3,6],[4,7,11],[0,4,7],[9,0,4],[11,3,6]],"E":[[0.0,"L",12,4.0],[2.0,"P",11,4.0],[4.5,"E",1,2],[8.5,"N",1,2],[13.5,"C",3,2],[20.5,"E",1,2],[25.0,"M",4,2],[29.5,"C",2,2],[34.5,"E",1,2],[38.5,"N",1,2],[42.5,"E",1,2]]},{"t":73.71047,"b":0.384615,"n":4,"ch":[[11,3,6],[4,8,11],[4,8,11],[4,8,11]],"E":[[4.0,"S",1,2]]}],"n":181,"size":1653635,"len":79.86}}, BANCO={"m":{"aL0":[0.2045,0.43,46,0.0],"aL1":[0.6845,0.43,53,0.0],"aE":[1.1645,0.41,91,0.0],"aP":[1.6245,0.56,55,0.0],"aM":[2.2345,0.21,88,0.0],"aC":[2.4945,0.21,79,0.0],"aN":[2.7545,0.31,69,0.0],"aS":[3.1145,0.71,45,0.0],"bL0":[3.8745,0.76,48,0.0],"bL1":[4.6845,0.76,55,0.0],"bL2":[5.4945,0.76,60,0.0],"bE0":[6.3045,0.31,79,0.0],"bE1":[6.6645,0.31,86,0.0],"bP0":[7.0245,0.71,52,0.0],"bP1":[7.7845,0.71,57,0.0],"bP2":[8.5445,0.71,64,0.0],"bM0":[9.3044,0.25,81,0.0],"bM1":[9.6044,0.25,88,0.0],"bC0":[9.9044,0.43,69,0.0],"bC1":[10.3844,0.43,76,0.0],"bC2":[10.8644,0.43,83,0.0],"bN0":[11.3444,0.56,62,0.0],"bN1":[11.9544,0.56,69,0.0],"bS":[12.5644,1.51,48,0.0],"ting":[14.1244,1.11,91,0.0],"zape":[15.2844,0.41,0,0.0],"pop":[15.7444,0.23,0,0.0],"rueda":[16.0244,1.01,0,0.0],"pajaros":[17.0844,2.21,0,0.0]},"size":312259};
+   cantan en un hueco y caen en el siguiente, siempre con el mismo ritmo y la misma voz. Nadie avisa mientras otro chiquito está cayendo.
+   Los que rebotan muchas veces (Luna, planeta, lunita y cometa) no dicen cuántas: si la voz sube, alguien llega; si baja, el rebote de dos tiempos después es el último. */
+const DATA={"facil":{"asoma":68.4687,"secs":[{"t":0,"b":0.555556,"n":2,"ch":[[5,9,0],[0,4,7]],"E":[]},{"t":4.44444,"b":0.555556,"n":4,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7]],"E":[[0.0,"L",3,2],[8.0,"L",3,2]]},{"t":13.33333,"b":0.545455,"n":8,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[[0.0,"L",5,2],[12.0,"L",3,2],[20.0,"L",5,2]]},{"t":30.78788,"b":0.530973,"n":8,"ch":[[10,2,5],[0,4,7],[9,0,4],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[0,4,7]],"E":[[0.0,"L",5,2],[4.5,"E",1,2],[12.0,"L",9,2],[14.5,"E",1,2],[20.5,"E",1,2],[24.5,"E",1,2]]},{"t":47.77903,"b":0.517241,"n":8,"ch":[[7,11,2],[4,7,11],[9,0,4],[2,6,9],[7,11,2],[4,7,11],[0,4,7],[2,6,9]],"E":[[0.0,"L",7,2],[4.5,"E",1,2],[10.5,"E",1,2],[16.0,"L",4,2],[20.5,"E",1,2],[26.0,"L",2,2]]},{"t":64.33075,"b":0.517241,"n":4,"ch":[[2,6,9],[7,11,2],[7,11,2],[7,11,2]],"E":[[0.0,"L",3,2],[2.5,"E",1,2]]}],"n":73,"size":1810061,"len":72.61},"dos":{"asoma":88.0534,"secs":[{"t":0,"b":0.517241,"n":2,"ch":[[3,7,10],[10,2,5]],"E":[]},{"t":4.13793,"b":0.517241,"n":8,"ch":[[3,7,10],[7,10,2],[8,0,3],[10,2,5],[3,7,10],[7,10,2],[5,8,0],[10,2,5]],"E":[[0.0,"P",3,2],[1.0,"m",2,2],[8.0,"P",3,2],[9.0,"m",2,2],[16.0,"P",6,2],[17.0,"m",5,2]]},{"t":20.68966,"b":0.508475,"n":8,"ch":[[3,7,10],[0,3,7],[5,8,0],[10,2,5],[3,7,10],[0,3,7],[8,0,3],[10,2,5]],"E":[[0.0,"P",5,2],[1.0,"m",4,2],[12.0,"P",4,2],[13.0,"m",3,2],[22.0,"P",3,2],[23.0,"m",2,2]]},{"t":36.96084,"b":0.5,"n":8,"ch":[[10,2,5],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7],[5,9,0],[0,4,7]],"E":[[0.0,"L",4,2],[10.0,"P",3,2],[11.0,"m",2,2],[18.0,"L",6,2]]},{"t":52.96084,"b":0.491803,"n":8,"ch":[[5,9,0],[9,0,4],[10,2,5],[0,4,7],[5,9,0],[9,0,4],[7,10,2],[0,4,7]],"E":[[0.0,"P",4,2],[1.0,"m",3,2],[10.0,"L",4,2],[12.5,"E",1,2],[20.0,"P",5,2],[21.0,"m",4,2]]},{"t":68.69855,"b":0.483871,"n":8,"ch":[[8,0,3],[5,8,0],[10,1,5],[3,7,10],[8,0,3],[5,8,0],[1,5,8],[3,7,10]],"E":[[0.0,"P",7,2],[1.0,"m",6,2],[16.0,"L",7,2],[18.5,"E",1,2],[22.5,"E",1,2],[26.5,"E",1,2]]},{"t":84.18242,"b":0.483871,"n":4,"ch":[[3,7,10],[8,0,3],[8,0,3],[8,0,3]],"E":[[0.0,"P",3,2],[1.0,"m",2,2]]}],"n":114,"size":2273991,"len":91.92},"media":{"asoma":82.544,"secs":[{"t":0,"b":0.483871,"n":2,"ch":[[0,4,7],[7,11,2]],"E":[]},{"t":3.87097,"b":0.483871,"n":8,"ch":[[0,4,7],[9,0,4],[2,5,9],[7,11,2],[4,7,11],[9,0,4],[2,5,9],[7,11,2]],"E":[[0.0,"L",4,2],[2.5,"E",1,2],[10.0,"P",4,2],[11.0,"m",3,2],[20.0,"L",5,2],[22.5,"E",1,2]]},{"t":19.35484,"b":0.47619,"n":8,"ch":[[5,9,0],[7,11,2],[4,7,11],[9,0,4],[2,5,9],[7,11,2],[0,4,7],[7,11,2]],"E":[[0.0,"L",15,2],[3.5,"C",2,2],[11.5,"C",2,2],[19.5,"C",5,2]]},{"t":34.59293,"b":0.46875,"n":8,"ch":[[3,7,10],[3,7,10],[5,8,0],[10,2,5],[3,7,10],[3,7,10],[5,8,0],[10,2,5]],"E":[[0.0,"P",6,2],[1.0,"m",5,2],[7.5,"C",2,2],[14.0,"L",8,2],[17.5,"C",4,2]]},{"t":49.59293,"b":0.461538,"n":8,"ch":[[3,7,10],[0,3,7],[5,8,0],[10,2,5],[7,10,2],[0,3,7],[5,8,0],[10,2,5]],"E":[[0.0,"L",15,2],[2.5,"E",1,2],[7.5,"C",3,2],[14.5,"E",1,2],[19.5,"C",1,2],[22.5,"E",1,2],[27.5,"C",1,2]]},{"t":64.36216,"b":0.454545,"n":8,"j":1,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[[0.0,"L",8,4.0],[2.0,"P",7,4.0]]},{"t":78.90762,"b":0.454545,"n":4,"ch":[[0,4,7],[5,9,0],[5,9,0],[5,9,0]],"E":[[0.0,"L",3,2],[3.5,"C",1,2]]}],"n":119,"size":2136072,"len":86.18},"nube":{"asoma":77.4423,"secs":[{"t":0,"b":0.454545,"n":2,"ch":[[2,6,9],[9,1,4]],"E":[]},{"t":3.63636,"b":0.454545,"n":8,"ch":[[2,6,9],[6,9,1],[7,11,2],[9,1,4],[2,6,9],[6,9,1],[4,7,11],[9,1,4]],"E":[[0.0,"L",7,2],[4.5,"N",1,2],[16.0,"L",7,2],[20.5,"N",1,2],[24.5,"N",1,2]]},{"t":18.18182,"b":0.447761,"n":8,"ch":[[7,11,2],[9,1,4],[2,6,9],[11,2,6],[7,11,2],[9,1,4],[2,6,9],[9,1,4]],"E":[[0.0,"L",15,2],[2.5,"N",1,2],[6.5,"E",1,2],[10.5,"N",1,2],[14.5,"N",1,2],[18.5,"E",1,2],[22.5,"N",1,2],[26.5,"E",1,2]]},{"t":32.51018,"b":0.441176,"n":8,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[[0.0,"P",5,2],[1.0,"m",4,2],[12.0,"L",9,2],[14.5,"N",1,2],[18.5,"N",1,2],[23.5,"C",2,2]]},{"t":46.62782,"b":0.434783,"n":8,"ch":[[10,2,5],[0,4,7],[9,0,4],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[0,4,7]],"E":[[0.0,"L",15,2],[3.5,"C",2,2],[8.5,"N",1,2],[13.5,"C",3,2],[20.5,"N",1,2],[24.5,"E",1,2]]},{"t":60.54087,"b":0.422535,"n":8,"j":1,"ch":[[7,11,2],[7,11,2],[9,0,4],[2,6,9],[7,11,2],[7,11,2],[9,0,4],[2,6,9]],"E":[[0.0,"L",8,4.0],[2.0,"P",7,4.0],[8.5,"N",1,2],[16.5,"E",1,2],[22.5,"N",1,2]]},{"t":74.06199,"b":0.422535,"n":4,"ch":[[2,6,9],[7,11,2],[7,11,2],[7,11,2]],"E":[[0.0,"L",3,2],[2.5,"N",1,2]]}],"n":130,"size":2007540,"len":80.82},"dificil":{"secs":[{"t":0,"b":0.416667,"n":2,"ch":[[2,5,9],[9,1,4]],"E":[]},{"t":3.33333,"b":0.416667,"n":8,"ch":[[2,5,9],[10,2,5],[7,10,2],[9,1,4],[2,5,9],[10,2,5],[7,10,2],[9,1,4]],"E":[[0.0,"P",4,2],[1.0,"m",3,2],[3.5,"C",2,2],[10.0,"L",4,2],[12.5,"E",1,2],[20.0,"P",5,2],[21.0,"m",4,2],[23.5,"C",2,2]]},{"t":16.66667,"b":0.410959,"n":8,"ch":[[2,5,9],[0,4,7],[10,2,5],[9,1,4],[2,5,9],[0,4,7],[10,2,5],[9,1,4]],"E":[[0.0,"L",15,2],[2.5,"N",1,2],[6.5,"N",1,2],[10.5,"E",1,2],[14.5,"N",1,2],[18.5,"N",1,2],[23.5,"C",1,2],[26.5,"N",1,2]]},{"t":29.81735,"b":0.4,"n":8,"ch":[[5,8,0],[1,5,8],[10,1,5],[0,4,7],[5,8,0],[1,5,8],[10,1,5],[0,4,7]],"E":[[0.0,"P",15,2],[1.0,"m",14,2],[3.5,"C",3,2],[13.5,"C",3,2],[21.5,"C",4,2]]},{"t":42.61735,"b":0.394737,"n":8,"ch":[[5,8,0],[0,3,7],[8,0,3],[7,11,2],[5,8,0],[0,3,7],[10,2,5],[7,11,2]],"E":[[0.0,"L",7,2],[2.5,"N",1,2],[6.5,"E",1,2],[10.5,"N",1,2],[16.0,"P",7,2],[17.0,"m",6,2],[19.5,"C",5,2]]},{"t":55.24893,"b":0.384615,"n":12,"j":1,"ch":[[4,7,11],[2,6,9],[0,4,7],[11,3,6],[4,7,11],[2,6,9],[0,4,7],[11,3,6],[4,7,11],[0,4,7],[9,0,4],[11,3,6]],"E":[[0.0,"L",12,4.0],[2.0,"P",11,4.0],[4.5,"E",1,2],[8.5,"N",1,2],[13.5,"C",3,2],[20.5,"E",1,2],[25.0,"M",4,2],[29.5,"C",2,2],[34.5,"E",1,2],[38.5,"N",1,2],[42.5,"E",1,2]]},{"t":73.71047,"b":0.384615,"n":4,"ch":[[11,3,6],[4,8,11],[4,8,11],[4,8,11]],"E":[[4.0,"S",1,2]]}],"n":176,"size":1984344,"len":79.86},"sinfin":{"secs":[{"t":0,"b":0.535714,"n":8,"ch":[[5,9,0],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[2,5,9],[10,2,5],[0,4,7]],"E":[]},{"t":19.28571,"b":0.517241,"n":8,"ch":[[10,2,5],[0,4,7],[9,0,4],[2,5,9],[7,10,2],[0,4,7],[5,9,0],[0,4,7]],"E":[]},{"t":37.9064,"b":0.5,"n":8,"ch":[[2,6,9],[6,9,1],[7,11,2],[9,1,4],[2,6,9],[6,9,1],[4,7,11],[9,1,4]],"E":[]},{"t":55.9064,"b":0.483871,"n":8,"ch":[[2,6,9],[11,2,6],[4,7,11],[9,1,4],[6,9,1],[11,2,6],[4,7,11],[9,1,4]],"E":[]},{"t":73.32576,"b":0.46875,"n":8,"ch":[[5,9,0],[7,11,2],[0,4,7],[9,0,4],[5,9,0],[7,11,2],[0,4,7],[7,11,2]],"E":[]},{"t":90.20076,"b":0.454545,"n":8,"ch":[[0,4,7],[0,4,7],[2,5,9],[7,11,2],[0,4,7],[0,4,7],[2,5,9],[7,11,2]],"E":[]},{"t":106.5644,"b":0.441176,"n":8,"ch":[[10,2,5],[2,5,9],[3,7,10],[5,9,0],[10,2,5],[2,5,9],[0,3,7],[5,9,0]],"E":[]},{"t":122.44675,"b":0.422535,"n":8,"ch":[[3,7,10],[5,9,0],[10,2,5],[7,10,2],[3,7,10],[5,9,0],[10,2,5],[5,9,0]],"E":[]},{"t":137.65802,"b":0.405405,"n":8,"ch":[[3,7,10],[0,3,7],[5,8,0],[10,2,5],[7,10,2],[0,3,7],[5,8,0],[10,2,5]],"E":[]},{"t":152.25261,"b":0.38961,"n":8,"ch":[[3,7,10],[0,3,7],[5,8,0],[10,2,5],[3,7,10],[0,3,7],[8,0,3],[10,2,5]],"E":[]}],"n":0,"size":4058258,"len":166.28}}, BANCO={"m":{"aL0":[0.2045,0.47,58,0.0],"fL0":[0.7245,0.53,58,0.0],"aL1":[1.3045,0.47,65,0.0],"fL1":[1.8245,0.53,65,0.0],"aP":[2.4045,0.49,67,0.0],"aC":[2.9445,0.31,79,0.0],"aM":[3.3045,0.21,88,0.0],"fP":[3.5645,0.49,67,0.0],"fC":[4.1045,0.31,79,0.0],"fM":[4.4645,0.21,88,0.0],"aE":[4.7245,0.41,91,0.0],"aN":[5.1845,0.31,69,0.0],"aS":[5.5445,0.71,45,0.0],"bL0":[6.3045,0.76,48,0.0],"bL1":[7.1145,0.76,55,0.0],"bL2":[7.9245,0.76,60,0.0],"bE0":[8.7345,0.31,79,0.0],"bE1":[9.0945,0.31,86,0.0],"bP0":[9.4545,0.71,52,0.0],"bP1":[10.2145,0.71,57,0.0],"bP2":[10.9745,0.71,64,0.0],"bM0":[11.7344,0.25,81,0.0],"bM1":[12.0344,0.25,88,0.0],"bC0":[12.3344,0.43,69,0.0],"bC1":[12.8144,0.43,76,0.0],"bC2":[13.2944,0.43,83,0.0],"bN0":[13.7744,0.56,62,0.0],"bN1":[14.3844,0.56,69,0.0],"bS":[14.9944,1.51,48,0.0],"ting":[16.5544,1.11,91,0.0],"zape":[17.7144,0.41,0,0.0],"pop":[18.1744,0.23,0,0.0],"rueda":[18.4544,1.01,0,0.0],"pajaros":[19.5144,2.21,0,0.0]},"size":351129};
 const {hiss,kit,hz,calm}=Core;
 /* E: tres seguidas. N: dos a contratiempo. Los demás repiten cada tantos tiempos (per) hasta que se van */
 const SOLO={E:[0,.5,1],N:[0,1],S:[0]}, AVISO={S:4}, PESADO={L:1,P:1,S:1};
@@ -56,7 +58,7 @@ const NOM={L:'Los pesados',P:'Los pesados',S:'Los pesados',M:'La lunita',E:'Estr
 /* altura de cada rebote, para la vista y para el silbido: entre más tarda en caer, más alto llega */
 const tabla=(T,d)=>{const k=Object.keys(T).map(Number).sort((a,b)=>a-b);if(d<=k[0])return T[k[0]];for(let i=1;i<k.length;i++)if(d<=k[i])return T[k[i-1]]+(T[k[i]]-T[k[i-1]])*(d-k[i-1])/(k[i]-k[i-1]);return T[k.at(-1)]};
 const alto=d=>tabla({.5:.2,1:.45,2:1,4:1.62},d), pico=d=>tabla({.5:5,1:8,2:14,4:19},d);
-const BASE={L:48,P:55,M:84,E:76,C:69,N:62,S:48}, SUBE={L:k=>[0,7][k%2],P:k=>[0,4][k%2],M:k=>[0,4,7,4][k%4],E:k=>[0,4,9][k],C:k=>[0,3][k%2],N:k=>[0,5][k],S:()=>0}, OCT={L:0,E:12,P:0,C:12,N:0,M:0}, LADO={L:.2,E:0,P:-.2,C:-.35,N:.3,S:0,M:.4};
+const BASE={L:48,P:55,M:84,E:76,C:69,N:62,S:48}, SUBE={L:k=>[0,7][k%2],P:k=>[0,4][k%2],M:k=>[0,4,7,4][k%4],E:k=>[0,4,9][k],C:k=>[0,3][k%2],N:k=>[0,5][k],S:()=>0}, OCT={L:12,E:12,P:12,C:12,N:0,M:0}, LADO={L:.2,E:0,P:-.2,C:-.35,N:.3,S:0,M:.4};
 /* la nota del acorde más cercana a la que se quiere */
 const cerca=(pcs,m)=>{for(let d=0;d<7;d++)for(const e of[1,-1])if(pcs.includes(((m+d*e)%12+12)%12))return m+d*e;return m};
 const S={
@@ -69,20 +71,26 @@ const S={
     pa.pan.value=LADO[w];o.connect(v);v.connect(pa);pa.connect(Core.bus);o.start(z);o.stop(z+d+.02);
     if(w==='C'||w==='N'){const g=w==='C'?.05:.075,f0=hz(m(0)),f1=hz(m(.5)),f2=hz(m(1));if(modo==='arco'){hiss(z,d*.5,g*.5,'bandpass',f0*1.5,2,f1*1.5);hiss(z+d*.4,d*.6,g,'bandpass',f1*1.5,2,f2*1.5)}else hiss(z,d,g,'bandpass',f0*1.5,2,f2*1.5)}
   },
-  avisa(t,w,m,k){Core.muestra(t,w==='L'?(m<50?'aL0':'aL1'):'a'+w,m,{L:1,E:.54,P:.9,C:1.15,N:.72,S:.7,M:.62}[w]*(.9+.07*k))},
-  boing(t,w,m,v){const L=Object.keys(BANCO.m).filter(k=>k.startsWith('b'+w)),k=L.reduce((a,b)=>Math.abs(BANCO.m[b][2]-m)<Math.abs(BANCO.m[a][2]-m)?b:a);Core.muestra(t,k,m,v*{L:.72,E:.5,P:.7,C:.54,N:.6,S:.95,M:.5}[w]*({media:.82,dificil:.7}[Core.run?.L.id??S.id]||.93))},
+  avisa(t,w,m,k){Core.muestra(t,w==='L'?(m<62?'aL0':'aL1'):'a'+w,m,{L:.54,E:.62,P:.52,C:.8,N:.68,S:.85,M:.48}[w]*(.9+.07*k))},
+  /* la misma voz, pero de bajada: el que sigue es su último rebote. k: qué tan fuerte */
+  adios(t,w,m,k=1){Core.muestra(t,w==='L'?(m<62?'fL0':'fL1'):'f'+w,m,{L:.7,P:.66,C:1.15,M:.74}[w]*k)},
+  boing(t,w,m,v){const L=Object.keys(BANCO.m).filter(k=>k.startsWith('b'+w)),k=L.reduce((a,b)=>Math.abs(BANCO.m[b][2]-m)<Math.abs(BANCO.m[a][2]-m)?b:a);Core.muestra(t,k,m,v*{L:.72,E:.5,P:.7,C:.54,N:.6,S:.95,M:.5}[w]*({media:.84,nube:.78,dificil:.7,sinfin:.82}[Core.run?.L.id??S.id]||.93))},
   ting(t,m,v=.42){Core.muestra(t,'ting',m,v)}, zape(t){Core.muestra(t,'zape',0,.8)}, pop(t,v){Core.muestra(t,'pop',0,v)}, rueda(t){Core.muestra(t,'rueda',0,.5)}, pajaros(t){Core.muestra(t,'pajaros',0,.5)}
 };
 /* alguien se cae del cielo. t0: su primer rebote; n: cuántos da; per: cada cuántos tiempos; ac(t): el acorde que suena entonces */
 function caida(r,t0,b,w,n,per,ac,auto,con){
-  const P=SOLO[w]||Array.from({length:n},(_,k)=>k*per),av=AVISO[w]||2,q={w,b,t0,P,per,con,call:t0-av*b,cae:t0-(w==='S'?4:PESADO[w]?1.25:1)*b,T:P.map(x=>t0+x*b),N:[],i:r.Q.length,orden:r.Q.filter(x=>x.w===w).length,auto};
-  q.C=SOLO[w]?P:[0];q.fin=q.T.at(-1)+b;q.m=P.map((x,k)=>cerca(ac(q.T[k]+.02),BASE[w]+SUBE[w](k)));if(w==='E')for(let k=1;k<3;k++)q.m[k]=Math.max(q.m[k],q.m[k-1]);r.Q.push(q);
+  const P=SOLO[w]||Array.from({length:n},(_,k)=>k*per),av=AVISO[w]||2,q={w,b,t0,P,per,con,call:t0-av*b,cae:t0-(w==='S'?4:PESADO[w]?1.25:1)*b,T:P.map(x=>t0+x*b),N:[],i:r.cu++,orden:r.ord[w]=(r.ord[w]??-1)+1,auto,F:r.mas?{}:null};
+  q.C=SOLO[w]?P:[0];q.fin=q.t2=q.T.at(-1)+b;if(!SOLO[w]&&P.length>1)q.ad=q.T.at(-1)-2*b;const unico=!SOLO[w]&&P.length===1;q.m=P.map((x,k)=>cerca(ac(q.T[k]+.02),BASE[w]+SUBE[w](k)));if(w==='E')for(let k=1;k<3;k++)q.m[k]=Math.max(q.m[k],q.m[k-1]);r.Q.push(q);
   const ev=(t,f)=>r.ev.push({t,f});
   if(w==='S')for(let k=0;k<4;k++)ev(q.call+k*b,z=>S.avisa(z,'S',cerca(ac(q.call+.02),[55,50,46,42][k]),k));
-  else{let u=-9;q.C.forEach((x,k)=>{const t=q.call+x*b,m=u=Math.max(u,cerca(ac(t+.02),BASE[w]+OCT[w]+SUBE[w](k)));ev(t,z=>S.avisa(z,w,m,k))})}
+  else{let u=-9;q.C.forEach((x,k)=>{const t=q.call+x*b,m=u=Math.max(u,cerca(ac(t+.02),BASE[w]+OCT[w]+SUBE[w](k)));ev(t,z=>unico?S.adios(z,w,cerca(ac(t+.02),m+5)):S.avisa(z,w,m,k))});
+    if(q.ad!==undefined){const m=cerca(ac(q.ad+.02),BASE[w]+OCT[w]+7);ev(q.ad,z=>S.adios(z,w,m,con?.95:1))}}
   if(w!=='M'||!con){const c0=cerca(ac(q.cae+.02),q.m[0]+pico(1)+(w==='S'?9:2));ev(q.cae,z=>S.silba(z,t0-q.cae,w,0,c0,q.m[0],'cae'))}
-  q.T.forEach((t,k)=>{const n={t,s:0,Q:q,k,w,last:k===P.length-1,group:NOM[w]};if(auto)n.auto=true;q.N.push(n);r.notes.push(n);
-    if(!n.last){const d=q.T[k+1]-t;ev(t,z=>S.silba(z,d,w,q.m[k],cerca(ac(t+d/2),q.m[k]+pico(P[k+1]-P[k])),q.m[k+1],'arco'))}});
+  q.T.forEach((t,k)=>{const n={t,s:0,Q:q,k,w,last:k===P.length-1,group:NOM[w]};if(auto)n.auto=true;if(q.F)n.F=q.F;q.N.push(n);r.notes.push(n);
+    /* en el último brinco no silba: ahí va su despedida */
+    if(!n.last&&!(per===2&&q.ad!==undefined&&k===P.length-2)){const d=q.T[k+1]-t;ev(t,z=>S.silba(z,d,w,q.m[k],cerca(ac(t+d/2),q.m[k]+pico(P[k+1]-P[k])),q.m[k+1],'arco'))}});
+  if(w!=='M'&&!r.vis.has(w)){r.vis.add(w);r.pre.push(q)}
+  if(q.ad!==undefined&&r.enseña){r.enseña=0;r.pre.push({w:'A',call:q.ad,fin:q.ad+3.4*b})}
   return q;
 }
 /* una sola queja a la vez, para que no se encimen */
@@ -90,21 +98,47 @@ const queja=(...a)=>{st.fx=st.fx.filter(q=>!q.que);di(...a);st.fx.at(-1).que=1};
 /* 'P8:4' = el planeta cae en el tiempo 8 y da 4 rebotes, con su lunita en medio. 'L0:4:4' = cuatro rebotes de cuatro tiempos */
 const lee=txt=>txt.split(' ').flatMap(x=>{const w=x[0],[a,n=1,per=2]=x.slice(1).split(':').map(Number);return w==='P'&&per===2&&n>1?[[a,w,n,per],[a+1,'m',n-1,2]]:[[a,w,n,per]]});
 const mete=(r,E,t,b,ac,auto)=>{for(const [a,w,n,per] of E)caida(r,t+a*b,b,w.toUpperCase(),n,per,ac,auto,w==='m')};
-const vacio=van=>({notes:[],ev:[],Q:[],len:0,tail:.7,van,dia:0,mala:[]});
+const vacio=van=>({notes:[],ev:[],Q:[],len:0,tail:.7,van,dia:0,mala:[],secs:[],cu:0,ord:{},vis:new Set,pre:[],enseña:0});
 function build(L){
   const r=vacio(L.van);
   if(L.lesson){
-    const b=L.b||.52,T0=.4+4*b,C=[[0,4,7],[9,0,4],[5,9,0],[7,11,2]],ac=t=>C[(Math.max(0,Math.floor((t-T0)/b/4+1e-6)))%4],E=lee(L.caen),veces=L.paso>12?3:4;let t=T0;
+    const b=L.b||.52,T0=.4+4*b,C=[[0,4,7],[9,0,4],[5,9,0],[7,11,2]],ac=t=>C[(Math.max(0,Math.floor((t-T0)/b/4+1e-6)))%4],E=L.caen.split('|').map(lee),veces=L.paso>12?3:4;let t=T0;
     for(let i=0;i<4;i++)r.ev.push({t:.4+i*b,f:z=>kit.tick(z,i===0)});
-    for(let k=0;k<veces;k++){if(k===1)r.tu=t;if(L.paso>12)r.mala.push([t,t+15*b]);mete(r,E,t+2*b,b,ac,k<1);t+=L.paso*b}
+    for(let k=0;k<veces;k++){if(k===1)r.tu=t;if(L.paso>12)r.mala.push([t,t+15*b]);mete(r,E[k%E.length],t+2*b,b,ac,k<1);t+=L.paso*b}
     r.len=t+b;for(let i=0;T0+i*b<r.len+.3;i++){const T=T0+i*b;r.ev.push({t:T,f:i%2?z=>kit.hat(z,.05):kit.kick});if(i%2===0)r.ev.push({t:T,f:z=>kit.bass(z,[48,45,41,43][(i/4|0)%4]+(i%4?7:0),b*.9)})}
     r.tail=.3;return r;
   }
+  if(L.endless)return sinFin(L,r);r.enseña=L.id==='facil';
   const B=[];for(const s of L.data.secs)s.ch.forEach((c,i)=>B.push([s.t+i*4*s.b,c]));const ac=t=>(B.findLast(x=>x[0]<=t+.001)||B[0])[1];
-  for(const s of L.data.secs){mete(r,s.E,s.t,s.b,ac);if(s.j)r.mala.push([s.t-s.b,s.t+(s.n*4-2)*s.b])}
-  r.pulso=t=>{const s=L.data.secs.findLast(x=>x.t<=t)||L.data.secs[0];return (((t-s.t)/s.b)%1+1)%1};
+  for(const s of L.data.secs){mete(r,s.E,s.t,s.b,ac);if(s.j){r.mala.push([s.t-s.b,s.t+(s.n*4-2)*s.b]);r.pre.push({w:'J',call:s.t-s.b,fin:s.t+4*s.b})}}
+  r.secs=L.data.secs;r.pulso=pulso(r);
   r.sol=r.Q.find(q=>q.w==='S');if(r.sol)r.ev.push({t:r.sol.t0+r.sol.b*3,f:S.pajaros});
+  /* en los demás niveles el Sol nomás se asoma, ya que acabó todo, y lo regresan */
+  if(L.data.asoma){const b=L.data.secs.at(-1).b,t=L.data.asoma;r.asoma={t,b};[55,50].forEach((m,k)=>r.ev.push({t:t+k*b,f:z=>S.avisa(z,'S',cerca(ac(t+.02),m),k)}));r.ev.push({t:t+4*b,f:z=>S.pop(z,.8)})}
   r.len=L.data.len-.6;return r;
+}
+const pulso=r=>t=>{const s=r.secs.findLast(x=>x.t<=t)||r.secs[0];return (((t-s.t)/s.b)%1+1)%1};
+/* Lluvia de todo. La música ya está grabada por tramos de ocho compases; quién se cae y cuántas veces rebota se sortea al jugar, con las mismas reglas de los niveles.
+   Llegan de uno en uno: [pesados, chiquitos]. Los tramos de circo son de malabares */
+const LLEGAN=[['L',''],['L','E'],['P',''],['LP','E'],['LP','CE'],['J','E'],['LP','CE'],['L','NE'],['LP','NCE'],['J','NCEM']], az_=(a,z)=>a+(Math.random()*(z-a+1)|0);
+function inventa(j,p,h){
+  const [pe,ch]=j<LLEGAN.length?LLEGAN[j]:[p===5||p===9?'J':'LP',p===5||p===9?'NCEM':'NCE'],den=Math.min(.97,(j<10?.5+j*.03:.8)+h*.06),E=[],
+    chicos=(g,z,quien)=>{while(g<=z&&quien){if(Math.random()>den){g+=2;continue}const w=quien[Math.random()*quien.length|0],cabe=(z-g)/2+1;
+      if(w==='E'||w==='N'){E.push([g+.5,w,1,2]);g+=4}
+      else if(w==='M'){if(cabe<3){g+=2;continue}const n=az_(3,Math.min(6,cabe));E.push([g+1,'M',n,2]);g+=2*n+2}
+      else{const n=az_(j<6||Math.random()<.7?2:1,Math.min(4,cabe));if(n>cabe){g+=2;continue}E.push([g+1.5,'C',n,2]);g+=2*n+2}}};
+  if(pe==='J'){E.push([0,'L',8,4],[2,'P',7,4]);chicos(4,24,ch);return E}
+  for(let a=0;a<=24;){const w=pe[Math.random()*pe.length|0],cabe=(28-a)/2+1;let n=az_(3,8);if(cabe-n<5)n=cabe;E.push([a,w,n,2]);const u=a+2*(n-1);if(w==='P')E.push([a+1,'m',n-1,2]);
+    /* con el planeta la lunita ya ocupa el centro del hueco: ahí nada más cabe el cometa */
+    chicos(a+2,u-2,w==='P'?ch.replace(/[^C]/g,''):ch);a=u+4}
+  return E;
+}
+function sinFin(L,r){
+  const T=L.data.secs,V=T.map(s=>60/s.b),b0=T[0].b;let j=0,t=.2+4*b0;r.poda=['Q'];r.enseña=1;for(let i=0;i<4;i++)r.ev.push({t:.2+i*b0,f:z=>kit.tick(z,i===0)});r.pulso=pulso(r);
+  r.mas=()=>{const [p,k]=j<T.length?[j,0]:Core.otra(r,V,112,154,3,1.1),s=T[p],rit=2**(k/12),b=s.b/rit,t0=t,ch=s.ch.map(c=>c.map(x=>((x+k)%12+12)%12)),ac=x=>ch[Math.max(0,Math.min(7,Math.floor((x-t0)/b/4)))];r.ult=p;
+    r.ev.push({t,justo:1,f:z=>Core.corte(z,L.buf,L.lead+s.t,32*b,rit)});const E=inventa(j,p,Core.hondo(r));if(E.some(e=>e[3]===4)){r.mala.push([t-b,t+30*b]);if(!r.vis.has('J')){r.vis.add('J');r.pre.push({w:'J',call:t-b,fin:t+4*b})}}
+    mete(r,E,t,b,ac);r.secs.push({t,b,n:8});if(r.secs.length>12)r.secs.shift();j++;t+=32*b;r.len=t};
+  return r;
 }
 
 /* ---------- dibujo: línea gruesa y color plano ---------- */
@@ -158,7 +192,8 @@ function bombo(g,sec,o={}){
   t_(g,'#b5613b',6,()=>dome(1));g.save();g.beginPath();dome(1);g.clip();
   f(g,'#ffe0ad',()=>{const t=-T;g.moveTo(-56,t+6);g.bezierCurveTo(-88,-T*.62,-74,-22,-8,-20);g.bezierCurveTo(56,-20,82,-T*.62,58,t+6);g.lineTo(58,t-30);g.lineTo(-56,t-30)});
   t_(g,'#3fb8ae',5,()=>{g.moveTo(40,12);g.quadraticCurveTo(52,-34,112,-52);g.lineTo(130,12)});f(g,PAP,()=>{for(const q of[0,1,2]){g.moveTo(56+q*17,12);g.quadraticCurveTo(62+q*16,-24,92+q*16,-52);g.lineTo(100+q*16,-50);g.quadraticCurveTo(70+q*16,-20,64+q*17,12)}});l(g,INK,5,()=>{g.moveTo(40,12);g.quadraticCurveTo(52,-34,112,-52)});g.restore();t_(g,'#0000',6,()=>dome(1));
-  l(g,'#c98d5c',4.5,()=>{const y=-T*.44;g.moveTo(-10,y-5);g.lineTo(0,y+5);g.moveTo(0,y-5);g.lineTo(-10,y+5)});
+  /* el ombligo: está acostado boca arriba, así que va hasta arriba de la panza y se ve de ladito */
+  {const x=10+dx*.2,y=-T+17+d*13;l(g,'#c98d5c',4.4,()=>{g.moveTo(x-8,y-3);g.lineTo(x+7,y+3.500);g.moveTo(x+7,y-3);g.lineTo(x-8,y+3.500)})}
   // sombra de quien viene cayendo
   if(o.som)for(const [x,k,R] of o.som){g.globalAlpha=.16+.36*k;f(g,'#8a4a2a',()=>g.ellipse(x,-T+8+x*x/9025*30,R*(.3+.62*k),3+3.5*k,x*.006,0,7));g.globalAlpha=1}
   // cabeza
@@ -197,7 +232,7 @@ function globo(g,sec,w,k){
 /* ---------- escena ---------- */
 const st={fx:[],m:0,until:-9,pop:-9,fza:0,dent:-9,dfz:1,dx:0,cm:0,cmu:-9,golpe:-9,z:1,ay:null};
 const VE={cx:0,s:1}, az=a=>a[Math.random()*a.length|0];
-const LUZ={facil:['#262563','#312f7d','#3d3a95','#1f3b63','#3a9a77','#4fb38a'],media:['#143a5c','#1b4d74','#256489','#1a4f5c','#3a9a77','#4fb38a'],dificil:['#3a1f5c','#4a2873','#5e338c','#3a2a66','#2f8a80','#43a496'],dia:['#7fd4f0','#a5e2f4','#ffe9a8','#6fb7a0','#6cc56a','#8ed67c']};
+const LUZ={facil:['#262563','#312f7d','#3d3a95','#1f3b63','#3a9a77','#4fb38a'],media:['#143a5c','#1b4d74','#256489','#1a4f5c','#3a9a77','#4fb38a'],dos:['#3b2a6b','#4a3584','#5d4499','#2c3a66','#3a9a77','#4fb38a'],nube:['#24407a','#2f5194','#3f66ad','#24507a','#3f9f8a','#56b79b'],sinfin:['#4a1f52','#61296a','#7a3682','#3f2a62','#2f8a80','#43a496'],dificil:['#3a1f5c','#4a2873','#5e338c','#3a2a66','#2f8a80','#43a496'],dia:['#7fd4f0','#a5e2f4','#ffe9a8','#6fb7a0','#6cc56a','#8ed67c']};
 const reloj=o=>o.run?o.run.now:o.sec;
 /* dónde vive cada quien cuando no se ha caído */
 let CASAS=null;
@@ -220,7 +255,7 @@ function anda(q,t,C,te){
   let x,y,k=1,c=0,rot=0,sx=1,sy=1,e='o',vy=0;
   if(t<q.T[0]){const h=casa(q.cae),u=(t-q.cae)/(q.T[0]-q.cae),v=w==='S'?u**1.7:u*u;x=h[0]+(dondeX(q,0)-h[0])*(w==='S'?v:u);y=h[1]+(piso(0)-h[1])*v;k=kc+(1-kc)*u;vy=u*.9;c=Math.max(0,1-(q.T[0]-t)/.05)}
   else{let i=n-1;while(q.T[i]>t)i--;
-    if(i<n-1){const d=q.T[i+1]-q.T[i],u=(t-q.T[i])/d,db=q.P[i+1]-q.P[i],Hh=Hm*alto(db)*(w==='M'?.7:w==='C'?.78:1);x=dondeX(q,i)+(dondeX(q,i+1)-dondeX(q,i))*u+abre(q)*4*u*(1-u);y=piso(i)+(piso(i+1)-piso(i))*u-Hh*4*u*(1-u);vy=(2*u-1)*Math.min(1,Hh/170);c=Math.max(0,1-Math.min(t-q.T[i],q.T[i+1]-t)/(PESADO[w]?.075:.05));e=q.N[i].s===2?'x':q.N[i].s===1?'u':'o';if(w==='E'||w==='M')rot=u*Math.PI*2*(q.i%2?1:-1);else if(w==='L'||w==='P')rot=db>2&&!calm?u*Math.PI*2*(w==='L'?1:-1):.12*Math.sin(u*6.283)*(i%2?1:-1)}
+    if(i<n-1){const d=q.T[i+1]-q.T[i],u=(t-q.T[i])/d,db=q.P[i+1]-q.P[i],Hh=Hm*alto(db)*(w==='M'?.7:w==='C'?.78:1)*(q.per>2&&!calm?1.3:1);x=dondeX(q,i)+(dondeX(q,i+1)-dondeX(q,i))*u+abre(q)*4*u*(1-u);y=piso(i)+(piso(i+1)-piso(i))*u-Hh*4*u*(1-u);vy=(2*u-1)*Math.min(1,Hh/170);c=Math.max(0,1-Math.min(t-q.T[i],q.T[i+1]-t)/(PESADO[w]?.075:.05));e=q.N[i].s===2?'x':q.N[i].s===1?'u':'o';if(w==='E'||w==='M')rot=u*Math.PI*2*(q.i%2?1:-1);else if(w==='L'||w==='P')rot=db>2&&!calm?u*Math.PI*2*(w==='L'?1:-1):.12*Math.sin(u*6.283)*(i%2?1:-1)}
     else if(ult.s===1||ult.s===9){const h=w==='S'?C.S:casa(q.fin),ya=ult.ya??ult.t,u=Math.min(1,(t-ya)/Math.max(.05,q.fin-ya)),v=1-(1-u)**2.3;x=dondeX(q,n-1)+(h[0]-dondeX(q,n-1))*v;y=piso(n-1)+(h[1]-piso(n-1))*v;k=1+(kc-1)*v;vy=-(1-u);e='u';if(u>=1){const s=t-q.fin,p=calm?0:Math.exp(-s/.13)*Math.cos(s*24),z=casa(w==='M'?t:q.fin);k=kc*(1+.4*p);vy=0;e=s<1.6||w==='E'||w==='S'||w==='M'?'u':'z';return {x:w==='S'?h[0]:z[0],y:w==='S'?h[1]:z[1],k,rot:0,sx:1,sy:1,e,casa:1}}if(w==='E')rot=u*Math.PI*4}
     else if(ult.s===2){const s=t-ult.ya,h=casa(t);e='x';
       if(s>1.05)return w==='E'||w==='S'?{fuera:1,perdida:1,s}:{x:h[0],y:h[1],k:kc*Math.min(1,.2+(s-1.05)*5),rot:0,sx:1,sy:1,e:'d',cur:1,casa:1};
@@ -260,30 +295,35 @@ function monte(g,hw,abajo,o,r,dia,salto=0){
 }
 function mover(o){const d=o.dt;if(st.ay&&!st.ay.ya&&reloj(o)>=st.ay.t){st.ay.ya=1;queja('¡mi nariz!',-84,-138,23,'#ffc9c0',.85)}for(let i=st.fx.length-1;i>=0;i--){const q=st.fx[i];q.v-=d;q.x+=(q.vx||0)*d;q.y+=(q.vy||0)*d;if(q.gv)q.vy+=q.gv*d;if(q.v<=0)st.fx.splice(i,1)}
   const r=o.run;if(!r)return;if(r.sol){const u=r.sol.N[0];if(u.s)r.dia=Math.min(1,Math.max(r.dia,r.alba||0)+d*(u.s!==2?.95:r.now>u.ya+1.1?.5:0));else r.alba=Math.max(0,Math.min(.22,(r.now-r.sol.call)/(4*r.sol.b)*.22))}
+  if(r.asoma){const u=(r.now-r.asoma.t)/r.asoma.b;r.alba=u<0?0:.26*Math.min(1,u*1.2)*Math.max(0,Math.min(1,(4.6-u)/.6))}
   for(const q of r.Q){if(q.call>r.now)break;if(!q.tor){q.tor=1;const C=CASAS;if(C&&q.w!=='S'&&q.w!=='M'&&r.now-q.call<.2){const h=q.w==='E'?C.E[q.orden%16]:C[q.w];st.fx.push({tor:1,x:h[0],y:h[1]-RAD[q.w]*CASA[q.w]-4,vx:(h[0]>0?-1:1)*34,vy:-90,gv:620,v:.9,m:.9})}}}}
 function draw(g,V,o){
   const {W,H}=V,r=o.run,t=r?r.now:0,sec=o.sec;mover(o);
   // en los malabares la cámara se aleja tantito para que quepan todos; el Sol da un empujón
-  const T=reloj(o),mal=r?.mala.find(([a,b])=>t>=a&&t<b),zg=calm?0:.045*Math.exp(-Math.max(0,T-st.golpe)/.16)*(T>=st.golpe?1:0);st.z+=((mal&&!calm?.87:1)-st.z)*Math.min(1,o.dt*2.6);const z=st.z*(1+zg);
+  const T=reloj(o),mal=r?.mala.find(([a,b])=>t>=a&&t<b),zg=calm?0:.045*Math.exp(-Math.max(0,T-st.golpe)/.16)*(T>=st.golpe?1:0);st.z+=((mal&&!calm?.9:1)-st.z)*Math.min(1,o.dt*2.6);const z=st.z*(1+zg);
   const nivel=o.nivel=r?(r.L.lesson?'facil':r.L.id):(G.levels[o.look]||G.levels[0]).id,s0=Math.max(.3,Math.min(1.7,W/405,(V.floor-V.top)/(r?424:372))),piso=V.floor-(r?0:26*s0),cx=VE.cx=W/2-12*s0,hw0=W/2/s0+16,te=VE.te=(piso-V.top)/s0,C=casas(hw0-28,te),s=VE.s=s0*z,hw=hw0/z,dia=r?Math.max(r.dia,r.alba&&!r.dia?r.alba:0):0;
-  g.save();g.translate(cx,piso);g.scale(s,s);fondo(g,hw,piso/s,C,te/z+30,o,r,dia);
+  /* en los rebotes más altos la cámara se va para arriba con quien va volando y Bombo queda a medias. Lo que hay que ver (dónde cae) nunca sale del todo */
+  const cam=st.cam=calm||!r?0:(st.cam||0)+((st.camT||0)-(st.cam||0))*Math.min(1,o.dt*4.5);
+  g.save();g.translate(cx,piso+cam*s);g.scale(s,s);fondo(g,hw,piso/s+cam,C,te/z+30+cam,o,r,dia);
   const van=r?r.van:G.levels[o.look]?.van||'LEPMC',J=[];
   const pu=r?.pulso?r.pulso(t):0,late=calm?0:.05*Math.exp(-pu/.18),enCasa=w=>{const h=w==='M'?orbita(C,r?t:sec):C[w];return {x:h[0],y:h[1]+(r||calm||w==='M'?0:Math.sin(sec*1.2+C[w][0])*3),k:CASA[w],rot:0,sx:1,sy:1,e:'z',casa:1}};
   let canta=null;
   if(r){
     const visto={};for(const q of r.Q){if(q.call>t)break;visto[q.w]=q;if(t<q.t0&&!(q.con&&t>=q.call))canta=q;const a=anda(q,t,C,te);if(q.w==='E'||q===visto[q.w])J.push([q,a])}
     for(const w of'LPMCN')if(van.includes(w)&&!visto[w])J.push([{w},enCasa(w)]);
-  }else for(const w of'LPMC')J.push([{w},enCasa(w)]);
+  }else for(const w of'LPMC')if(van.includes(w))J.push([{w},enCasa(w)]);
   const ult={};for(const z of J)if(z[0].w!=='E')ult[z[0].w]=z;const vivos=J.filter(z=>!z[1].fuera&&(z[0].w==='E'||ult[z[0].w]===z));
-  for(const [q,a] of vivos)if(a.casa){g.globalAlpha=q.w==='S'?1:Math.max(q.w==='E'?.06:.28,1-dia);pinta(g,q.w,{...a,k:a.k*(1+(q.w==='E'?late:late*.5))},sec);g.globalAlpha=1}
+  for(const [q,a] of vivos)if(a.casa&&!(q.w==='N'&&r?.asoma&&t>r.asoma.t+1.8*r.asoma.b)){g.globalAlpha=q.w==='S'?1:Math.max(q.w==='E'?.06:.28,1-dia);pinta(g,q.w,{...a,k:a.k*(1+(q.w==='E'?late:late*.5))},sec);g.globalAlpha=1}
   if(r?.sol?.N[0].s===2){const s2=t-r.sol.N[0].ya-1.1;if(s2>0)pinta(g,'S',{x:C.L[0]-10,y:60-(te*.5+60)*(1-Math.exp(-s2*1.1)),k:.95,rot:0,sx:1,sy:1,e:'d',cur:1},sec)}
   // un golpe pesado hace brincar todo lo que está en el pasto
   const gl=T-st.golpe,salto=calm||gl<0||gl>.34?0:Math.sin(gl/.34*Math.PI);
   monte(g,hw,(H-piso)/s,o,r,dia,salto);
   const cae=vivos.filter(z=>!z[1].casa&&z[1].y!==undefined);
+  {let y=0;for(const [q,a] of cae)if((q.per>2||q.w==='S')&&!a.frente&&t>=q.cae&&t<q.fin)y=Math.max(y,-a.y+RAD[q.w]*1.15);st.camT=Math.max(0,Math.min(Math.min(170,(H-piso)/s+52),y-te/z+16))}
+  for(const [q,a] of cae)if(q.ad!==undefined&&!q.dicho&&t>=q.ad){q.dicho=1;if(Core.set.guide&&!q.con&&t-q.ad<.3&&(r.L.lesson||r.L.id==='facil'||r.L.id==='dos'||!r.vis.has('a'+q.w))){r.vis.add('a'+q.w);q.dice=t}}
   if(!r){// en el menú se ve la idea: uno pesado, y alguien más en el hueco
-    if(!calm){const per=1.1,p=(sec%per)/per,p2=((sec+per/2)%per)/per,otro={facil:'M',media:'C',dificil:'N'}[nivel],H1=Math.min(168,te-TOPE-96),fila=(p,H)=>[-TOPE-H*4*p*(1-p),Math.max(0,1-Math.min(p,1-p)/.06)];
-      if(H1>40){const [y,c]=fila(p,H1),[y2,c2]=fila(p2,H1*.62),w=nivel==='media'?'L':'P';cae.push([{w},{x:-4,y:y-RAD[w]+3+c*17,k:1,rot:.12*Math.sin(p*6.283),sx:1+.3*c-.1*Math.abs(2*p-1),sy:1-.3*c+.12*Math.abs(2*p-1),e:'u',c}]);cae.push([{w:otro},{x:52+22*4*p2*(1-p2),y:y2-RAD[otro]+12+c2*7,k:1,rot:otro==='M'?p2*6.283:0,sx:1+.24*c2,sy:1-.24*c2,e:'u',c:c2,cola:p2>.5?-1.9:1.9}]);
+    if(!calm){const per=1.1,p=(sec%per)/per,p2=((sec+per/2)%per)/per,otro={facil:'E',dos:'M',media:'C',nube:'N',dificil:'N',sinfin:'C'}[nivel],H1=Math.min(168,te-TOPE-96),fila=(p,H)=>[-TOPE-H*4*p*(1-p),Math.max(0,1-Math.min(p,1-p)/.06)];
+      if(H1>40){const [y,c]=fila(p,H1),[y2,c2]=fila(p2,H1*.62),w='LPL'[nivel==='dos'||nivel==='dificil'?1:0];cae.push([{w},{x:-4,y:y-RAD[w]+3+c*17,k:1,rot:.12*Math.sin(p*6.283),sx:1+.3*c-.1*Math.abs(2*p-1),sy:1-.3*c+.12*Math.abs(2*p-1),e:'u',c}]);cae.push([{w:otro},{x:52+22*4*p2*(1-p2),y:y2-RAD[otro]+12+c2*7,k:1,rot:otro==='M'?p2*6.283:0,sx:1+.24*c2,sy:1-.24*c2,e:'u',c:c2,cola:p2>.5?-1.9:1.9}]);
         if(p*per<.03&&T-st.pop>.4){st.pop=st.golpe=T;st.fza=.9;st.dx=-4}else if(p2*per<.03&&T-st.pop>.4){st.pop=T;st.fza=.5;st.dx=46}}}}
   const e=T-st.pop,pop=calm?(e<.14?.5*st.fza:0):e<0?0:e<.05?st.fza*e/.05:st.fza*Math.exp(-(e-.05)/.13)*Math.cos((e-.05)*21),de=T-st.dent,con=cae.reduce((m,z)=>Math.max(m,(z[1].c||0)*({L:1.05,P:1,S:1.4,E:.45,M:.35}[z[0].w]||.6)),0),dent=Math.max(con*(e<.06?.3:1),de>=0?st.dfz*Math.exp(-de/.25):0);
   // mira a quien le toca caer primero
@@ -295,8 +335,25 @@ function draw(g,V,o){
   bombo(g,sec,{m:dorm?0:m,pop,dent,patas:Math.max(pat,de>=0&&de<.5&&!calm?st.dfz*Math.sin(de/.5*Math.PI):0),dx:con>.05&&cp?Math.max(-50,Math.min(50,cp[1].x)):Math.abs(e)<.6||de<.6?Math.max(-50,Math.min(50,st.dx)):0,br,mira:st.mi,som,antifaz:st.an,brazos:Math.max(0,Math.min(1,pop*1.1)),lengua:!!mal&&!dorm});
   g.save();g.translate(176,14-salto*10);const ob2=canta&&!calm?J.find(z=>z[0]===canta)?.[1]:obj,an=ob2&&ob2.y!==undefined?Math.atan2(ob2.y+10,ob2.x-146):-2.1;st.te=(st.te??-2.1)+(Math.max(-2.75,Math.min(-1.75,an))-(st.te??-2.1))*Math.min(1,o.dt*10);copernica(g,sec,{m:T<st.cmu?st.cm:canta?1:0,br,ang:st.te});
   if(canta){const u=t-canta.call,v=canta.t0-t,k=calm?1:Math.min(1,u/.09)*(1+.22*Math.exp(-u/.07)*(u>.05?1:0))*Math.min(1,v/.1);if(k>.02)globo(g,sec,canta.w,k)}g.restore();
-  part(g,1);cae.sort((a,b)=>(RAD[b[0].w]||0)-(RAD[a[0].w]||0));for(const [q,a] of cae){pinta(g,q.w,a,sec);if(a.canta>.05&&!calm)notita(g,a,RAD[q.w]*CASA[q.w])}
+  if(r?.asoma)asoma(g,C,te,r,t,sec);
+  part(g,1);cae.sort((a,b)=>(RAD[b[0].w]||0)-(RAD[a[0].w]||0));for(const [q,a] of cae){pinta(g,q.w,a,sec);if(a.canta>.05&&!calm)notita(g,a,RAD[q.w]*CASA[q.w]);
+    // el letrerito se va volando con quien se despide
+    const v=q.dice===undefined?1:(t-q.dice)/(q.b*1.7);if(v>=0&&v<1){const e=q.w==='C'?-1:1;g.save();g.globalAlpha=Math.min(1,v*9,(1-v)*5);g.font='400 19px "Cherry Bomb One","Arial Rounded MT Bold",sans-serif';g.textAlign=e>0?'left':'right';g.textBaseline='middle';g.lineWidth=8;g.lineJoin='round';g.strokeStyle=INK;g.fillStyle=PAP;const X=a.x+e*(RAD[q.w]+(q.w==='P'?24:12)),Y=a.y-RAD[q.w]*.35;g.strokeText('¡adiós!',X,Y);g.fillText('¡adiós!',X,Y);g.restore()}}
   part(g);g.restore();
+}
+/* EL SOL SE ASOMA: ya que acabó la canción baja tantito, a ver si ya le toca. Siempre lo regresan */
+const gorroSol=g=>{g.save();g.translate(2,-14);g.scale(1.42,1.42);t_(g,'#7d5be0',5,()=>{g.moveTo(-34,-20);g.bezierCurveTo(-26,-56,14,-60,32,-42);g.bezierCurveTo(48,-32,52,-16,50,0);g.bezierCurveTo(42,-12,36,-20,26,-27);g.quadraticCurveTo(-4,-40,-34,-20)});t_(g,PAP,4.5,()=>{g.moveTo(-38,-15);g.quadraticCurveTo(-6,-42,31,-25);g.quadraticCurveTo(36,-18,29,-15);g.quadraticCurveTo(-6,-29,-32,-6);g.quadraticCurveTo(-41,-6,-38,-15)});O(g,PAP,50,3,7,7,4);g.restore()};
+function asoma(g,C,te,r,t,sec){
+  const A=r.asoma,u=(t-A.t)/A.b,id=r.L.id;if(u<0||u>5.2)return;const su=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)},baja=calm?(u<4?1:0):su(u/.8)*(1-su((u-4)/.7)),x=C.S[0]-18,y=-te-86+baja*166,e=u<2?'d':u<4?'o':'x';
+  if(baja<=0)return;pinta(g,'S',{x,y,k:.95*(1+(calm?0:.06*Math.exp(-(u%1)/.18)*(u<2?1:0))),rot:0,sx:1,sy:1,e},sec);if(id==='media'){g.save();g.translate(x,y);gorroSol(g);g.restore()}
+  // cada noche lo corre alguien distinto
+  if(id==='dos'&&u>1.8){const v=su((u-1.8)/1.6);pinta(g,'E',{x:x-6+(1-v)*-210,y:y+78+(1-v)*90,k:1,rot:calm?0:-(1-v)*6,sx:1,sy:1,e:'u'},sec)}
+  if(id==='nube'&&u>1.8){const v=su((u-1.8)/1.2);pinta(g,'N',{x:x-(1-v)*330,y:y+16,k:2.1,rot:0,sx:1,sy:1,e:u<3?'d':'z'},sec)}
+  const dice=(k,f)=>{if(u>=k&&!A['d'+k]){A['d'+k]=1;f()}},S_=txt=>di(txt,x-(id==='media'?70:60),y+96,20,PAP,1),K_=txt=>{di(txt,128,-92,21,PAP,1.1);st.cm=-1;st.cmu=t+1};
+  if(id==='facil'){dice(1,()=>S_('¿ya?'));dice(2.6,()=>K_('¡Todavía no!'))}
+  else if(id==='dos'){dice(1,()=>S_('¿y ahora?'));dice(3.2,()=>K_('¡Que no!'))}
+  else if(id==='media'){dice(1,()=>S_('Soy la Luna.'));dice(2.6,()=>K_('…no.'))}
+  else{dice(1,()=>S_('¿ya, ya, ya?'));dice(3,()=>S_('¡shhh!'))}
 }
 /* las rayitas de quien está cantando */
 function notita(g,a,R){const k=a.canta;for(let i=0;i<5;i++){const an=-Math.PI*(.14+.18*i),d=R*1.35+10+(1-k)*13;l(g,PAP,3.4*k+.6,()=>{g.moveTo(a.x+Math.cos(an)*d,a.y+Math.sin(an)*d);g.lineTo(a.x+Math.cos(an)*(d+9*k),a.y+Math.sin(an)*(d+9*k))})}}
@@ -306,16 +363,16 @@ function part(g,ray){for(const q of st.fx){if(!!q.ray!==!!ray)continue;const k=M
   else if(q.ray){const u=1-k,a=q.x0+q.R*(.75+u*.5),b=q.R*(1.05+u*.62);l(g,q.c,5*k+1,()=>{g.moveTo(q.x+Math.cos(q.a)*q.R*(.8+u*.5),q.y+Math.sin(q.a)*q.R*(.45+u*.35));g.lineTo(q.x+Math.cos(q.a)*b,q.y+Math.sin(q.a)*b*.62)})}
   else t_(g,q.c,2.6,()=>g.ellipse(q.x,q.y,q.r,q.r,0,0,7));g.globalAlpha=1}}
 const di=(txt,x,y,z,c=PAP,v=.8)=>st.fx.push({txt,x,y,z,c,v,m:v,vy:-34});
-const LEC=[['La Luna','L','Sola: larga y pareja, cada dos tiempos',['L0:3',8]],['El planeta y su lunita','PM','Él cae largo y parejo; ella, justo en medio',['P0:4',12]],['Luna y estrellita','LE','En el hueco, tres rebotitos seguidos',['L0:3 E2.5',8]],['Luna y cometa','LC','El cometa va tarde: cae pegadito antes que ella',['L0:5 C3.5:2',12]],['Luna y nube','LN','Dos a contratiempo, uno de cada lado',['L0:5 N2.5 N6.5',12]],['Lunita y cometa','PMC','Los dos en el mismo hueco: en medio y pegadito',['P0:5 C3.5:3',12]],['Malabares','LPE','La Luna y el planeta se turnan, y en medio se cuela alguien',['L0:4:4 P2:3:4 E8.5',16]]];
+const LEC=[['Llega y se va','L','Si la voz sube, alguien llega. Si baja, el rebote que sigue es el último',['L0:3|L0:5|L0:2|L0:4',12]],['Luna y estrellita','LE','En el hueco, tres rebotitos seguidos',['L0:4 E2.5|L0:3 E2.5|L0:5 E4.5|L0:4 E2.5',12]],['El planeta y su lunita','PM','Él cae largo y parejo; ella, justo en medio',['P0:4|P0:3|P0:5|P0:2',12]],['Luna y cometa','LC','El cometa va tarde: cae pegadito antes que ella',['L0:5 C3.5:2|L0:5 C1.5:3|L0:5 C3.5:2|L0:4 C1.5:2',12]],['Luna y nube','LN','Dos a contratiempo, uno de cada lado',['L0:5 N2.5 N6.5|L0:5 N4.5|L0:5 N2.5 N6.5|L0:3 N2.5',12]],['Lunita y cometa','PMC','Los dos en el mismo hueco: en medio y pegadito',['P0:5 C3.5:3|P0:4 C3.5:2|P0:5 C1.5:3|P0:3 C1.5:2',12]],['Malabares','LPE','La Luna y el planeta se turnan, y en medio se cuela alguien',['L0:4:4 P2:3:4 E8.5',16]]];
 const G={
   id:'panza',name:'Panza arriba',night:'18,14,46',floor:.86,songVol:.48,
   bank:{song:'banco.mp3',data:BANCO},
   text:{scene:'Escena: de noche, en un campamento, un oso acostado boca arriba rebota con la panza todo lo que se cae del cielo, mientras una topo astrónoma mira por su telescopio',
-    intro:'El cielo está mal atornillado y todo rebota en la panza de Bombo: los pesados, largo y parejo; los chiquitos, en medio. Lo que oigas cantar cae igualito dos tiempos después.',
+    intro:'El cielo está mal atornillado y todo rebota en la panza de Bombo. Si una voz sube, alguien llega dos tiempos después. Si baja, le queda un solo rebote.',
     dark:'Con antifaz',learn:'Práctica',quit:'Salir del campamento',other:'Elegir otra canción',guide:'Mostrar la sombra de lo que cae',
-    learnp:'Primero lo hace Bombo y después te toca. Lo que oigas cantar en un hueco cae igualito en el siguiente.',learnend:'Un truco: los pesados son tu pulso. No dejes de contarlos y mete a los chiquitos en medio.',
-    ranks:['Cada quien en su lugar','El cielo quedó casi igual','Quedó medio chueco','Hay una luna en el jardín','Se cayó el cielo completo'],count:(a,b)=>`Le atinaste a ${a} de ${b} rebotes.`,help:'En Práctica puedes ensayar a cada pareja por separado.',burnt:()=>'',endless:n=>`${n}`},
-  levels:[['facil','Noche de campamento','Uno pesado y alguien en medio','Fácil',AMA,'LEPM'],['media','Se aflojó un tornillo','Llega el cometa, siempre tarde','Media','#7fd8c8','LEPMC'],['dificil','Se cayó todo','Una nube, y dos en el mismo hueco','Difícil','#ff8b7e','LEPMCN']].map(([id,name,note,niv,color,van])=>({id,name,note,niv,sub:`${Math.round(DATA[id].len)} s`,color,van,ink:INK,song:id+'.mp3',data:DATA[id]})),
+    learnp:'Primero lo hace Bombo y después te toca. Cada vez rebotan distinto número de veces: oye cuándo se despiden.',learnend:'Un truco: los pesados son tu pulso. No dejes de contarlos y mete a los chiquitos en medio.',
+    ranks:['Cada quien en su lugar','El cielo quedó casi igual','Quedó medio chueco','Hay una luna en el jardín','Se cayó el cielo completo'],count:(a,b)=>`Le atinaste a ${a} de ${b} rebotes.`,help:'En Práctica puedes ensayar a cada pareja por separado.',burnt:()=>'',over:'Bombo ya no puede ni con una pluma.',endless:n=>n<30?`${n} rebotes. Apenas la entrada`:n<150?`${n} rebotes. Panza de campeón`:n<350?`${n} rebotes. El cielo te debe una`:n<700?`${n} rebotes. Ya nadie sabe qué va en dónde`:`${n} rebotes. Bombo es patrimonio del bosque`},
+  levels:[['facil','Noche de campamento','La Luna y la estrellita','Fácil',AMA,'LE'],['dos','Donde cabe uno','El planeta no viaja solo','Fácil','#ffa07a','LEPM'],['media','Se aflojó un tornillo','Llega el cometa, siempre tarde','Media','#7fd8c8','LEPMC'],['nube','En las nubes','Una nube que cae a contratiempo','Difícil','#cdbcf5','LEPMCN'],['dificil','Se cayó todo','Todos juntos, y el que faltaba','Imposible','#ff8b7e','LEPMCN'],['sinfin','Lluvia de todo','Llegan de uno en uno','Sin fin','#ffc531','LEPMCN']].map(([id,name,note,niv,color,van])=>({id,name,note,niv,sub:id==='sinfin'?'cada vez más rápido':`${Math.round(DATA[id].len)} s`,color,van,ink:INK,song:id+'.mp3',data:DATA[id],endless:id==='sinfin'})),
   lessons:LEC.map(([name,van,desc,[caen,paso]])=>({name,desc,id:'prac',van,caen,paso,b:.52})),
   cast:[{name:'Bombo',desc:'Oso. Salió a ver las estrellas acostado. Ahora trabaja.',draw(g,t){g.translate(12,-6);g.scale(.6,.6);const p=t%1.05,q=t%7>5.2;bombo(g,t,{m:q?-1:0,pop:!q&&p<.4?Math.exp(-p/.1)*Math.cos(p*20):0,dent:q?.8:0,mira:[.5,-.8],br:Math.sin(t*3)})}},
     {name:'Copérnica',desc:'Topo y astrónoma. No ve nada, así que oye primero que nadie quién viene.',draw(g,t){g.translate(16,-2);g.scale(1.75,1.75);copernica(g,t,{m:t%6>4.6?1:0,ang:-2.1+Math.sin(t)*.3,br:Math.sin(t*3)})}},
@@ -327,7 +384,7 @@ const G={
     {name:'La nube',desc:'No pesa nada. Flota de un lado al otro y cae a contratiempo.',draw(g,t){g.translate(-2,-66+Math.sin(t*1.5)*6);g.scale(1.7,1.7);CIELO.N(g,t,{e:t%7>5?'z':'d'})}},
     {name:'El Sol',desc:'Todavía no es su turno.',draw(g,t){g.translate(0,-65);g.scale(.92,.92);CIELO.S(g,t,{e:'d'})}}],
   build,draw,tick:mover,
-  reset(){st.fx.length=0;st.ay=null;st.until=st.cmu=st.pop=st.dent=st.golpe=-9;st.fza=0;st.dx=0;st.dfz=1},
+  reset(){st.fx.length=0;st.cam=st.camT=0;st.ay=null;st.until=st.cmu=st.pop=st.dent=st.golpe=-9;st.fza=0;st.dx=0;st.dfz=1},
   onTap(){},
   onHit(a,q,why){const r=Core.run,A=Core.ac.currentTime;for(const n of a){n.ya=r.now;S.boing(A,n.w,n.Q.m[n.k],q===2?1:.78);const x=dondeX(n.Q,n.k),gr={L:1.1,P:1.05,S:1.6,E:.6,N:.75,M:.5}[n.w]||.8,pe=PESADO[n.w];st.pop=r.now;st.fza=gr;st.dx=x;st.m=1;st.until=r.now+(pe?.34:.2);st.dent=-9;if(pe)st.golpe=r.now;
       const N=q===2?6:4;for(let k=0;k<N;k++)st.fx.push({ray:1,a:Math.PI+(k<N/2?.07+k*.115:.93-(N-1-k)*.115)*Math.PI,x,y:-TOPE+4+x*x/9025*30,R:pe?60+gr*22:30+gr*22,c:q===2?PAP:'#cfc6f5',v:.26,m:.26});
@@ -340,9 +397,9 @@ const G={
   eyes(g,V,o){const s=VE.s||1,T=reloj(o),m=T<st.until?st.m:0,e=T-st.pop,p=e>=0&&e<.4&&!calm?st.fza*Math.exp(-e/.1):0;g.save();g.translate(VE.cx||V.W/2,V.floor);g.scale(s,s);g.save();g.translate(-116,-62-p*12);g.rotate(-.2);g.scale(1.15,1.15);t_(g,ROS,4.5,()=>{g.moveTo(-34,-9);g.quadraticCurveTo(0,-17,34,-9);g.quadraticCurveTo(39,8,20,9);g.quadraticCurveTo(6,9,0,2);g.quadraticCurveTo(-6,9,-20,9);g.quadraticCurveTo(-39,8,-34,-9)});for(const e of[-1,1])l(g,INK,3.4,()=>{if(m<0){g.moveTo(e*18-6,-6);g.lineTo(e*18+6,2);g.moveTo(e*18+6,-6);g.lineTo(e*18-6,2)}else g.arc(e*18,-5,6.5,.2,Math.PI-.2)});g.restore();
     l(g,'#ffe0ad',4.5,()=>{g.ellipse(4,0,97+p*5,TOPE+p*22,0,Math.PI*1.1,Math.PI*1.97)});if(o.still)part(g);g.restore()},
   over(g,V,o){const r=o.run;if(!r||!['play','pause'].includes(o.mode))return;const t=o.now;if(r.L.lesson)return letrero(g,V,t<r.tu-.1?'Oye el aviso y mira a Bombo':t<r.tu+2.6?'¡Te toca!':'');
-    if(!Core.set.guide)return;if(!r.pre){const v=new Set;r.pre=r.Q.filter(q=>q.w!=='M'&&!v.has(q.w)&&v.add(q.w));r.pre.push(...r.mala.slice(0,1).map(([a])=>({w:'J',call:a,fin:a+3.4})))}const q=r.pre.find(q=>t>=q.call-.1&&t<Math.min(q.fin,q.call+3.6));if(q)letrero(g,V,{L:'Luna: larga y pareja',P:'Planeta largo, lunita en medio',M:'La lunita: justo en medio',E:'Estrellita: tres seguidas',C:'Cometa: pegadito antes',N:'Nube: dos a contratiempo',S:'¡¿El Sol?!',J:'¡Malabares!'}[q.w])}
+    if(!Core.set.guide)return;const q=r.pre.findLast(q=>t>=q.call-.1&&t<Math.min(q.fin,q.call+3.6));if(q)letrero(g,V,{L:'Luna: larga y pareja',P:'Planeta largo, lunita en medio',M:'La lunita: justo en medio',E:'Estrellita: tres seguidas',C:'Cometa: pegadito antes',N:'Nube: dos a contratiempo',S:'¡¿El Sol?!',J:'¡Malabares!',A:'Si baja, el que sigue es el último'}[q.w])}
 };
-function letrero(g,V,a){if(!a)return;const z=Math.min(27,V.W*.058,V.H*.056),y=V.H-z*(V.H<480?.9:1.5);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=INK;g.fillStyle=PAP;g.font=`400 ${z}px "Cherry Bomb One","Arial Rounded MT Bold",sans-serif`;g.lineWidth=8;g.strokeText(a,V.W/2,y);g.fillText(a,V.W/2,y)}
+function letrero(g,V,a){if(!a)return;const z=Math.min(27,V.W*.058,V.H*.056),y=V.H-z*(V.H<480?.9:1.5);g.textAlign='center';g.textBaseline='middle';g.lineJoin='round';g.strokeStyle=INK;g.fillStyle=PAP;g.font=`400 ${z}px "Cherry Bomb One","Arial Rounded MT Bold",sans-serif`;{const w=g.measureText(a).width;if(w>V.W-28)g.font=g.font.replace(/[\d.]+px/,(z*(V.W-28)/w).toFixed(1)+'px')}g.lineWidth=8;g.strokeText(a,V.W/2,y);g.fillText(a,V.W/2,y)}
 /*hook*/
 Core.start(G);
 

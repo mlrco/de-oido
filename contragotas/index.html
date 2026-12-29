@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Contragotas</title>
-<meta name="description" content="Contragotas (antes Drip Shift) es un juego de ritmo de un solo botón en un ático con goteras. Un caracol con una cacerola en la cabeza atrapa gotas a tiempo y a contratiempo, y cada una toca una nota. Tiene ocho canciones, entre ellas una cumbia que acelera y se rebaja, un swing con hipo y Tres campanas, una muy difícil llamada Tromba, una imposible llamada Diluvio, con compases de cinco a quince medios tiempos y sin ayudas en pantalla, y un modo sin fin. Cada cambio se avisa con un sonido, así que se puede jugar de oído y a oscuras. Dibujos de colores planos.">
+<meta name="description" content="Contragotas (antes Drip Shift) es un juego de ritmo de un solo botón en un ático con goteras. Un caracol con una cacerola en la cabeza atrapa gotas a tiempo y a contratiempo, y cada una toca una nota. Tiene cinco canciones, entre ellas Tres campanas y una muy difícil llamada Tromba, y un modo sin fin. Cada cambio se avisa con un sonido, así que se puede jugar de oído y a oscuras. Dibujos de colores planos.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;900&display=swap">
 <style>
@@ -49,7 +49,7 @@ header.franja{background:inherit;padding-bottom:8px}
 <canvas id="c" tabindex="-1" aria-label="Escena del juego: un caracol en un ático con goteras atrapa gotas con una cacerola"></canvas>
 <header id="top">
   <h1>Contragotas</h1>
-  <p id="intro" aria-live="polite">Toca para atrapar cada gota. Cuando los tubos gorgotean, las gotas se van a contratiempo.</p>
+  <p id="intro" aria-live="polite">Toca para atrapar cada gota. Si oyes gotitas que suben, las gotas se van a contratiempo.</p>
 </header>
 <nav id="menu"><div>
   <div id="levels"></div>
@@ -62,11 +62,11 @@ header.franja{background:inherit;padding-bottom:8px}
 #bar{flex:1;height:12px;border-radius:9px;border:3px solid #fff;overflow:hidden}
 #bar i{display:block;height:100%;width:0;background:#8fd0ff}#bar.vida{background:#1c1440}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
 #rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#1c1440;stroke-width:2.6;stroke-linejoin:round}
-#aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#1c1440;border:3px solid #1c1440;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}
+#aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#1c1440;border:3px solid #1c1440;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}#aviso.hud{top:9px;bottom:auto;left:108px;right:10px;transform:none;width:auto;max-width:400px;margin:0 auto;font-size:15px;line-height:1.15;padding:6px 10px;z-index:3}
 #combo{font-weight:900;font-size:20px;min-width:118px;text-align:end}
 @media(max-width:420px){#combo{font-size:17px;min-width:104px}}
 </style>
-<p id="aviso" role="status" hidden>No tiene fin. La barra es tu energía: baja con cada error y sube con cada acierto.</p>
+<p id="aviso" role="status" hidden>No tiene fin y cada vez se pone más difícil. La barra es tu energía: baja con cada error y sube con cada acierto.</p>
 <div id="hud" hidden><button id="pause">Pausa</button><svg id="rayo" viewBox="0 0 17 22" aria-hidden="true" hidden><path d="M10 1 2 12.5h5L5.5 21 15 8.8H9.6z"/></svg><div id="bar"><i></i></div><div id="combo"></div></div>
 
 <style>
@@ -80,7 +80,7 @@ header.franja{background:inherit;padding-bottom:8px}
 .meter div{height:18px;border:3px solid var(--ink);border-radius:9px;overflow:hidden;background:#fff}
 .meter div i{display:block;height:100%;background:#2f6bde}
 .meter span:last-child{text-align:end}
-.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}
+#levels button{position:relative;overflow:visible}#levels b:has(.meds){padding-inline-end:12px}#levels b:has(.med+.med){padding-inline-end:36px}#levels .meds{position:absolute;top:-16px;right:-9px;display:flex;align-items:center;gap:1px;pointer-events:none;font-style:normal;z-index:1}.meds .med{width:27px;height:auto}.meds .med4{width:45px;margin:-8px -5px -8px 0}#medal{flex:none;width:62px}#medal:has(.med4){width:92px}#medal:empty,#premio:empty{display:none}#premio{font-weight:800}@media(max-width:680px){.meds .med{width:24px}.meds .med4{width:39px}#medal{width:50px}#medal:has(.med4){width:72px}.cabeza{gap:10px}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #medal{animation:medal .5s cubic-bezier(.2,1.6,.4,1) .55s both}@keyframes medal{from{transform:translateY(-46px) scale(.4);opacity:0}}}.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}
 .card label{display:block;margin-top:16px;font-weight:700}
 .card input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0;display:block}
 .card input[type=checkbox]{width:24px;height:24px;accent-color:var(--red);vertical-align:-6px;margin:0 10px 0 0}
@@ -89,7 +89,7 @@ header.franja{background:inherit;padding-bottom:8px}
 <div class="over" id="pausep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="En pausa"><h2>En pausa</h2><p id="pausamsg" role="status"></p>
   <div class="row"><button class="go" id="resume">Seguir</button><button id="again1">Empezar de nuevo</button><button id="quit1">Salir del ático</button></div></div></div>
 
-<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2></div><p id="fallas"></p><p id="line"></p>
+<div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2><div id="medal"></div></div><p id="premio"></p><p id="fallas"></p><p id="line"></p>
   <div id="meters"></div><p id="tip"></p>
   <div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">Elegir otra tormenta</button></div></div></div>
 
@@ -139,32 +139,22 @@ const set={vol:sano.vol(load('vol',80)),lag:sano.lag(load('lag',0)),strip:!!load
    H: press on beat one, let go on beat three. E: the pipes knock a rhythm. R: play that rhythm back. Lower case: the lamp is out. A dot is a silent bar before the start.
    mel holds eight notes per bar, so A bars play half the tune, B bars the other half, D bars all of it. */
 const LV=[
- {id:'drizzle',name:'Llovizna',niv:'Fácil',bpm:96,note:'Suave, dos ritmos',map:'..AAAABBAABBBBAASAABBABAAS',
-  wall:'#f5b82e',stripe:'#efa81c',roof:'#24348c',sky:'#7dbcf0',low:'#d8f0ff',rain:.35,txt:'#1c1440',groove:0,
-  ch:[[43,59,62,67],[40,59,64,67],[48,60,64,67],[50,57,62,66],[43,59,62,67],[40,59,64,67],[45,60,64,69],[50,57,62,66]],
-  mel:[[67,71,74,71,79,74,71,74],[76,71,67,71,76,79,76,71],[72,76,79,76,72,67,72,76],[74,69,66,69,74,78,74,69],[71,74,79,74,71,67,71,74],[76,79,83,79,76,71,76,79],[72,76,81,76,72,69,72,76],[74,78,81,78,74,69,74,78]]},
- {id:'downpour',name:'Aguacero',niv:'Media',bpm:118,note:'Se va la luz',map:'..AABBAABBBBABABSaabbaaBBSABABBBAABBBBAAS',
+ {id:'downpour',name:'Aguacero',niv:'Fácil',bpm:118,note:'Dos ritmos',map:'..AABBAABBBBABABSAABBAABBSABABBBAABBBBAAS',
   wall:'#ee7f4b',stripe:'#e56f38',roof:'#1f2a6b',sky:'#4b7fc4',low:'#a9cdee',rain:.65,txt:'#1c1440',groove:1,
   ch:[[38,57,62,65],[38,57,60,65],[46,58,62,65],[48,55,60,64],[38,57,62,65],[41,57,60,65],[43,58,62,67],[45,57,61,64]],
   mel:[[74,77,81,77,74,69,74,77],[72,69,77,74,72,77,81,77],[70,74,77,82,77,74,70,74],[72,76,79,76,84,79,76,72],[81,77,74,77,81,86,81,77],[84,81,77,81,84,77,72,77],[82,79,74,79,82,86,82,79],[81,76,73,76,81,85,81,76]]},
- {id:'cumbia',name:'La cumbia del plomero',niv:'Media',note:'Mantén el chorro',sub:'78 a 162 bpm',song:'cumbia.mp3',size:4221882,map:'',
-  wall:'#2bb5a8',stripe:'#26a89c',roof:'#7a1f4f',sky:'#ffd07a',low:'#fff0c2',rain:.25,txt:'#1c1440'},
- {id:'squall',name:'Chubasco',niv:'Difícil',bpm:138,note:'En vaivén',map:'..AABBDDAABBDDABSaabbddBBAADDSABABDBDBDDDDAAS',
+ {id:'squall',name:'Chubasco',niv:'Media',bpm:138,note:'En vaivén, a media luz',map:'..AABBDDAABBDDABSaabbddBBAADDSABABDBDBDDDDAAS',
   wall:'#93407b',stripe:'#87376f',roof:'#1b1b4d',sky:'#2b3f86',low:'#7f97d8',rain:1,txt:'#ffffff',groove:2,
   ch:[[40,55,59,64],[36,55,60,64],[43,55,59,62],[38,57,62,66],[40,55,59,64],[36,55,60,64],[45,57,60,64],[47,54,59,63]],
   mel:[[76,79,83,79,76,71,76,79],[84,79,76,79,72,76,79,84],[83,79,74,79,83,86,83,79],[81,78,74,78,81,86,90,86],[88,83,79,83,76,79,83,79],[84,88,84,79,76,79,84,88],[81,84,88,84,81,76,81,84],[83,87,90,87,83,78,83,75]]},
- {id:'hipo',name:'¡Hipo!',niv:'Difícil',note:'Escucha y repite',sub:'80 a 170 bpm',song:'hipo.mp3',size:3583645,sw:0.63,map:'',
-  wall:'#c7d94a',stripe:'#bccf3c',roof:'#3a2a7a',sky:'#8fc7ff',low:'#eaf6ff',rain:.3,txt:'#1c1440'},
- {id:'bells',name:'Tres campanas',niv:'Muy difícil',note:'17 partes seguidas',sub:'144 a 192 bpm',song:'three-bells.mp3',size:6441604,map:'',
+ {id:'bells',name:'Tres campanas',niv:'Difícil',note:'17 partes seguidas',sub:'144 a 192 bpm',song:'three-bells.mp3',size:6441604,map:'',
   wall:'#7b56c2',stripe:'#704bb8',roof:'#2a1a5e',sky:'#f2a65e',low:'#ffe0a8',rain:.3,txt:'#ffffff'},
  {id:'tromba',name:'Tromba',niv:'Muy difícil',note:'Todo junto',sub:'92 a 188 bpm',song:'tromba.mp3',size:3285221,map:'',
   wall:'#8c2f45',stripe:'#7f283d',roof:'#1a1433',sky:'#3a3f6b',low:'#8f8fc0',rain:1,txt:'#ffffff'},
- {id:'diluvio',name:'Diluvio',niv:'Imposible',ciego:1,note:'Compases cojos, sin letrero ni tira',sub:'104 a 208 bpm',song:'diluvio.mp3',size:3832539,map:'',
-  wall:'#1f6f6b',stripe:'#1a625f',roof:'#0b1f33',sky:'#16283f',low:'#4f7f9f',rain:1,txt:'#ffffff'},
  {id:'night',name:'Toda la noche',bpm:100,note:'Cada vez más rápido, desde 100 bpm',map:'',
   wall:'#3457b8',stripe:'#2d4da6',roof:'#141a45',sky:'#101846',low:'#4159ad',rain:.8,txt:'#ffffff',groove:1}
 ];
-{const n=LV.find(l=>l.id==='night');n.ch=LV[1].ch;n.mel=LV[1].mel}
+{const n=LV.find(l=>l.id==='night');n.ch=LV[0].ch;n.mel=LV[0].mel}
 
 /* Three Bells plays a recording, like every level with a song. It has 17 parts of 8 bars, each 3 bpm faster than the last, with bells on beats 2, 3 and 4
    of every eighth bar. Per part: name, bars, weather, and the pitch a catch plays at each of its 64 half-beats (two digits each).
@@ -189,65 +179,25 @@ const PARTS=[
  ['Final','TKTKTKAS','dusk','80778977847784828077857777777777807587758475848279758275757575758477807789778987857789778077777785778277897789918876767676768484']
 ];
 const by=id=>LV.find(l=>l.id===id);
-const WX={dusk:by('bells'),drizzle:LV[0],downpour:LV[1],squall:LV[2],night:by('night'),fiesta:by('cumbia'),soda:by('hipo'),
+const WX={dusk:by('bells'),drizzle:{wall:'#f5b82e',stripe:'#efa81c',roof:'#24348c',sky:'#7dbcf0',low:'#d8f0ff',rain:.35},downpour:by('downpour'),squall:by('squall'),night:by('night'),
+ fiesta:{wall:'#2bb5a8',stripe:'#26a89c',roof:'#7a1f4f',sky:'#ffd07a',low:'#fff0c2',rain:.25},soda:{wall:'#c7d94a',stripe:'#bccf3c',roof:'#3a2a7a',sky:'#8fc7ff',low:'#eaf6ff',rain:.3},
  peach:{wall:'#ffc38a',stripe:'#ffb777',roof:'#5a2f8c',sky:'#ff9f8a',low:'#ffe9c9',rain:.4},
  slow:{wall:'#9a63ad',stripe:'#8f58a2',roof:'#3a1d5c',sky:'#ff8f6b',low:'#ffd0a0',rain:.15},
  sunny:{wall:'#ffd93b',stripe:'#ffcf1f',roof:'#2f6bde',sky:'#59b7ff',low:'#e4f6ff',rain:0}};
 /* parts of a recorded level: name, bars, weather, bpm (one, or one per bar), catch pitches, and the rhythms of its listen-and-repeat bars */
 by('bells').parts=PARTS.map((p,i)=>[p[0],p[1],p[2],144+3*i,p[3]]).concat([['','S.','dusk',192,'8984'.repeat(8)]]);
-by('cumbia').parts=[
- ['Toc, toc','..AAAAAA','fiesta',100,'80808080758080808278808073787878807671717171767675828275797575758075718071717575738082787878787880767171717176767582827579757575'],
- ['A contratiempo','BBBBAAAS','drizzle',[102,102,102,102,102,102,102,108],'80757171717175757382827882787878807671807171767673798275797575758075838383837575858282788278787880768380838376768575757575757575'],
- ['La manguera','HHHHAAHH','fiesta',108,'71757575757575738278787875787373717676767676767382757575757575738075717171717575738282788278787871767676767676738275757575757573'],
- ['Se suelta la tuerca','AATATAAS','downpour',[110,114,119,124,130,137,145,78],'80717575757583757878768278787878807176767673807675757582757575757175757575788775827880737878787871767676767883768275757575757575'],
- ['Rebajada','DDAADDAS','slow',[78,78,78,78,78,78,78,134],'75757878787875758077777777777777757878757878787880747777747777777578787878787878807777777777777778788078787878788277777777777777'],
- ['A las carreras','BBAABBAA','squall',[134,134,135,135,136,136,137,138],'82737777777785778075787275757575827378787875827877777772777777777377777777808977847582757575757573737878787885788177817577777777'],
- ['Cubetazo','HHBBHHAS','fiesta',[138,138,138,138,138,138,138,112],'73777777807777757275757579757575827873737373787877727277817777777377777780777775727575757975757578787878787878787777777777777777'],
- ['Se tapó','KKTKKKAS','night',[112,112,112,112,112,112,112,146],'80757171717175757382827882787878807671807171767673798275797575758075717171717575738282788278787871767371717176767575757575757575'],
- ['Destapado','DDAABBAA','sunny',[146,146,146,146,148,148,148,148],'74747876787874748176767685767676747476747474747478737676857676767474787678787474817676768576767674747979797974748278787688767676'],
- ['Fiesta en la azotea','TKTKTKAS','dusk',[150,152,154,156,158,160,162,84],'85768888888888769087877587757575857688858888887690848775847575758576888888888876908787758775757588769088888888768075757575757575'],
- ['La última gota','S.','peach',84,'85767676808076767575757575757575']
-];
-by('hipo').parts=[
- ['El primer hipo','..AAAKAS','soda',120,'77777777777777777878787878787878777177717771717777778179817777777482778277828277787878788178787877717771777171777777777777777777'],
- ['Eco','ERERERER.','peach',[120,120,120,120,120,120,120,120,134],'727772758077777782767273767676767275757775817575827575757579757572757575727775758276727672727676757275758181757573827575797975757575757575757575',["x.xxx...", "x..x.x..", "x.x.xx..", "xx..xx.."]],
- ['Hipo al caminar','BBBBAKAS','drizzle',[134,134,134,134,134,134,134,90],'78757575757175757575827982757575757275727582727576768078827676767875757575717575757582798275757580757575757275757676767676767676'],
- ['Aguanta la respiración','hhhhhhAS','night',[90,88,86,84,82,80,80,148],'76767676747676767575757571757575747474747174747474747474747474747474747471747474757575757175757574747474747474747474747474747474'],
- ['¡Susto!','DDAADDAA','squall',148,'74747474747474797474818674747474717474747174747775757984757575758686747486867491747481867474747483867474838674897575918475757575'],
- ['De cabeza','BABABKAS','sunny',[148,148,148,148,148,148,148,114],'73777777778077777777817281777777747777777778777778788082787878787377777777807777777781728177777774807780778280777878787878787878'],
- ['Eco enredado','ERERERER.','dusk',[114,114,114,114,114,114,114,114,140],'757583788078787873757979757579797878848478828478767882827878827878838778788387787582827979798279757872757278787873788276827878787878787878787878',["xxx.xx..", "x.xx.xx.", "xxx..xx.", "x.xxx..."]],
- ['Hipo contagioso','TKTKTKAA','soda',[140,142.6,145.1,147.7,150.3,152.9,155.4,158],'76737873788173787777807780777777747177717781717777777977817777777875787578717578797982798279797981767976797376797979838386797979'],
- ['Todos con hipo','DDBBTKAS','downpour',[160,161.7,163.3,165,166.7,168.3,170,92],'80898089808589808181848184818181898680868084868080808280848080808089808980858980818184818481818182898089808689808080808080808080'],
- ['El último hipo','S.','peach',92,'85808080808080808181818181818181']
-];
-by('hipo').hics=[[1,3],[5,3],[7,0.5],[16,0.5],[57,0.5],[22,3],[24,0.5],[32,0.5],[46,3],[48,0.5],[59,3],[61,3],[63,3],[71,3],[74,2]];
 by('tromba').parts=[
  ['Primeras gotas','..ABABDS','downpour',150,'79797979797979797979797979797979717971797179717974787878787878787179717971798179727679767979797971797179717971797878787878787878'],
  ['Truena','BDBDABDS','squall',154,'81787873787881787673717680767676817874817474817673718077807777778178787378788178767371768076767681817474747471818077777777777777'],
  ['Piso mojado','TKTABDBS','dusk',[158,158,158,158,158,158,158,138],'71767176717671797676767676767676717471747174817974747474747474747176717671767179767676767676767671747174747471817874747474747474'],
- ['Eco en el tubo','ERERERER.','soda',[138,138,138,138,138,138,138,138,158],'748274747482797472817281778181777575758275828275727474817481787474748274747482747277817281778177758275757582827572817474748178747474747474747474',["xxxx.xx.", "x..xxxx.", "x.xxx.x.", "xx.x.xx."]],
+ ['Goteo cruzado','BABAKABBS','soda',[138,138,138,138,138,138,138,138,158],'748274747482797472817281778181777575758275828275727474817481787474748274747482747277817281778177758275757582827572817474748178747474747474747474'],
  ['Sin luz','dbadbabs','night',[158,158,158,158,158,158,158,148],'81748174817481777474747474747474817781778177797772727672767676768177817781778177747477747777777781778177727781797976767676767676'],
- ['Compuertas','HBHDHBHS','fiesta',[148,148,148,148,148,148,148,92],'81787873787881787673717680767676817874817474817673718077807777778178787378788178767371768076767681817474747471818077777777777777'],
+ ['Compuertas','ABADABAS','fiesta',[148,148,148,148,148,148,148,92],'81787873787881787673717680767676817874817474817673718077807777778178787378788178767371768076767681817474747471818077777777777777'],
  ['Ojo de la tormenta','KKTABABS','slow',[92,92,92,92,92,92,92,176],'80768076807676767373767376767676807680768076787671717571757575758076807680768076737376737676767680768076717680787875757575757575'],
  ['Granizo','DBDADBDS','squall',[176,176,176,176,176,176,176,182],'79767671767679767471817478747474797676797676787471817875787575757976767176767976747181747874747479797672767681787875757575757575'],
  ['Tromba','TKTADBDB','downpour',182,'74747474747474827979757975757575747474747474728177777777777777777479747974797482797979797979797974777477777774728181778177777777'],
  ['Se vuela el techo','DDDDDDDS','sunny',[188,188,188,188,188,188,188,150],'72817676767672817976747471747474728177727777717976747176717676767281767676767281797674747174747472727777777774718076767676767676'],
  ['Última gota','S.','peach',150,'76767676767676767777777777777777']
-];
-by('diluvio').parts=[
- ["Se nubló","..DBADBS","dusk",[168,168,168,168,168,168,168,172],"77777777777777777676767676767676777477777477778276797681767676767772777774777781767676797676767677747777747777827976767676767676"],
- ["Cojea de un pie","OCCCCCCS","drizzle",[172,172,172,172,172,172,172,152],"797679767679768176767676767678747874787874797479747479747976797676797681767676767676787478747878747974747474747474",null,["x.x.xx.","x.x.xx.","x.x.xx.","x.x.xx.","x.x.xx.","x.x.xx.","x.x.xx.",""]],
- ["Eco disparejo","ERERERER.","soda",[152,152,152,152,152,152,152,152,180],"817474777477747976767676767677777774777676767376817774747774777774727676727676767676747777747782777774747773767673768176767373767777777777777777",null,["x.xx.x.","x.xx.x.","xx.x.","xx.x.","x.xx.xx.x","x.xx.xx.x","xx.x.xx.xx.","xx.x.xx.xx.",""]],
- ["Se fue la luz","dbdabdbs","night",[180,180,180,180,180,180,180,176],"75827977757575777272777772777777748079747477777482797575827575757582797775757577727277777277777777728279747777797975757575757575"],
- ["Once","OCCCCCS","fiesta",[176,176,176,176,176,176,184],"8077727780777772777277797575797975757575827580777377807777737780777976727679767672768276807772778077777277727779757579797575757582758077777777777777",null,["x.xxx..x.x.","x.xxx..x.x.","x.xxx..x.x.","x.xxx..x.x.","x.xxx..x.x.","x.xxx..x.x.",""]],
- ["Vaivén","TKTKTTAS","squall",[184,184,184,184,184,184,184,104],"80757282807777827777777777777777797372797975757975727575757575758075728280777782777777777777777782777572797575728075757575757575"],
- ["Ojo del huracán","KKTABS","slow",[104,104,104,104,104,188],"747174747174747476767378737676767481747471747479767373767376767674717474717474787676767676767676"],
- ["Trece y diez","OCCCSOCCCS","squall",[188,188,188,188,188,188,188,188,188,198],"817777747777777777777477778279797479747979747974747979797972797679797679727679817777727777777777777277777777777777777777827979747979747974747979797279797679767281777772777777777772817777747777777777747979797979797979",null,["x..x.x..x.xx.","x..x.x..x.xx.","x..x.x..x.xx.","x..x.x..x.xx.","","x..x..x.xx","x..x..x.xx","x..x..x.xx","x..x..x.xx",""]],
- ["Relámpagos","bdadbdbs","night",[198,198,198,198,198,198,198,160],"79767979767979717881787178787878797479797679797278787881787878787976797976797971788178717878787879787979797979767878787878787878"],
- ["Eco imposible","ERERERER.","dusk",[160,160,160,160,160,160,160,160,200],"8080767676807680768076807681787873788178817878788178787875787878787178807676808080767176807680737676767676737676737676787881737873737378737873737878757575787575787578717876767676717676717671807676767676767676",null,["xx.x.xxx.x.x.","xx.x.xxx.x.x.","x.xxxx.x.","x.xxxx.x.","x.xx.xxx.x.xx..","x.xx.xxx.x.xx..","xxx.xx.x.xx","xxx.xx.x.xx",""]],
- ["Quince a oscuras","occcccS","night",[200,200,200,200,200,200,208],"8178737878737873817881737881788076767676767671807680717680768174747874747481817481747481748077737777737771807780737780778178737878737873817881737881788076767676767671807680717680767874747474747474",null,["x.xx.x.xx.xx.x.","x.xx.x.xx.xx.x.","x.xx.x.xx.xx.x.","x.xx.x.xx.xx.x.","x.xx.x.xx.xx.x.","x.xx.x.xx.xx.x.",""]],
- ["Se cae el cielo","DDDDDDDS","squall",[208,208,208,208,208,208,208,150],"82777472827474727979757579757575817574818177778177747777777777778277747282797972797979797979797972797774817777747777777777777777"],
- ["La calma","S.","peach",150,"79797979797979797777777777777777"]
 ];
 for(const L of LV)if(L.parts){
   /* p[5]: ecos de a dos compases. p[6]: un patrón por compás, de cualquier largo; vacío es un compás normal de ocho medios tiempos */
@@ -259,11 +209,11 @@ for(const L of LV)if(L.parts){
 function endless(){
   let m='..',last='.';
   return hasta=>{while(m.length<hasta){
-    const n=m.length, pool=n<18?'AB':n<34?'ABABS':'ABABDHS';
+    const n=m.length, pool=n<18?'AB':n<34?'ABABS':'ABABDS', H=Math.min(1,Math.max(0,n-104)/110);
     let k; do k=pool[Math.random()*pool.length|0]; while(k===last);
-    let len=k==='S'?1:n<18?2:1+(Math.random()*2|0);
-    const dark=k!=='S'&&n>30&&Math.random()<.22;
-    let run=k.repeat(len); if(k==='A'&&n>34&&Math.random()<.6)run='TK'[Math.random()*2|0]+run;
+    let len=k==='S'?1:n<18?2:1+(Math.random()<.5-.35*H?1:0);
+    const dark=k!=='S'&&n>30&&Math.random()<.22+.25*H;
+    let run=k.repeat(len); if(k==='A'&&n>34&&Math.random()<.6+.3*H)run='TK'[Math.random()*2|0]+run;
     m+=dark?run.toLowerCase():run; last=k;
   }return m};
 }
@@ -309,7 +259,8 @@ const S={
   tick(t,hi){osc(t,hi?1500:1120,{d:.06,g:.24,w:'triangle'})},
   bass:(t,m,d)=>osc(t,hz(m),{w:'triangle',d,g:.34,a:.008}),
   stab:(t,ch,v)=>ch.slice(1).forEach(m=>osc(t,hz(m),{w:'triangle',d:.19,g:.06*v,a:.006,wet:1})),
-  glug(t,k){const f=230*1.42**k;osc(t,f,{to:f*2.3,sl:.12,d:.2,g:.5,a:.01});osc(t+.05,f*1.5,{w:'triangle',to:f*3.2,sl:.09,d:.13,g:.2,a:.008,wet:1})},
+/* off the beat: bright droplets that jump upwards. They land between the beats, exactly where you will have to tap */
+  gota(t,k,v=1){const f=[700,880,1110][k];osc(t,f,{to:f*2,sl:.085,d:.17,g:.4*v,a:.006,wet:1});osc(t,f*2,{w:'triangle',to:f*3.6,sl:.07,d:.09,g:.1*v,a:.004});hiss(t,.014,.22*v,'highpass',4200)},
   clank(t,k,v=1){const f=[820,650,515][k];[1,1.48,2.11,2.74].forEach((r,i)=>osc(t,f*r,{w:i?'sine':'square',d:.26-i*.04,g:(i?.17:.075)*v,wet:1}))},
   whistle(t,d,f,to){[[1,.07],[2.01,.022]].forEach(([k,v])=>{
     const n=ac.createOscillator(),a=ac.createGain();n.frequency.setValueAtTime(f*k,t);n.frequency.exponentialRampToValueAtTime(to*k,t+d);
@@ -318,24 +269,15 @@ const S={
   seesaw(t,hi,d,top){const f=top?932:hi?698:415,n=ac.createOscillator(),l=ac.createBiquadFilter(),a=ac.createGain();n.type='sawtooth';l.type='lowpass';l.frequency.value=hi?2600:1500;l.Q.value=2;
     n.frequency.setValueAtTime(hi?500:590,t);n.frequency.exponentialRampToValueAtTime(f,t+.045);a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.24,t+.012);a.gain.setValueAtTime(.24,t+d*.62);a.gain.linearRampToValueAtTime(0,t+d*.9);
     n.connect(l).connect(a).connect(bus);n.start(t);n.stop(t+d);osc(t,f,{g:.16,a:.01,d:d*.9})},
-  /* stop: a squeaky valve, one turn per beat, shut on beat one */
+  /* stop: a steam whistle, one toot per beat on a single note. The last one is cut dead on beat one, right on your last tap */
+  vapor(t,d,v=1){[[1175,.075],[1397,.06],[1760,.045]].forEach(([f,q])=>{const n=ac.createOscillator(),a=ac.createGain();n.type='triangle';n.frequency.setValueAtTime(f*.93,t);n.frequency.exponentialRampToValueAtTime(f,t+.05);
+      a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(q*v,t+.02);a.gain.setValueAtTime(q*v,t+d-.025);a.gain.linearRampToValueAtTime(0,t+d);n.connect(a).connect(bus);n.start(t);n.stop(t+d+.01)});
+    const h=ac.createBufferSource(),l=ac.createBiquadFilter(),a=ac.createGain();h.buffer=noiseBuf;h.loop=true;l.type='bandpass';l.frequency.value=3600;l.Q.value=.8;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.2*v,t+.02);a.gain.setValueAtTime(.2*v,t+d-.025);a.gain.linearRampToValueAtTime(0,t+d);h.connect(l).connect(a).connect(bus);h.start(t);h.stop(t+d+.01)},
+  /* the valve only squeaks for "skip one" */
   ratchet(t,k,v=1){for(let q=0;q<4;q++){hiss(t+q*.03,.028,.75*v,'bandpass',[3300,2700,2100][k],4);osc(t+q*.03,[1700,1400,1100][k],{w:'square',d:.022,g:.07*v})}osc(t+.1,[1250,1050,880][k],{to:[1650,1400,1180][k],d:.13,g:.15*v,a:.02})},
   /* skip one: the valve shuts for a moment and opens again */
   reopen(t,v=1){osc(t,950,{to:2300,d:.15,g:.2*v,a:.012});hiss(t+.1,.05,.4*v,'bandpass',2600,2)},
   thunk(t){osc(t,190,{to:52,sl:.1,d:.3,g:.6});hiss(t,.09,.4,'lowpass',900)},
-  /* hold: a pot filling up, the pitch climbing, and a pop when it is full */
-  pour(t,d,v=1){
-    const n=ac.createBufferSource(),f=ac.createBiquadFilter(),o=ac.createOscillator(),og=ac.createGain(),a=ac.createGain();n.buffer=noiseBuf;n.loop=true;f.type='bandpass';f.Q.value=3.5;
-    f.frequency.setValueAtTime(480,t);f.frequency.exponentialRampToValueAtTime(2300,t+d);o.frequency.setValueAtTime(260,t);o.frequency.exponentialRampToValueAtTime(760,t+d);og.gain.value=.5;
-    a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.42*v,t+.03);a.gain.setValueAtTime(.42*v,t+d-.03);a.gain.linearRampToValueAtTime(0,t+d);
-    n.connect(f).connect(a);o.connect(og).connect(a);a.connect(bus);n.start(t);o.start(t);n.stop(t+d+.02);o.stop(t+d+.02);
-    return ()=>{const x=ac.currentTime;a.gain.cancelScheduledValues(x);a.gain.setTargetAtTime(0,x,.012)}},
-  pop(t,v=1){osc(t,300,{to:1250,sl:.05,d:.09,g:.55*v});hiss(t,.03,.2*v,'bandpass',2200,1)},
-  /* listen and repeat: hollow knocks, high on the beat and low between beats */
-  knock(t,hi,v=1){const f=hi?1040:640;osc(t,f,{g:.5*v,d:.09});osc(t,f*2.42,{g:.16*v,d:.045});osc(t,f*.5,{g:.22*v,d:.07,w:'triangle'});hiss(t,.012,.3*v,'bandpass',f*2,1.5)},
-  /* compás cojo: un tambo marca el compás completo, y tres gotitas parejas que suben dan la salida */
-  tambo(t,k,v=1){const f=k?196:262;osc(t,f*1.7,{to:f,sl:.03,d:.2,g:.7*v,a:.001});osc(t,f*3.1,{to:f*2.2,sl:.03,d:.1,g:.36*v,w:'triangle',a:.001});hiss(t,.035,1.1*v,'bandpass',1150,1);hiss(t,.006,.6*v,'highpass',3000)},
-  gotita(t,k,v=1){const f=[1750,2330,3110][k];osc(t,f*.8,{to:f*1.25,sl:.03,d:.07,g:.5*v,a:.001});osc(t,f*2,{d:.03,g:.14*v,a:.001})},
   crash:t=>hiss(t,.7,.13,'highpass',5200),
   tom:(t,k)=>osc(t,120+k*12,{to:70+k*8,sl:.1,d:.18,g:.16+k*.04}),
   boom(t){hiss(t,1.5,.5,'lowpass',210,.5);hiss(t+.09,.8,.24,'lowpass',420,.4)},
@@ -363,16 +305,15 @@ function heard(){
 /* ---------- turn a song into notes and sounds ---------- */
 /* The game can be played by ear without knowing the song: hear a call, change; hear nothing, carry on.
    Every call starts on beat 2. Changes fill beats 2, 3 and 4 and take effect on the next bar.
-   Twists are the short forms of the see-saw and the valve, and land two beats after they are heard.
+   Twists are the short forms of the see-saw, and the squeaky valve, and land two beats after they are heard.
    Bars can have any number of half-beats: O shows an uneven bar on a barrel, three even droplets give the start, and C repeats it until
    another call is heard. In an uneven bar the calls are counted back from its end, so the change is still the fourth of an even count. */
 function call(at,sl,b,nx,song){
   const three=f=>[2,4,6].forEach((k,j)=>at(sl(k),x=>f(x,j)));
   if(nx==='A')three((x,j)=>S.clank(x,j,song?2.4:1));
-  if(nx==='B')three(S.glug);
+  if(nx==='B')[3,5,7].forEach((k,j)=>at(sl(k),x=>S.gota(x,j,song?1.35:1)));
   if(nx==='D')for(let k=2;k<8;k++)at(sl(k),x=>S.seesaw(x,k%2===0,sl(k+1)-sl(k)));
-  if(nx==='H'){at(sl(2),x=>S.pour(x,sl(6)-sl(2),song?1.5:1));at(sl(6),x=>S.pop(x,song?1.4:1))}
-  if(nx==='S'){three((x,j)=>S.ratchet(x,j,song?3:1));at(sl(8),S.thunk)}
+  if(nx==='S'){three((x,j)=>S.vapor(x,b*(j<2?.62:1),song?1.26:.84));at(sl(8),S.thunk)}
   if(!song&&'AB'.includes(nx))at(sl(2),x=>S.whistle(x,b*3,nx==='A'?1180:590,nx==='A'?590:1180));
   if(song){at(sl(2),x=>songA?.gain.setTargetAtTime(nx==='S'?.2:.25,Math.max(x-.03,0),.025));at(sl(8),x=>songA?.gain.setTargetAtTime(.55,x,.03))}
 }
@@ -386,7 +327,7 @@ function build(L){
   const at=(x,f)=>ev.push({t:x,f});
   const song=L.song;
   const pone=(c,i)=>{
-    const fl=L.flat?.[i], sw=L.sw||.5, b=60/(fl?fl.bpm:L.id==='night'?Math.min(184,100+6*(i>>3)):L.bpm);
+    const fl=L.flat?.[i], sw=L.sw||.5, b=60/(fl?fl.bpm:L.id==='night'?Math.min(208,i<112?100+6*(i>>3):184+3*((i-112)>>3)):L.bpm);
     const up=(c||'.').toUpperCase(), base=x=>{x=(x||'.').toUpperCase();return 'TK'.includes(x)?'A':x};
     const ty=base(c), orn='TK'.includes(up)?up:'', nx=base(map[i+1]), pv=base(map[i-1]), dark=c!==up;
     const pat='OC'.includes(up)&&!fl?L.cojo:fl?fl.echo:L.echo?.[i>>1], n='EROC'.includes(ty)&&pat?pat.length:8;
@@ -399,11 +340,6 @@ function build(L){
     // Only when one rhythm runs into another: after a stop there is nothing to swing off, so nothing extra is added
     if(ty==='B'&&'ADM'.includes(pv))hits=[0,...hits];
     hits.forEach(k=>notes.push({t:sl(k),side:k%2?1:-1,m:pitch(k),b,s:0}));
-    if(ty==='H'){const n={t:sl(0),side:-1,m:pitch(0),b,s:0,hold:sl(4)-sl(0)};n.end={t:sl(4),side:-1,m:pitch(4),b,s:0,head:n};notes.push(n,n.end)}
-    if(ty==='E'||ty==='O'){for(let k=0;k<n;k++)if(pat[k]==='x'){at(sl(k),ty==='O'?x=>S.tambo(x,k%2,song?1.3:1):x=>S.knock(x,k%2===0,song?1.5:1));knocks.push({t:sl(k),side:k%2?1:-1})}
-      if(n!==8)[3,2,1].forEach((q,j)=>at(sl(n-q),x=>S.gotita(x,j,song?2:1.2)));
-      if(song){at(T0,x=>songA?.gain.setTargetAtTime(.36,x,.02));at(sl(n),x=>songA?.gain.setTargetAtTime(.55,x,.03))}}
-    if(L.hics)for(const [q,x] of L.hics)if(q===i)hics.push({t:T0+(Math.floor(x)+(x%1?sw:0))*b});
     if(song){
       if(L.id==='bells'&&i%8===7)[1,2,3].forEach(k=>strikes.push({t:t+k*b,i:k-1,b:i===135?0:b,solo:ty==='S'})); // con b mueven la cámara; las que anuncian La última, no
       if(L.id==='bells'&&i===136)[2,3,4].forEach(k=>strikes.push({t:t+k*b,i:k-2})); // los del final, sin b: suenan y ya
@@ -488,7 +424,7 @@ function pump(){
 function show(){
   $('menu').hidden=$('top').hidden=!['menu','set','cal','learn','cast'].includes(mode); $('learnp').hidden=mode!=='learn'; $('castp').hidden=mode!=='cast';
   $('hud').hidden=mode!=='play'&&mode!=='pause';
-  { const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); $('aviso').hidden=!(sf&&mode==='play'&&(run.dura??0)<5.5); $('quit1').textContent=sf?'Terminar y guardar':'Salir del ático' }
+  { const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); if(sf&&mode==='play')avisa(run.dura??0);else $('aviso').hidden=true; $('quit1').textContent=sf?'Terminar y guardar':'Salir del ático' }
   $('pausep').hidden=mode!=='pause'; $('donep').hidden=mode!=='done'; $('setp').hidden=mode!=='set'&&mode!=='cal';
   /* con un panel abierto, lo de atrás no recibe foco */
   $('menu').inert=$('top').inert=['set','cal','learn','cast'].includes(mode); $('hud').inert=mode==='pause';
@@ -506,9 +442,14 @@ const WIN=.11, TIGHT=.045, NUDGE=.03;
 function mood(m,t){face.mood=m;face.until=performance.now()+t}
 /* Energía sin fin, con la misma regla que los demás juegos: cada acierto y cada error pesan según cuántas gotas vienen por segundo */
 const SUBE=.022, BAJA=.178;
+/* A fondo: desde el minuto 2 de un nivel sin fin, cada error cuesta más y cada acierto devuelve menos, y eso ya no para de subir. Cada tres minutos se avisa. */
+const caro=t=>1+.35*Math.max(0,(t-120)/60), poco=t=>1/(1+.25*Math.max(0,(t-120)/60));
+const VECES=['','','el doble','el triple','cuatro veces más','cinco veces más','seis veces más','siete veces más','ocho veces más','nueve veces más'];
+const AVISO0='No tiene fin y cada vez se pone más difícil. La barra es tu energía: baja con cada error y sube con cada acierto.';
+function avisa(t){ const k=Math.floor((t-120)/180), u=t-120-k*180, si=t<5.5||k>=0&&u<4.5, e=$('aviso'); if(si){const x=t<5.5?AVISO0:!k?'¡A fondo! Desde aquí cada error cuesta más.':`Minuto ${2+3*k}. Cada error ya cuesta ${VECES[Math.min(9,Math.floor(caro(t)))]}.`;if(e.textContent!==x)e.textContent=x;e.classList.toggle('hud',t>=5.5)} e.hidden=!si }
 function peso(n){ let k=0; for(const x of run.notes){if(x.t<n.t-.012)continue;if(x.t>n.t+8)break;k++} return 8/Math.max(4,Math.min(32,k)) }
 function soak(n,why){
-  n.s=2; n.why=why; run.combo=0; run.water=Math.min(1,run.water+(run.mas?BAJA*peso(n):.07)); mood(-1,420);
+  n.s=2; n.why=why; run.combo=0; run.water=Math.min(1,run.water+(run.mas?Math.min(.5,BAJA*peso(n)*caro(n.t)):.07)); mood(-1,420);
   if(why)say(why,n.side); S.splat(ac.currentTime); muffle();
 }
 function say(txt,side){fx.push({k:'txt',txt,x:side*150,y:-260,life:.6,max:.6})}
@@ -521,13 +462,12 @@ function tap(lag,id){
   if(!run.mas&&t>(run.ultima??=Math.max(...run.notes.map(n=>n.t)))+1)return;
   sp.vp=9;
   for(const n of run.notes){ if(n.t>t+.3)break; if(n.s||n.head)continue; const d=Math.abs(n.t-t); if(d<bd){bd=d;best=n} }
-  if(!best||bd>.2){ S.clonk(ac.currentTime); if(t>run.notes[0].t-.3){run.stray++; run.sueltos.push(t); run.combo=0; run.water=Math.min(1,run.water+(run.mas?.043:.03)); mood(-1,260)} return }
+  if(!best||bd>.2){ S.clonk(ac.currentTime); if(t>run.notes[0].t-.3){run.stray++; run.sueltos.push(t); run.combo=0; run.water=Math.min(1,run.water+(run.mas?.043*caro(t):.03)); mood(-1,260)} return }
   const e=t-best.t;
   if(bd>WIN){soak(best,e<0?'muy pronto':'muy tarde');return}
   best.s=1; best.q=bd<=TIGHT?2:1; best.e=e; run.errs.push(e); run.combo++; run.top=Math.max(run.top,run.combo);
-  run.water=Math.max(0,run.water-(run.mas?SUBE*peso(best):best.q===2?.014:.006)); S[best.side<0?'plink':'bloop'](ac.currentTime,best.m,(best.q===2?.3:.2)*(run.L.song?1.25:1));
+  run.water=Math.max(0,run.water-(run.mas?SUBE*peso(best)*poco(best.t):best.q===2?.014:.006)); S[best.side<0?'plink':'bloop'](ac.currentTime,best.m,(best.q===2?.3:.2)*(run.L.song?1.25:1));
   sp.ring=1; splash(best.side,best.q===2?9:5,-232); mood(1,300); if(best.q===1)say(e<0?'un pelito antes':'un pelito tarde',best.side);
-  if(best.hold){run.held=best;best.id=id;best.off=S.pour(ac.currentTime,Math.max(.12,best.end.t-t+.16),.9)}
 }
 /* letting go of a stream: a wider window than a tap, since a release is harder to feel */
 const LET=.16;
@@ -535,44 +475,88 @@ function letgo(lag,id){
   if(mode!=='play'||!run.held||run.held.id!==id)return;
   const n=run.held.end, e=heard()-lag-run.start-set.lag/1000+NUDGE-n.t; run.held.off(); run.held=null;
   if(e<-LET){soak(n,'muy pronto');return}
-  n.s=1; n.q=Math.abs(e)<=.07?2:1; run.combo++; run.top=Math.max(run.top,run.combo); run.water=Math.max(0,run.water-(run.mas?SUBE*peso(n):.01));
+  n.s=1; n.q=Math.abs(e)<=.07?2:1; run.combo++; run.top=Math.max(run.top,run.combo); run.water=Math.max(0,run.water-(run.mas?SUBE*peso(n)*poco(n.t):.01));
   S.pop(ac.currentTime,.8); S.plink(ac.currentTime,n.m,.26); sp.ring=1; sp.vp=9; splash(-1,10,-232); mood(1,300); if(n.q===1)say(e<0?'un pelito antes':'un pelito tarde',-1);
 }
 function splash(side,n,y){for(let i=0;i<n;i++)fx.push({k:'d',x:side*118+(Math.random()-.5)*50,y,vx:(Math.random()-.5)*300,vy:-120-Math.random()*220,life:.6,max:.6,r:3+Math.random()*4})}
 
+/*PON MEDALLA*/
+/*MEDALLA*/
+/* ---------- medallas ----------
+   Bronce con C, plata con B o A, oro con A+ o S, y el diamante con SS. Con D no se pasa. Los récords de oído (ciego) ganan un juego aparte de las mismas, con un ojo cerrado.
+   b es un récord: letra*1000 + (999 - errores), y medio punto más si la A es A+ */
+const errDe=b=>999-Math.floor(b%1000), esMas=b=>(b/1000|0)===4&&(b%1>0||errDe(b)<=1);
+const grado=b=>{const r=!(b>=1000)?0:b/1000|0;return r>=6?4:r===5||esMas(b)?3:r>=3?2:r===2?1:0};
+const METAL=['','bronce','plata','oro','diamante'];
+function medalla(n,ciego){
+  if(!n)return '';
+  const K='#1b1430',P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,L=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,B=`stroke="${K}" stroke-width="6" stroke-linejoin="round"`,
+    ojo=(x,y,k,c,w)=>L(`M${x-15*k} ${y-3*k}Q${x} ${y+13*k} ${x+15*k} ${y-3*k}M${x-12.5*k} ${y+3*k}l${-4.5*k} ${5*k}M${x-4.5*k} ${y+7*k}l${-2*k} ${6.5*k}M${x+4.5*k} ${y+7*k}l${2*k} ${6.5*k}M${x+12.5*k} ${y+3*k}l${4.5*k} ${5*k}`,c,w);
+  const di=`Medalla de ${METAL[n]}${ciego?' de oído':''}`;let s='';
+  if(n<4){
+    const [a,b,c]=[,['#dc8d52','#f7c096','#a3562a'],['#cdd5e6','#f6f9ff','#8390ad'],['#ffc62e','#ffeb9c','#cf8410']][n],[l1,l2]=ciego?['#6c58e0','#4a39b0']:['#f0506a','#c32c4c'];
+    s=P('M24 5H46L60 42L40 50Z',l1,B)+P('M76 5H54L40 42L60 50Z',l2,B);
+    let p='';for(let i=0;i<64;i++){const q=i/64*Math.PI*2,R=33.5+2.4*Math.cos(q*16);p+=(i?'L':'M')+(50+Math.cos(q)*R).toFixed(1)+' '+(67+Math.sin(q)*R).toFixed(1)}
+    s+=P(p+'Z',a,B)+`<circle cx="50" cy="67" r="23.500" fill="${ciego?'#2a1f5c':a}" stroke="${c}" stroke-width="3.600"/>`;
+    s+=ciego?ojo(50,63.5,1.02,b,4.6):P('M45.500 49.500h7c1 6 4.500 8 8.500 11.500 5 4.500 5.500 10.500 1.800 16-.4-5.500-4-9-10.300-10.500V76a8.600 7.200 0 1 1-7-6.700z',c);
+    s+=L('M24.500 60A27.600 27.600 0 0 1 40 41.500',b,4.4);
+  }else{
+    // el diamante: cada cara brilla a su tiempo
+    const C=ciego?['#7c5cff','#5a3fe0','#3b2a9e','#8f7bff','#4a35c4','#2d1f7d','#6a4df0','#241866']:['#b9f4ff','#7fe0ff','#ffc2ea','#fff6c9','#5cc6ff','#c9b2ff','#9af0dc','#7aa8ff'],F=[[22,22,36,42,6,42],[22,22,50,22,36,42],[50,22,64,42,36,42],[50,22,78,22,64,42],[78,22,94,42,64,42],[6,42,36,42,50,98],[36,42,64,42,50,98],[64,42,94,42,50,98]];
+    s=P('M22 22H78L94 42L50 98L6 42Z',K,`stroke="${K}" stroke-width="12" stroke-linejoin="round"`)+F.map((q,i)=>P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,C[i])+P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,'#fff',`class="fa" style="--d:${[0,.25,.5,.75,1,.35,.7,1.05][i]}s"`)).join('')+L('M6 42H94M22 22L36 42L50 22L64 42L78 22M36 42L50 98L64 42',ciego?'#1b1430':'#ffffff',2.2,'opacity=".7"');
+    const S=x=>`M${x+15} 41C${x+12} 34 ${x} 34 ${x} 43C${x} 52 ${x+16} 49 ${x+16} 59C${x+16} 69 ${x+2} 69 ${x} 61`;
+    s+=ciego?ojo(50,52,1.5,K,13)+ojo(50,52,1.5,'#8ff0ff',6):L(S(29)+S(55),K,17)+L(S(29)+S(55),'#fff',8);
+    const e=(x,y,r,d)=>P(`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`,ciego?'#8ff0ff':'#fff',`class="ch" style="--d:${d}s;transform-origin:${x}px ${y}px" stroke="${K}" stroke-width="3.500" paint-order="stroke"`);
+    s+=e(88,18,14,0)+e(10,74,10,.9)+e(82,86,8,1.6);
+  }
+  return `<svg class="med med${n}" viewBox="${n<4?'9 0 82 108':'0 4 100 104'}" role="img" aria-label="${di}">${s}</svg>`;
+}
+const MEDCSS=`.med{display:block;width:100%;overflow:visible}.med .fa{opacity:.12}.med .ch{scale:.8}@media(prefers-reduced-motion:no-preference){.med .fa{animation:medfa 2.6s var(--d) infinite}.med .ch{animation:medch 2.6s var(--d) infinite}.med4{animation:medva 5.2s ease-in-out infinite}}@keyframes medfa{0%,34%,100%{opacity:.08}14%{opacity:.8}}@keyframes medch{0%,45%,100%{scale:0;rotate:0deg}20%{scale:1;rotate:40deg}}@keyframes medva{0%,100%{rotate:-5deg}50%{rotate:5deg}}`;
+/*FIN MEDALLA*/
 /* ---------- calificación ----------
    Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
    Los topes de A, B y C crecen con lo larga que sea la canción, y llevan unos cuantos fijos para que las cortas no salgan más duras. El récord se guarda como letra*1000 + (999 - errores).
    Un toque muy a destiempo deja dos huellas: la nota que se fue y el toque que cayó en nada. juntos() las empareja para que cuente como un solo error. */
 function juntos(N,sueltos){const F=N.filter(n=>n.s===2&&!n.cola&&!n.burn).map(n=>n.t).sort((a,b)=>a-b);let c=0;for(const s of sueltos){let k=-1;for(let i=0;i<F.length;i++)if(Math.abs(F[i]-s)<=.35&&(k<0||Math.abs(F[i]-s)<Math.abs(F[k]-s)))k=i;if(k>=0){F.splice(k,1);c++}}return c}
 /* un récord de antes, con los topes de ahora */
-const aldia=(b,c)=>{const e=999-b%1000,r=b/1000|0;return b<1000||r>4?b:Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1)*1000+999-e};
-const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]:'';
+const aldia=(b,c)=>{const e=errDe(b),r=b/1000|0;return b<1000||r>4?b:(z=>z*1000+999-e+(z===4&&e<=c.topeM?.5:0))(Math.max(r,e<=c.tope[1]?4:e<=c.tope[2]?3:e<=c.tope[3]?2:1))};
+const RANGO=['','D','C','B','A','S','SS'], letraDe=b=>b>=1000?RANGO[Math.min(6,b/1000|0)]+(esMas(b)?'+':''):'';
 function califica(N,mas){
   const g=new Map(); for(const n of N)if(!n.cola){const k=Math.round((n.t??0)*50)+'|'+(n.lane??n.side??0),q=n.s===1?n.q:0;g.set(k,Math.min(g.get(k)??9,q))}
   const v=[...g.values()], tot=v.length, fallos=v.filter(q=>!q).length, van=N.filter(n=>n.s!==1).length, centro=v.filter(q=>q===2).length, err=fallos+mas, ss=Math.ceil(tot*.9), tope=[0,1+Math.round(tot*.02),2+Math.round(tot*.06),4+Math.round(tot*.1)];
   const r=!tot?1:!err?(centro>=ss?6:5):err<=tope[1]?4:err<=tope[2]?3:err<=tope[3]?2:1;
-  return {r,err,fallos,van,centro,tot,ss,tope,val:r*1000+999-Math.min(998,err)}
+  /* A+: a lo mucho uno de cada cien, y siempre se vale uno */
+  const topeM=Math.max(1,Math.round(tot*.01)), mas_=r===4&&err<=topeM;
+  return {r,err,fallos,van,centro,tot,ss,tope,topeM,mas:mas_,val:r*1000+999-Math.min(998,err)+(mas_?.5:0)}
 }
 const cuantos=(n,a,b)=>`${n} ${n===1?a:b}`;
 function explica(c,sobra,trampa=0){
   if(c.r===6)return 'Ni un error. Más arriba no hay nada.';
   if(c.r===5)return `Ni un error. ${c.centro} de ${c.tot} toques cayeron justo al centro: con ${c.ss} sacas SS.`;
   const mas=c.van>c.fallos, p=[c.fallos&&cuantos(c.fallos,'fallo','fallos')+(mas?` que se ${c.fallos===1?'llevó':'llevaron'} ${c.van}`:''),sobra&&cuantos(sobra,'toque de más','toques de más'),trampa&&cuantos(trampa,'que no debías tocar','que no debías tocar')].filter(Boolean);
-  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.r===4?'Sin errores sacas S.':`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
+  return `${cuantos(c.err,'error','errores')}${sobra||trampa||mas?': '+(p.length>1?p.slice(0,-1).join(', ')+' y '+p.at(-1):p[0]):''}. `+(c.mas?'Sin errores sacas S.':c.r===4?`Con ${c.topeM===1?'un solo error':c.topeM+' o menos'} sacas A+.`:`Con ${c.tope[4-c.r]===1?'un solo error':c.tope[4-c.r]+' o menos'} sacas ${RANGO[c.r+1]}.`)
 }
-function sello(r){
+function sello(r,mas){
   const [f,t]=[0,['#8d8799','#fff'],['#ef8a2b','#1b1430'],['#2f6bde','#fff'],['#238a55','#fff'],['#ffc93c','#1b1430'],['#ffc93c','#1b1430']][r], oro=r>4;
   let p='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,R=oro?44+(i%4===0?3:i%2?0:-4):43;p+=(i?'L':'M')+(50+Math.cos(a)*R).toFixed(1)+' '+(50+Math.sin(a)*R).toFixed(1)}
-  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}</text></svg>`
+  return `<svg viewBox="0 0 100 100" role="img" aria-label="Calificación: ${RANGO[r]}${mas?'+':''}"><path d="${p}Z" fill="${f}" stroke="#1b1430" stroke-width="6" stroke-linejoin="round"/><circle cx="50" cy="50" r="33.500" fill="none" stroke="${t}" stroke-opacity=".55" stroke-width="2.500"/><text x="50" y="50" dy=".36em" text-anchor="middle" fill="${t}" font-size="${r===6?39:mas?42:52}"${r===6?' textLength="50" lengthAdjust="spacingAndGlyphs"':''}>${RANGO[r]}${mas?'+':''}</text></svg>`
+}
+/* las medallas de un nivel, y las del juego: la que ya tienen todos sus niveles. Lo que ganas de oído también vale para las normales */
+const deNivel=(id,ciego)=>Math.max(grado(set.best[id+'-dark']),ciego?0:grado(set.best[id])), delJuego=ciego=>Math.min(...LV.filter(l=>l.id!=='night').map(l=>deNivel(l.id,ciego)));
+const medsDe=l=>{const a=l.id==='night'?0:deNivel(l.id),b=l.id==='night'?0:deNivel(l.id,1);return a?`<em class="meds">${b?medalla(b,1):''}${medalla(a)}</em>`:''};
+/* el renglón del premio: qué medalla ganaste, si es nueva y si con ella ya se la ganó el juego completo. Con D no se pasa */
+function premia(n,ciego,antes,juego,chiste){
+  $('medal').innerHTML=medalla(n,ciego); $('rank').textContent=n?chiste:'Inténtalo de nuevo';
+  const g=delJuego(ciego), de=ciego?' de oído':'';
+  $('premio').textContent=!n?chiste.replace(/([^.!?…])$/,'$1.'):`Medalla de ${METAL[n]}${de}.${n>antes?' ¡Nueva!':''}${g>juego?` Y con esta, ${LV.length>1?`ya tienes ${METAL[g]} en todos los niveles`:'también se la gana el juego'}.`:''}`;
 }
 function finish(){
   const r=run, N=[...r.viejas,...r.notes.filter(n=>n.s===1||n.s===2)], hit=N.filter(n=>n.s===1);
-  const night=r.L.id==='night', sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr), key=r.L.id+(r.pitch?'-dark':''), old=night?set.best[key]||0:aldia(set.best[key]||0,c), val=night?hit.length:c.val, rec=val>old; if(rec){set.best[key]=val;save('best',set.best)}
-  $('rank').textContent=night?hit.length===1?'1 gota atrapada':`${hit.length} gotas atrapadas`:['Hecho una sopa','Con los calcetines mojados','Apenas salpicado','Sequito','Ni una gota al piso','Ni una gota al piso'][c.r-1];
-  $('sello').innerHTML=night?'':sello(c.r); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=night?'':explica(c,sobr);
+  const night=r.L.id==='night', sobr=r.stray-juntos(N,r.sueltos), c=califica(N,sobr), key=r.L.id+(r.pitch?'-dark':''), old=night?set.best[key]||0:aldia(set.best[key]||0,c), val=night?hit.length:c.val, rec=val>old, ciego=!!r.pitch, antes=deNivel(r.L.id,ciego), juego=delJuego(ciego); if(rec){set.best[key]=val;save('best',set.best)}
+  if(night){$('rank').textContent=hit.length===1?'1 gota atrapada':`${hit.length} gotas atrapadas`;$('medal').innerHTML='';$('premio').textContent=''}else premia(grado(c.val),ciego,antes,juego,['Hecho una sopa','Con los calcetines mojados','Apenas salpicado','Sequito','Ni una gota al piso','Ni una gota al piso'][c.r-1]);
+  $('sello').innerHTML=night?'':sello(c.r,c.mas); $('sello').style.fontFamily=getComputedStyle($('rank')).fontFamily; $('fallas').textContent=night?'':explica(c,sobr);
   $('line').textContent=(night?(r.water>=1?'El ático terminó inundado. ':'')+`Duraste ${Math.floor(r.dura/60)}:${String(Math.floor(r.dura%60)).padStart(2,'0')}.`:`Atrapaste ${hit.length} de ${N.length} gotas.`)+(r.pitch?' Todo de oído.':'')+` Racha más larga: ${r.top}.`
-    +(rec?' ¡Nuevo récord!':old?night?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${old%1000<999?', con '+cuantos(999-old%1000,'error','errores'):''}.`:'':'');
+    +(rec?' ¡Nuevo récord!':old?night?` Récord: ${old}.`:letraDe(old)?` Tu récord: ${letraDe(old)}${errDe(old)?', con '+cuantos(errDe(old),'error','errores'):''}.`:'':'');
   $('meters').innerHTML=[['A tiempo',N.filter(n=>n.side<0)],['Contratiempo',N.filter(n=>n.side>0)]].map(([a,x])=>{const h=x.filter(n=>n.s===1).length;return `<div class="meter"><span>${a}</span><div><i style="width:${x.length?100*h/x.length:0}%"></i></div><span aria-label="${h} de ${x.length}">${h}/${x.length}</span></div>`}).join('');
   const avg=r.errs.length?Math.round(1000*r.errs.reduce((a,b)=>a+b,0)/r.errs.length):0;
   /* el promedio solo dice algo si los toques van juntos: también cuenta qué tan regados cayeron y cuántas gotas se fueron */
@@ -676,16 +660,15 @@ function calEnd(){
 function sync(){$('vol').value=set.vol;$('lag').value=set.lag;$('strip').checked=set.strip;$('lagv').textContent=set.lag?`${Math.abs(set.lag)} ms ${set.lag>0?'más tarde':'más temprano'}`:'sin ajuste'}
 
 /* ---------- the calls, one by one ---------- */
-const CALLS=[['A','A tiempo','Tres golpes de metal que van bajando','BBAA'],['B','Contratiempo','Tres glups que van subiendo','AABB'],
- ['D','Vaivén','Una bocina de sube y baja: agudo, grave, agudo, grave','AADD'],['H','Mantén','Un chorro que se llena y hace pop. Presiona en el 1 y suelta en el 3','AAHH'],
- ['E','Escucha y repite','Golpecitos huecos en el tubo. Espera y repítelos en el compás siguiente','ERER'],['S','Alto','La llave rechina tres veces. Un último toque en el 1 y espera','AASAA'],
- ['T','Tres rápidas','Un sube y baja corto: agudo, grave, más agudo. Dos tiempos después, toca esos tres','ATTA'],['K','Sáltate una','La llave se cierra y se abre de golpe. Un toque más y te saltas un tiempo','AKKA'],
- ['O','Compás cojo','Un tambo marca un compás disparejo y tres gotitas dan la salida. Repítelo hasta que suene otra señal. Solo sale en Diluvio','OCCC']];
+const CALLS=[['A','A tiempo','Tres golpes de metal que van bajando','BBAA'],['B','Contratiempo','Tres gotitas que van subiendo. Ya suenan a contratiempo: justo ahí te toca','AABB'],
+ ['D','Vaivén','Una bocina de sube y baja: agudo, grave, agudo, grave','AADD'],
+ ['S','Alto','Tres silbatazos de vapor en la misma nota. Se cortan en el 1: ahí va tu último toque','AASAA'],
+ ['T','Tres rápidas','Un sube y baja corto: agudo, grave, más agudo. Dos tiempos después, toca esos tres','ATTA'],['K','Sáltate una','La llave rechina y se vuelve a abrir. Un toque más y te saltas un tiempo','AKKA']];
 let lesson=null;
 $('calls').innerHTML=CALLS.map((c,i)=>`<button data-i="${i}">${c[1]}<span>${c[2]}</span></button>`).join('');
 $('calls').addEventListener('click',e=>{const q=e.target.closest('button');if(!q)return;const c=CALLS[q.dataset.i];
-  audio().then(()=>{newBus();songA=null;lesson=build({...LV[0],id:'lesson',bpm:112,map:c[3],echo:['x.x.xx..','x..x.x..'],cojo:'x.x.xx.'});
-    lesson.notes.forEach(n=>{lesson.ev.push({t:n.t,f:x=>{S[n.side<0?'plink':'bloop'](x,n.m,.28);if(n.hold)S.pour(x,n.hold,.7);if(n.head)S.pop(x,.8)}})});lesson.ev.sort((a,b)=>a.t-b.t);lesson.start=ac.currentTime+.15;
+  audio().then(()=>{newBus();songA=null;lesson=build({...LV[0],id:'lesson',bpm:112,map:c[3]});
+    lesson.notes.forEach(n=>{lesson.ev.push({t:n.t,f:x=>{S[n.side<0?'plink':'bloop'](x,n.m,.28)}})});lesson.ev.sort((a,b)=>a.t-b.t);lesson.start=ac.currentTime+.15;
     clearInterval(timer);timer=setInterval(pump,25);pump();for(const o of $('calls').children)o.classList.toggle('on',o===q)})});
 function learnEnd(){clearInterval(timer);lesson=null;if(bus)bus.disconnect();bus=null;for(const o of $('calls').children)o.classList.remove('on');mode='menu';show();$('openlearn').focus()}
 
@@ -912,7 +895,7 @@ function particles(dt,flip){
   g.restore();
 }
 function strip(r,now){
-  const y=floor+(H-floor)*.55, x0=cx-Math.min(W*.34,300), v=Math.min(230,W*.42), a=1-sp.dark; if(a<.05)return;
+  const y=floor+(H-floor)*.55, x0=cx-Math.min(W*.34,300), v=Math.min(230,W*.42), a=1-sp.dark*(run?.pitch?1:.3); if(a<.05)return;
   g.save();g.globalAlpha=a;
   path(()=>{g.moveTo(0,y);g.lineTo(W,y)},null,'#ffffff55',4);
   r.bars.forEach((b,i)=>{const x=x0+(b.t-now)*v,w=b.b*b.n/2*v;if(x>W||x+w<0||'.S'.includes(b.ty))return;
@@ -928,7 +911,7 @@ function strip(r,now){
   g.restore();
 }
 
-const KIND={A:['A tiempo','#ffd84f'],B:['Contratiempo','#ff7d6b'],D:['Vaivén','#ffffff'],H:['Mantén','#9fd6ff'],E:['Escucha','#d9c8ff'],R:['Repite','#ffe9a8'],O:['Escucha','#d9c8ff'],C:['Repite','#ffe9a8'],T:['Tres rápidas','#ffd9b0'],K:['Sáltate una','#b8c6ff'],S:['Alto','#b8c6ff'],L:['La última','#ffd84f']};
+const KIND={A:['A tiempo','#ffd84f'],B:['Contratiempo','#ff7d6b'],D:['Vaivén','#ffffff'],T:['Tres rápidas','#ffd9b0'],K:['Sáltate una','#b8c6ff'],S:['Alto','#b8c6ff'],L:['La última','#ffd84f']};
 /* the sign on the roof: where the drips go next, which pipe, and how many beats are left (0 = now) */
 function banner(ty,left,bt){
   const [txt,col]=KIND[ty], w=Math.min(W-28,470), h=Math.min(58,top_-70), y=62+(top_-62)/2-2, k=1+(calm?0:bt*.05);
@@ -964,7 +947,7 @@ function frame(p){
       else if(jt>n.t+WIN){if(n.t<r.grace)n.s=9;else soak(n,'')}}
     for(const q of r.hics)if(!q.done&&now>=q.t){q.done=1;sp.vh=-15;if(!r.pitch){fx.push({k:'txt',txt:'¡hic!',x:165,y:-150,life:.7,max:.7});for(let i=0;i<5;i++)fx.push({k:'b',x:sp.lean*118+(Math.random()-.5)*30,y:-150,vx:(Math.random()-.5)*60,vy:-60-Math.random()*70,life:1.1,max:1.1,r:4+Math.random()*7})}}
     $('bar').firstElementChild.style.width=(r.mas?100*(1-r.water):Math.min(100,100*now/r.len))+'%';
-    if(r.mas){r.dura=Math.max(0,now);$('bar').classList.toggle('poca',r.water>.7);$('aviso').hidden=now>5.5}
+    if(r.mas){r.dura=Math.max(0,now);$('bar').classList.toggle('poca',r.water>.7);avisa(r.dura)}
     $('combo').textContent=r.combo>2?r.combo+' seguidas':'';
     if(r.mas?r.water>=1:now>r.len+(r.L.song?1.6:.2))finish();
   }
@@ -999,7 +982,7 @@ function frame(p){
     if(flip){g.fillStyle=pal.roof;g.fillRect(0,floor+3,W,H);g.restore();g.fillStyle=mix(pal.roof,'#000000',.15);g.fillRect(0,0,W,top_-3);g.fillRect(0,floor+3,W,H-floor)}
   }else drips(r,now);
   // pitch dark hides everything that could give the rhythm away: the eyes stay centred and still
-  if(sp.dark>.01){g.fillStyle=`rgba(12,8,38,${(pit?1:.93)*sp.dark})`;g.fillRect(0,0,W,H);if(sp.dark>.3)conCam(()=>{if(!pit&&run?.L.id==='bells')bells(now,1);snail(sec,pit?0:bt,true,pit)})}
+  if(sp.dark>.01){g.fillStyle=`rgba(12,8,38,${(pit?1:.66)*sp.dark})`;g.fillRect(0,0,W,H);if(sp.dark>.3)conCam(()=>{if(!pit&&run?.L.id==='bells')bells(now,1);snail(sec,pit?0:bt,true,pit)})}
   if(sp.flash>.01){g.fillStyle=`rgba(255,255,255,${sp.flash*.7})`;g.fillRect(0,0,W,H)}
   particles(dt,flip&&!pit);if(mode==='gala'){gala.pinta(g,W,H);return}
   if(pit&&mode==='play'&&bi<2){g.font=`900 ${Math.min(34,W*.07)}px Grandstander,sans-serif`;g.textAlign='center';g.fillStyle='#fff';g.fillText('Solo escucha',cx,(62+top_)/2)}
@@ -1016,7 +999,7 @@ function frame(p){
 /* ---------- controls ---------- */
 function levels(){
   const f=document.activeElement?.closest?.('#levels button')?.dataset.i;
-  $('levels').innerHTML=LV.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}"  style="background:${l.wall};color:${l.txt}"><b>${l.name}</b><span>${l.note}</span><span>${((l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído: ':'Récord: ')+(l.id==='night'?b+' gotas':letraDe(b)||'sin letra'):l.id==='night'?'Sin fin':'<i>: '+(l.sub||l.bpm+' bpm')+'</i>')).replace(/(\d+)( a )?(\d*) bpm/,m=>m.replaceAll(' ','\u00a0'))}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
+  $('levels').innerHTML=LV.map((l,i)=>{const b=set.best[l.id+(set.dark?'-dark':'')];return `<button data-i="${i}"  style="background:${l.wall};color:${l.txt}"><b>${medsDe(l)}${l.name}</b><span>${l.note}</span><span>${((l.niv||'')+(b?(l.niv?'. ':'')+(set.dark?'Récord de oído:\u00a0':'Récord:\u00a0')+(l.id==='night'?b+' gotas':letraDe(b)||'sin letra'):l.id==='night'?'Sin fin':'<i>: '+(l.sub||l.bpm+' bpm')+'</i>')).replace(/(\d+)( a )?(\d*) bpm/,m=>m.replaceAll(' ','\u00a0'))}</span></button>`}).join(''); if(f)$('levels').querySelector(`[data-i="${f}"]`).focus();
 }
 $('levels').addEventListener('click',e=>{const b=e.target.closest('button');if(b)play(LV[b.dataset.i])});
 for(const ev of['pointerover','focusin'])$('levels').addEventListener(ev,e=>{const b=e.target.closest('button');if(b)look=LV[b.dataset.i]});
@@ -1056,6 +1039,7 @@ $('pad').addEventListener('click',()=>{if(mode==='set')calStart()});
 /* si el volumen o la sincronía cambian en otra pestaña, aquí también */
 addEventListener('storage',e=>{for(const k of['vol','lag'])if(e.key==='dripshift.'+k){set[k]=sano[k](load(k,set[k]));if(master)master.gain.value=(set.vol/100)**1.6*GANA;sync()}});
 addEventListener('resize',size);
+document.head.insertAdjacentHTML('beforeend',`<style>${MEDCSS}</style>`);
 levels();size();show();document.fonts?.ready.then(measure);requestAnimationFrame(frame);
 /*hook*/
 }

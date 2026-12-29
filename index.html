@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>De oído</title>
-<meta name="description" content="De oído es el menú de catorce juegos de ritmo que se pueden jugar con los ojos cerrados: Valle de por medio, A la cuerda, Turno de tlacuache, Contragotas, ¡Salud!, La ola, Manos en la masa, Panza arriba, Mano a mano, ¿A qué piso?, Paso a pasito, Murciélago cartero, Yunque y Chispa y Popurrí, que junta cinco de ellos en una sola canción. Van del más sencillo al más complejo y cada tarjeta lo marca con notas musicales. Desde aquí se abre cada juego, se ve qué niveles ya se jugaron y con qué récord, y la sincronía del toque se comparte entre todos. Cada tarjeta muestra a los personajes de su juego.">
+<meta name="description" content="De oído es el menú de diez juegos de ritmo que se pueden jugar con los ojos cerrados: Valle de por medio, A la cuerda, Contragotas, ¡Salud!, La ola, Panza arriba, Mano a mano, ¿A qué piso?, Murciélago cartero y REMIX, que junta cinco de ellos en una sola canción. Van del más sencillo al más complejo y cada tarjeta lo marca con notas musicales. Desde aquí se abre cada juego, se ve qué niveles ya se jugaron y con qué récord, y la sincronía del toque se comparte entre todos. Cada tarjeta muestra a los personajes de su juego.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cherry+Bomb+One&family=Bagel+Fat+One&family=Boogaloo&family=Caprasimo&family=Baloo+2:wght@800&family=Dela+Gothic+One&family=Grandstander:wght@900&family=Londrina+Solid:wght@900&family=Modak&family=Ranchers&family=Shrikhand&family=Outfit:wght@400;600&family=Sansita+Swashed:wght@900&family=Titan+One&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Cherry+Bomb+One&family=Bagel+Fat+One&family=Boogaloo&family=Caprasimo&family=Baloo+2:wght@800&family=Dela+Gothic+One&family=Grandstander:wght@900&family=Londrina+Solid:wght@900&family=Modak&family=Ranchers&family=Shrikhand&family=Outfit:wght@400;600&family=Bungee&family=Titan+One&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#21142f);--ink:light-dark(#2a1838,#fff6ea);--soft:light-dark(#6b5a78,#c9b8d6)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -26,54 +26,90 @@ header p{max-width:25em;color:var(--soft);padding-bottom:5px}
 #juegos button:hover{transform:translateY(-5px)}#juegos button:active{transform:none}
 #juegos button:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 #juegos picture{display:block;width:100%;order:-1}#juegos img{display:block;width:100%;height:clamp(196px,27vh,250px);object-fit:cover;object-position:50% var(--g,50%)}
-#juegos div{padding:12px 16px 14px;flex:1;width:100%}
+#juegos .txt{padding:12px 16px 14px;flex:1;width:100%}
 #juegos h2{line-height:1.05;font-weight:400}
 #juegos p{font-size:15px;margin-top:4px;line-height:1.3}
 #juegos ol{list-style:none;display:flex;gap:6px;margin:10px 0 0;padding:0;align-items:center}
 #juegos li{width:13px;height:13px;border-radius:50%;border:2.5px solid currentColor;flex:none}#juegos li.si{background:currentColor}
+/* cada punto toma el color de su medalla; el diamante es un rombo. El contorno oscuro es para que se distingan en cualquier tarjeta */
+#juegos li[class^=m]{width:15px;height:15px;border-color:#1b1430}#juegos li.m1{background:#dc8d52}#juegos li.m2{background:#dfe5f2}#juegos li.m3{background:#ffc62e}#juegos li.m4{background:linear-gradient(135deg,#fff,#7fe0ff 45%,#ffc2ea);border-radius:3px;rotate:45deg;scale:.9;margin-inline:2px}
+/* las medallas del juego completo */
+#juegos .meds{position:absolute;right:8px;top:8px;display:flex;align-items:flex-start;gap:4px;padding:0;width:auto}.meds .med{width:46px;height:auto}.meds .med4{width:78px}#juegos .meds:has(.med+.med):has(.med4){top:36px}
 #juegos small{font-size:14px;font-weight:600;margin-inline-start:4px}
 /* qué tan complejo es: de una a cuatro notas */
 #juegos .cx{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:1px;padding:4px 10px 4px 7px;border-radius:14px;background:var(--c);color:var(--t);font-size:14px;font-weight:600;line-height:1.2}
 #juegos .cx svg{width:12px;height:16px;fill:currentColor;flex:none}#juegos .cx svg.no{opacity:.28}#juegos .cx b{font-weight:600;margin-inline-start:5px}
-/* el popurrí ocupa lo que queda del último renglón */
-#juegos .ancho{grid-column:2/-1;flex-direction:row;align-items:stretch}#juegos .ancho picture{flex:1 1 62%;order:1}#juegos .ancho picture{position:relative;min-height:clamp(196px,30vh,270px)}#juegos .ancho img{position:absolute;inset:0;height:100%}#juegos .ancho>div{flex:1 1 38%;align-self:center;padding:46px 28px 20px}#juegos .ancho p{font-size:17px;color:#e9dcff;max-width:24em}
+/* el REMIX ocupa lo que queda del último renglón */
+@media(min-width:1000px){#juegos .doble{grid-column:span 2}}#juegos .ancho{grid-column:1/-1;flex-direction:row;align-items:stretch}#juegos .ancho picture{flex:1 1 62%;order:1}#juegos .ancho picture{position:relative;min-height:clamp(196px,30vh,270px)}#juegos .ancho img{position:absolute;inset:0;height:100%}#juegos .ancho>div{flex:1 1 38%;align-self:center;padding:46px 28px 20px}#juegos .ancho p{font-size:17px;color:#e9dcff;max-width:24em}
 
 #nota{color:var(--soft);margin-top:18px;font-size:16px}
 @media(max-width:999px){#juegos{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#juegos img{height:clamp(116px,19vh,190px);object-position:50% var(--y,50%)}
 #juegos .ancho{grid-column:auto;flex-direction:column}#juegos .ancho picture{order:-1;flex:none}#juegos .ancho>div{flex:none;padding:12px 16px 16px;align-self:stretch}#juegos .ancho p{font-size:inherit}#juegos .ancho picture{min-height:0}#juegos .ancho img{position:static;height:clamp(116px,19vh,190px)}#juegos .ancho h2{font-size:clamp(26px,4.4vw,36px)!important}}
-@media(max-width:480px){#juegos{gap:10px}#juegos .cx{left:7px;top:7px;font-size:13px;padding:3px 8px 3px 5px}#juegos .cx svg{width:10px;height:14px}#juegos button{border-radius:18px}#juegos div{padding:10px 12px 12px}#juegos p{font-size:14px}#juegos li{width:11px;height:11px}#juegos ol{gap:4px;flex-wrap:wrap}#juegos small{display:none}}
+@media(max-width:480px){#juegos{gap:10px}#juegos .cx{left:7px;top:7px;font-size:13px;padding:3px 8px 3px 5px}#juegos .cx svg{width:10px;height:14px}#juegos button{border-radius:18px}#juegos .txt{padding:10px 12px 12px}#juegos p{font-size:14px}#juegos li{width:11px;height:11px}#juegos ol{gap:4px;flex-wrap:wrap}#juegos li[class^=m]{width:13px;height:13px}#juegos .meds{right:5px;top:30px;gap:2px;padding:0}.meds .med{width:32px}.meds .med4{width:52px}#juegos small{display:none}}
 #marco{position:fixed;inset:0;width:100%;height:100%;border:0;background:#1d1740;z-index:5}
 </style>
 <main id="menu">
-  <header><h1>De oído</h1><p>Catorce juegos de ritmo. Todos se pueden jugar con los ojos cerrados.</p></header>
+  <header><h1>De oído</h1><p>Diez juegos de ritmo. Todos se pueden jugar con los ojos cerrados.</p></header>
   <div id="juegos"></div>
-  <p id="nota">Las notas dicen qué tan complejo es cada juego, no qué tan difíciles son sus canciones. Cada punto es un nivel y se llena cuando ya tienes récord. Si ajustas el volumen o la sincronía en un juego, el cambio vale para todos.</p>
+  <p id="nota">Las notas dicen qué tan complejo es cada juego, no qué tan difíciles son sus canciones. Cada punto es un nivel y toma el color de tu medalla: bronce con C, plata con B o A, oro con A+ o S y diamante con SS. Cuando todos los niveles de un juego tienen medalla, el juego se gana la suya. Las del ojo cerrado son por jugar de oído. Los niveles sin fin no dan medalla: su punto se llena cuando ya tienes récord. Si ajustas el volumen o la sincronía en un juego, el cambio vale para todos.</p>
 </main>
 <script>
 {
-/* cx es qué tan complejo es, de 1 a 4 (van en ese orden). pre es el prefijo con que cada juego guarda sus datos en este navegador; los niveles van en el orden de su menú */
-const NOTAS=['Sencillo','Intermedio','Complejo','Muy complejo'];
+/* cx es qué tan complejo es, de 1 a 3 (van en ese orden). pre es el prefijo con que cada juego guarda sus datos en este navegador; los niveles van en el orden de su menú */
+/*PON MEDALLA*/
+/*MEDALLA*/
+/* ---------- medallas ----------
+   Bronce con C, plata con B o A, oro con A+ o S, y el diamante con SS. Con D no se pasa. Los récords de oído (ciego) ganan un juego aparte de las mismas, con un ojo cerrado.
+   b es un récord: letra*1000 + (999 - errores), y medio punto más si la A es A+ */
+const errDe=b=>999-Math.floor(b%1000), esMas=b=>(b/1000|0)===4&&(b%1>0||errDe(b)<=1);
+const grado=b=>{const r=!(b>=1000)?0:b/1000|0;return r>=6?4:r===5||esMas(b)?3:r>=3?2:r===2?1:0};
+const METAL=['','bronce','plata','oro','diamante'];
+function medalla(n,ciego){
+  if(!n)return '';
+  const K='#1b1430',P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,L=(d,c,w,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,B=`stroke="${K}" stroke-width="6" stroke-linejoin="round"`,
+    ojo=(x,y,k,c,w)=>L(`M${x-15*k} ${y-3*k}Q${x} ${y+13*k} ${x+15*k} ${y-3*k}M${x-12.5*k} ${y+3*k}l${-4.5*k} ${5*k}M${x-4.5*k} ${y+7*k}l${-2*k} ${6.5*k}M${x+4.5*k} ${y+7*k}l${2*k} ${6.5*k}M${x+12.5*k} ${y+3*k}l${4.5*k} ${5*k}`,c,w);
+  const di=`Medalla de ${METAL[n]}${ciego?' de oído':''}`;let s='';
+  if(n<4){
+    const [a,b,c]=[,['#dc8d52','#f7c096','#a3562a'],['#cdd5e6','#f6f9ff','#8390ad'],['#ffc62e','#ffeb9c','#cf8410']][n],[l1,l2]=ciego?['#6c58e0','#4a39b0']:['#f0506a','#c32c4c'];
+    s=P('M24 5H46L60 42L40 50Z',l1,B)+P('M76 5H54L40 42L60 50Z',l2,B);
+    let p='';for(let i=0;i<64;i++){const q=i/64*Math.PI*2,R=33.5+2.4*Math.cos(q*16);p+=(i?'L':'M')+(50+Math.cos(q)*R).toFixed(1)+' '+(67+Math.sin(q)*R).toFixed(1)}
+    s+=P(p+'Z',a,B)+`<circle cx="50" cy="67" r="23.500" fill="${ciego?'#2a1f5c':a}" stroke="${c}" stroke-width="3.600"/>`;
+    s+=ciego?ojo(50,63.5,1.02,b,4.6):P('M45.500 49.500h7c1 6 4.500 8 8.500 11.500 5 4.500 5.500 10.500 1.800 16-.4-5.500-4-9-10.300-10.500V76a8.600 7.200 0 1 1-7-6.700z',c);
+    s+=L('M24.500 60A27.600 27.600 0 0 1 40 41.500',b,4.4);
+  }else{
+    // el diamante: cada cara brilla a su tiempo
+    const C=ciego?['#7c5cff','#5a3fe0','#3b2a9e','#8f7bff','#4a35c4','#2d1f7d','#6a4df0','#241866']:['#b9f4ff','#7fe0ff','#ffc2ea','#fff6c9','#5cc6ff','#c9b2ff','#9af0dc','#7aa8ff'],F=[[22,22,36,42,6,42],[22,22,50,22,36,42],[50,22,64,42,36,42],[50,22,78,22,64,42],[78,22,94,42,64,42],[6,42,36,42,50,98],[36,42,64,42,50,98],[64,42,94,42,50,98]];
+    s=P('M22 22H78L94 42L50 98L6 42Z',K,`stroke="${K}" stroke-width="12" stroke-linejoin="round"`)+F.map((q,i)=>P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,C[i])+P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,'#fff',`class="fa" style="--d:${[0,.25,.5,.75,1,.35,.7,1.05][i]}s"`)).join('')+L('M6 42H94M22 22L36 42L50 22L64 42L78 22M36 42L50 98L64 42',ciego?'#1b1430':'#ffffff',2.2,'opacity=".7"');
+    const S=x=>`M${x+15} 41C${x+12} 34 ${x} 34 ${x} 43C${x} 52 ${x+16} 49 ${x+16} 59C${x+16} 69 ${x+2} 69 ${x} 61`;
+    s+=ciego?ojo(50,52,1.5,K,13)+ojo(50,52,1.5,'#8ff0ff',6):L(S(29)+S(55),K,17)+L(S(29)+S(55),'#fff',8);
+    const e=(x,y,r,d)=>P(`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`,ciego?'#8ff0ff':'#fff',`class="ch" style="--d:${d}s;transform-origin:${x}px ${y}px" stroke="${K}" stroke-width="3.500" paint-order="stroke"`);
+    s+=e(88,18,14,0)+e(10,74,10,.9)+e(82,86,8,1.6);
+  }
+  return `<svg class="med med${n}" viewBox="${n<4?'9 0 82 108':'0 4 100 104'}" role="img" aria-label="${di}">${s}</svg>`;
+}
+const MEDCSS=`.med{display:block;width:100%;overflow:visible}.med .fa{opacity:.12}.med .ch{scale:.8}@media(prefers-reduced-motion:no-preference){.med .fa{animation:medfa 2.6s var(--d) infinite}.med .ch{animation:medch 2.6s var(--d) infinite}.med4{animation:medva 5.2s ease-in-out infinite}}@keyframes medfa{0%,34%,100%{opacity:.08}14%{opacity:.8}}@keyframes medch{0%,45%,100%{scale:0;rotate:0deg}20%{scale:1;rotate:40deg}}@keyframes medva{0%,100%{rotate:-5deg}50%{rotate:5deg}}`;
+/*FIN MEDALLA*/
+const NOTAS=['Sencillo','Intermedio','Complejo'];
 const J=[
  {id:'valle',cx:1,pre:'valle',n:'Valle de por medio',f:'400 clamp(19px,2.6vw,28px) Shrikhand,Georgia,serif',d:'Ping-pong con un cencerro, de montaña a montaña. El golpe de la tía te dice cuándo llega.',c:'#24596e',t:'#fff6e3',img:'valle',alt:'Dos cabras se pasan un cencerro a cabezazos de un risco a otro, por encima de un pueblito',y:'58%',g:'60%',niv:['partido','minutitos','cinco','yavoy','siesta']},
  {id:'cuerda',cx:1,pre:'cuerda',n:'A la cuerda',f:'400 clamp(25px,3.4vw,36px) Boogaloo,"Trebuchet MS",sans-serif',d:'La rima grita qué va a hacer la cuerda, y tú brincas.',c:'#cbe35f',t:'#23304a',img:'cuerda',alt:'Una gata brinca la cuerda que giran un robot y una liebre en el patio de una escuela',y:'45%',niv:['demo','parque','azotea','gimnasio','teatro','tren','bala','recreo']},
- {id:'tlacuache',cx:1,pre:'tlacuache',n:'Turno de tlacuache',f:'900 clamp(24px,3.4vw,32px) "Sansita Swashed",Georgia,serif',d:'Atrapa lo que lanza el sapo. Cada cosa suena y tarda distinto.',c:'#c93324',t:'#fff3d9',img:'tl',alt:'Un sapo cocinero y una tlacuacha colgada de la cola en un puesto de comida',y:'30%',g:'88%',niv:['dos','hora','apagon','tianguis','quincena','turno']},
- {id:'contragotas',cx:1,pre:'dripshift',n:'Contragotas',f:'900 clamp(19px,2.9vw,29px) Grandstander,sans-serif',d:'Gotas a tiempo y a contratiempo.',c:'#24348c',t:'#fff',img:'contra',alt:'Un caracol con una cacerola en la cabeza atrapa gotas en un ático',y:'46%',niv:['drizzle','downpour','squall','cumbia','hipo','bells','tromba','diluvio','night']},
- {id:'salud',cx:2,pre:'salud',n:'¡Salud!',f:'400 clamp(23px,3vw,32px) Caprasimo,"Cooper Black",Georgia,serif',d:'Dos respiros y… ¡achú! Tapa el estornudo justo a tiempo.',c:'#f6e2bd',t:'#4a1328',img:'salud',alt:'Una zorrita del desierto con lentes lee sin inmutarse en una biblioteca mientras le tapa la nariz a una vaca con su pañuelo; la rodean un elefante, un pato, un colibrí y un perezoso',y:'52%',niv:['sala','gripa','aire','clima','polvo','polen','epidemia','noche']},
+ {id:'contragotas',cx:1,pre:'dripshift',n:'Contragotas',f:'900 clamp(19px,2.9vw,29px) Grandstander,sans-serif',d:'Gotas a tiempo y a contratiempo.',c:'#24348c',t:'#fff',img:'contra',alt:'Un caracol con una cacerola en la cabeza atrapa gotas en un ático',y:'46%',niv:['downpour','squall','bells','tromba','night']},
+ {id:'salud',cx:2,pre:'salud',n:'¡Salud!',f:'400 clamp(23px,3vw,32px) Caprasimo,"Cooper Black",Georgia,serif',d:'Dos respiros y… ¡achú! Tapa el estornudo justo a tiempo.',c:'#f6e2bd',t:'#4a1328',img:'salud',alt:'Una zorrita del desierto con lentes lee sin inmutarse en una biblioteca mientras le tapa la nariz a una vaca con su pañuelo; la rodean un elefante, un pato, un colibrí y un perezoso',y:'52%',niv:['sala','gripa','aire','clima','polen','polvo','noche']},
  {id:'ola',cx:2,pre:'ola',n:'La ola',f:'900 clamp(27px,3.6vw,38px) "Londrina Solid","Arial Black",sans-serif',d:'Alza las aletas justo cuando te llega la ola.',c:'#8f7bf0',t:'#1c1440',img:'ola',alt:'Una tribuna de pingüinos alza las aletas por turnos; en medio, un pollito gris con bufanda naranja',y:'55%',niv:['primer','porra','extra','penales','nevada','casa']},
- {id:'masa',cx:2,pre:'masa',n:'Manos en la masa',f:'400 clamp(21px,2.8vw,30px) Modak,"Arial Black",sans-serif',d:'Voltea la masa entre mazazo y mazazo. Cada vez más rápido.',c:'#6d46b8',t:'#fff4d9',img:'masa',alt:'Un gorila panadero levanta un mazo gigante mientras una ratona voltea la masa junto al horno',y:'78%',g:'70%',niv:['harina','horneada','pico','urgente','bodas','madre']},
- {id:'panza',cx:2,pre:'panza',n:'Panza arriba',f:'400 clamp(22px,3vw,32px) "Cherry Bomb One","Trebuchet MS",sans-serif',d:'Todo lo que cae del cielo rebota en la panza de un oso.',c:'#4a3aa0',t:'#fff4d9',img:'panza',alt:'Un oso acostado en un campamento hace rebotar con la panza a la luna, un planeta, un cometa y una nube',y:'62%',g:'60%',niv:['facil','media','dificil']},
+ {id:'panza',cx:2,pre:'panza',n:'Panza arriba',f:'400 clamp(22px,3vw,32px) "Cherry Bomb One","Trebuchet MS",sans-serif',d:'Todo lo que cae del cielo rebota en la panza de un oso.',c:'#4a3aa0',t:'#fff4d9',img:'panza',alt:'Un oso acostado en un campamento hace rebotar con la panza a la luna, un planeta, un cometa y una nube',y:'62%',g:'60%',niv:['facil','dos','media','nube','dificil','sinfin']},
  {id:'mano',cx:2,pre:'mano',n:'Mano a mano',f:'400 clamp(23px,3.1vw,32px) Anton,Impact,sans-serif',d:'Dos manos: copia igualito cada golpe.',c:'#ffc71f',t:'#1d1740',img:'mano',alt:'Un armadillo y una cuya con máscaras de lucha libre en un ring',y:'32%',niv:['uno','dos','tres','mascara','campal','limite']},
  {id:'piso',cx:2,pre:'piso',n:'¿A qué piso?',f:'400 clamp(21px,2.9vw,30px) "Titan One","Trebuchet MS",sans-serif',d:'Cada huésped canta su orden. Toca, sostén o desliza.',c:'#ff8bad',t:'#1b1233',img:'piso',alt:'Una pingüina botones, una morsa, un flamenco, una rana, un loro y tres ratones en una gabardina, apretados en un elevador',y:'78%',g:'70%',niv:['checkin','desayuno','gala','trabado','cien','sinfin']},
- {id:'pasito',cx:3,pre:'pasito',n:'Paso a pasito',f:'800 clamp(22px,3vw,31px) "Baloo 2",sans-serif',d:'Camina en cinco, en siete y en trece.',c:'#3f7d4e',t:'#fffaf0',img:'pasito',alt:'Un ñandú de patas largas y su pollita caminan juntos',y:'22%',g:'45%',niv:['pasto','arroyo','salina','leguas','mundo','sinfin']},
- {id:'murcielago',cx:3,pre:'murcielago',n:'Murciélago cartero',f:'400 clamp(23px,3.1vw,33px) Ranchers,"Arial Rounded MT Bold",sans-serif',d:'Reparte a oscuras: lo que tarda el eco es lo que falta para la piedra.',c:'#2c2166',t:'#ffc84a',img:'murcielago',alt:'Un murciélago con gorra de cartero y una bolsa enorme vuela en una cueva dibujada con líneas de luz',y:'50%',niv:['ronda','mojado','luna','pico','urgente','noche']},
- {id:'yunque',cx:4,pre:'yunque',n:'Yunque y Chispa',f:'400 clamp(18px,2.4vw,25px) "Dela Gothic One",sans-serif',d:'Dos manos, dos ritmos distintos a la vez.',c:'#0f4753',t:'#ffeedd',img:'yunque',alt:'Una danta herrera y una cacomixtle golpean el mismo yunque; en el cielo, un triángulo dentro de un cuadrado marca la cuenta de cada quien',y:'78%',niv:['sal','pan','flan','sopa','banquete','eterna']},
+ {id:'murcielago',doble:1,cx:3,pre:'murcielago',n:'Murciélago cartero',f:'400 clamp(23px,3.1vw,33px) Ranchers,"Arial Rounded MT Bold",sans-serif',d:'Reparte a oscuras: lo que tarda el eco es lo que falta para la piedra.',c:'#2c2166',t:'#ffc84a',img:'murcielago',alt:'Un murciélago con gorra de cartero y una bolsa enorme vuela en una cueva dibujada con líneas de luz',y:'50%',g:'66%',niv:['ronda','mojado','luna','pico','urgente','noche']},
  /* va al final y a todo lo ancho: es el premio de conocer a los demás */
- {id:'popurri',ancho:1,cx:3,pre:'popurri',n:'Popurrí',f:'900 clamp(30px,5vw,56px) "Sansita Swashed",Georgia,serif',d:'Cinco juegos en una sola canción de techno. Se van turnando y al final entran todos juntos.',c:'#1d0f3f',t:'#ff8fc9',img:'popurri',alt:'Cinco escenas de noche con luces de neón: la ratona panadera, la tlacuacha, la zorrita, los pingüinos y la gata que brinca la cuerda',y:'40%',g:'36%',niv:['techno']}];
+ {id:'popurri',doble:1,cx:3,pre:'popurri',n:'REMIX',f:'400 clamp(23px,3.1vw,34px) Bungee,"Arial Black",sans-serif',d:'Cinco juegos en una sola canción de techno. Se van turnando y al final entran todos juntos.',c:'#1d0f3f',t:'#ff8fc9',img:'popurri',alt:'Cinco escenas de noche con luces de neón: una cabrita que le pega a un cencerro, un murciélago cartero, una zorrita que lee, los pingüinos y la gata que brinca la cuerda',y:'40%',g:'36%',niv:['techno']}];
 const $=i=>document.getElementById(i), lee=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, pon=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 let marco=null,abierto=null,antes={};
 function pinta(){
-  $('juegos').innerHTML=J.map(j=>{const b=lee(j.pre+'.best',{}),ya=j.niv.map(q=>b[q]||b[q+'-dark']),k=ya.filter(Boolean).length;
-    return `<button data-id="${j.id}"${j.ancho?' class="ancho"':''} style="--c:${j.c};--t:${j.t};--y:${j.y};--g:${j.g||j.y}"><div><span class="cx" aria-label="Complejidad: ${NOTAS[j.cx-1]}">${[1,2,3,4].map(q=>`<svg viewBox="0 0 12 16" aria-hidden="true"${q>j.cx?' class="no"':''}><path d="M4.6 1.2h1.9c.3 2.2 1.6 3 3.2 4.3 1.5 1.3 1.7 3.3.7 5-.1-2-1.4-3.200-3.900-3.700V12.600a3.100 2.600 0 1 1-1.900-2.300z"/></svg>`).join('')}<b>${NOTAS[j.cx-1]}</b></span><h2 style='font:${j.f};line-height:1.05'>${j.n}</h2><p>${j.d}</p><ol aria-label="${k} de ${j.niv.length} niveles con récord">${ya.map(q=>`<li${q?' class="si"':''}></li>`).join('')}<small>${k?`${k} de ${j.niv.length}`:'Sin jugar'}</small></ol></div><picture><img src="portadas/${j.img}.jpg" alt="${j.alt}"></picture></button>`}).join('');
+  $('juegos').innerHTML=J.map(j=>{const b=Object(lee(j.pre+'.best',{})),oye=q=>grado(b[q+'-dark']),gana=q=>Math.max(grado(b[q]),oye(q)),
+      /* el último de cada juego es sin fin (menos en REMIX) y no lleva letra */
+      con=j.id==='popurri'?j.niv:j.niv.slice(0,-1),ya=j.niv.map(q=>con.includes(q)?gana(q):b[q]||b[q+'-dark']?'si':0),k=ya.filter(Boolean).length,jugado=j.niv.some(q=>b[q]||b[q+'-dark']),
+      n=Math.min(...con.map(gana)),c=Math.min(...con.map(oye));
+    return `<button data-id="${j.id}"${j.ancho?' class="ancho"':j.doble?' class="doble"':''} style="--c:${j.c};--t:${j.t};--y:${j.y};--g:${j.g||j.y}"><div class="txt"><span class="cx" aria-label="Complejidad: ${NOTAS[j.cx-1]}">${[1,2,3].map(q=>`<svg viewBox="0 0 12 16" aria-hidden="true"${q>j.cx?' class="no"':''}><path d="M4.6 1.2h1.9c.3 2.2 1.6 3 3.2 4.3 1.5 1.3 1.7 3.3.7 5-.1-2-1.4-3.200-3.900-3.700V12.600a3.100 2.600 0 1 1-1.900-2.300z"/></svg>`).join('')}<b>${NOTAS[j.cx-1]}</b></span><h2 style='font:${j.f};line-height:1.05'>${j.n}</h2><p>${j.d}</p><ol aria-label="${k} de ${j.niv.length} niveles superados">${ya.map(q=>`<li${q?` class="${q==='si'?q:'m'+q}"`:''}></li>`).join('')}<small>${jugado?`${k} de ${j.niv.length}`:'Sin jugar'}</small></ol></div>${n?`<div class="meds">${c?medalla(c,1):''}${medalla(n)}</div>`:''}<picture><img src="portadas/${j.img}.jpg" alt="${j.alt}"></picture></button>`}).join('');
 }
 /* un solo ajuste de volumen y sincronía para todos: al salir de un juego, lo que cambió se copia a los demás */
 const AJ=['vol','lag'];
@@ -96,6 +132,7 @@ if(location.protocol==='file:')document.getElementById('nota').textContent='Abri
 addEventListener('storage',e=>{const j=J.find(q=>q.id===abierto),k=j&&AJ.find(k=>e.key===j.pre+'.'+k),v=k&&lee(e.key,null);if(k&&v!==null)for(const o of J)if(o!==j)pon(o.pre+'.'+k,v)});
 addEventListener('hashchange',ruta);
 addEventListener('message',e=>{if(marco&&e.source===marco.contentWindow&&e.data==='hub:volver')ve('')});
+document.head.insertAdjacentHTML('beforeend',`<style>${MEDCSS}</style>`);
 pinta();ruta();
 }
 </script>
