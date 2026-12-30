@@ -131,7 +131,7 @@ function cuadro(g,k,c,V,o){
   if(!HOJA[k]){const C=document.createElement('canvas');(HOJA[k]=C.getContext('2d',{alpha:false})).hoja=C}
   const H_=HOJA[k],C=H_.hoja,cwx=Math.ceil(w*fino),chx=Math.ceil(h2*fino);
   if(c.nueva||!H_.lista){const tw=Math.ceil(V.W*tope),th=Math.ceil(V.H*tope);if(C.width!==tw||C.height!==th){C.width=tw;C.height=th}
-    H_.setTransform(1,0,0,1,0,0);H_.save();H_.beginPath();H_.rect(0,0,cwx,chx);H_.clip();H_.fillStyle=INK;H_.fillRect(0,0,cwx,chx);H_.scale(fino,fino);H_.translate(-x0,-y0);pinta(H_);H_.restore();H_.lista=[x0,y0,cwx,chx,w,h2]}
+    H_.setTransform(1,0,0,1,0,0);H_.save();H_.beginPath();H_.rect(0,0,cwx,chx);H_.clip();H_.fillStyle=c.fondo||INK;H_.fillRect(0,0,cwx,chx);H_.scale(fino,fino);H_.translate(-x0,-y0);pinta(H_);H_.restore();H_.lista=[x0,y0,cwx,chx,w,h2]}
   let [a,b,sw,sh,dw,dh]=H_.lista;if(c.estira){a=x0;b=y0;dw=w;dh=h2}if(c.fila){g.save();corte();g.drawImage(C,0,0,sw,sh,a,b,dw,dh);g.restore();return}
   /* solo las orillas inclinadas necesitan recorte; lo de en medio se pega derecho */
   const [p0,p1,p2,p3]=c.p,i0=Math.max(a,Math.ceil(Math.max(p0[0],p3[0]))),i1=Math.min(a+dw,Math.floor(Math.min(p1[0],p2[0]))),pega=(x,X)=>{if(X-x>.5)g.drawImage(C,(x-a)*sw/dw,0,(X-x)*sw/dw,sh,x,b,X-x,dh)};
@@ -262,6 +262,8 @@ function elevador(notas){const {SIL,QUIEN}=J.piso._,O=[],ev=[];
     const nm=`o${q.c}${PLAN.bpm[q.x/4|0]}${PLAN.tramos.findLast(s=>s[1]*4<=q.x)[3]}`;ev.push({t:F.t-.3,justo:1,f:z=>con('piso',()=>Core.silaba(z+.3,nm,0,VOZ))})});
   return {notes:[],ev,O,secs:[],bpm:PLAN.bpm,T:BAR.slice(0,-1),L:{gente:['fla','mor','lor'],ciego:true}}}
 const VOZ=.66;
+/* en el final suenan juntas la orden, la señal del piso y tu toque: lo tuyo va más quedito */
+const QUEDITO={salud2:.6,valle2:.68,contragotas:.68,bat:.62,panza:.88};
 function build(){
   const r={sub:{},notes:[],ev:[],len:T(PLAN.fin)+2.2,tail:.9};
   for(const k of ORDEN){const s=r.sub[k]=con(k,ARMA[k]);s.L=NIV[k];for(const n of s.notes){n.gk=k;n.group=NOM[k];r.notes.push(n)}for(const e of s.ev)r.ev.push({t:e.t,justo:e.justo,f:z=>con(k,()=>e.f(z))})}
@@ -279,40 +281,39 @@ const manda=x=>calm?+(x>=MANDA.x-.5):suave((x-MANDA.x+1.2)/1.6), lejos=x=>calm?+
 const F_=RX.FOCO,FI=RX.FILA,TO=RX.TOPE;
 Object.assign(F_,{salud2:[0,-150,468,250,468,372],valle2:[0,-128,470,260,470,408],bat:[-40,-200,415,300,415,400],panza:[-12,-120,400,270,405,424],contragotas:[0,-196,420,330,540,455]});
 /* qué tanto de cada cuarto se ve: de cerca y con el edificio completo */
-const CERCA={salud2:[0,-134,440,250],valle2:[0,-98,460,296],bat:[-20,-198,420,392],panza:[-10,-132,430,304],contragotas:[0,-222,470,462]}, LEJOS={salud2:[0,-140,400,222],valle2:[0,-100,430,236],bat:[-20,-200,400,262],panza:[-10,-96,400,200],contragotas:[0,-176,420,296]};
+const CERCA={salud2:[0,-170,440,306],valle2:[0,-112,460,330],bat:[-20,-198,420,392],panza:[-10,-132,430,304],contragotas:[0,-222,470,462]}, LEJOS={salud2:[0,-140,400,222],valle2:[0,-114,430,272],bat:[-20,-200,400,262],panza:[-10,-96,400,200],contragotas:[0,-196,420,350]};
 Object.assign(F_,{piso:[0,-150,360,300,434,452]});Object.assign(FI,{piso:[-8,-160,372,312]});Object.assign(TO,{piso:1.5,salud2:1.5,valle2:1.5,bat:1.55,panza:1.7,contragotas:1.5});
 const luz=[0,0,0,0,0], foco=x=>{/* en el final se abre el piso que se pidió, y se cierra al terminar de contestar */const r=[0,0,0,0,0];for(const q of OR)if(q.x-.35<=x&&x<q.fin+(q.gran?.8:.45)||q===OR[0]&&x<q.x)r[q.p]=1;return r};
 const TOCA={salud2:PLAN.sa.map(([x,w])=>x+(w==='E'?4:2)),valle2:PLAN.va.flatMap(([x,k,m,c])=>[...({p:[x+2],g:[x+4],r:[x+1]}[k]||[]),...(c?[c[0]+1]:[])]),bat:PLAN.mu.flatMap(([x,k])=>[x+2,x+2+2*{C:.5,N:1,L:2}[k]]),panza:PLAN.pz.flatMap(([x,w,n,p])=>w==='E'?[x,x+.5,x+1]:Array.from({length:n},(_,k)=>x+k*p)),contragotas:PLAN.go.flatMap(([b,L])=>L.map(x=>b*4+x))};
-let ahora=0, Vh=null, cu=0;const fx=[];
+let ahora=0, Vh=null, cu=0;const modo=[], atraso=[0,0,0,0,0];const fx=[];
 const VS={}, vista=(k,V)=>{const q=VS[k]??={},H=V.H;return Object.assign(q,{W:V.W,H,top:64,floor:H*(J[k].floor||.86),goalTop:64,goalFloor:H*(J[k].floor||.86),dark:V.dark,calm})};
 const apagado=(k,x)=>x>=APAGA[k]?1:0, sinluz=x=>x>=NOCHE.x&&x<NOCHE.x+NOCHE.n*4;
 function edificio(g,V,o,r,x){
   const {W,H}=V,pie=W<H*1.05,t=r?r.now:0,z=r?lejos(x):V.cerca?0:1,p=r?piso(x):V.cerca?paseo(o.sec):0,ap=r&&sinluz(x),los=Math.max(9,Math.min(18,H*.02)),mu=Math.max(8,Math.min(16,W*.012)),q=r?manda(x):0,tiro=mz(Math.max(38,Math.min(60,W*.07)),W*(pie?.34:.23),q);
   CASA.x=r?x:o.sec*2;CASA.luz=ap?0:1;g.fillStyle='#221d55';g.fillRect(0,0,W,H);
   /* de lejos: cada piso a su altura; el que está en lo suyo se abre y los demás se aprietan */
-  const ab=r?H-Math.max(16,H*.04):V.floor||H,arr=r?Math.max(H*.1,58):Math.min((V.top||0)+6,ab-250),on=!r?[1,1,1,1,1]:x>=MANDA.x-1.2&&x<PLAN.golpe+.8?foco(x):x>=PLAN.golpe+3?ORDEN.map(k=>k==='salud2'?1:0):[1,1,1,1,1];let mueve=z>0&&z<1;
-  for(let i=0;i<N_;i++){const a=luz[i],b=calm?on[i]:a+(on[i]-a)*Math.min(1,o.dt*7);if(Math.abs(a-b)>.004)mueve=true;luz[i]=Math.abs(on[i]-b)<.004?on[i]:b}
+  const ab=r?H-Math.max(16,H*.04):V.floor||H,arr=r?Math.max(H*.1,58):Math.min((V.top||0)+6,ab-250),on=!r?[1,1,1,1,1]:x>=MANDA.x-1.2&&x<PLAN.golpe+.8?foco(x):x>=PLAN.golpe+3?ORDEN.map(k=>k==='salud2'?1:0):[1,1,1,1,1];
+  for(let i=0;i<N_;i++){const a=luz[i],b=calm?on[i]:a+(on[i]-a)*Math.min(1,o.dt*7);luz[i]=Math.abs(on[i]-b)<.004?on[i]:b}
   const pe=luz.map(v=>1+(calm?.6:r&&x>=MANDA.x-1.2&&x<TODOS.x?3.6:2.6)*v),su=pe.reduce((a,b)=>a+b),al=ab-arr-los*(N_+.5),bw=mz(Math.min(W*(pie?.94:.86),r?H*1.2:W*.86),Math.min(W*.97,H*1.6),q),bx0=(W-bw)/2,hl=pe.map(v=>Math.max(4,al*v/su)),yl=[];let ac=ab-los;for(let i=0;i<N_;i++){yl.push(ac-hl[i]);ac-=hl[i]+los}
   /* de cerca: un piso ocupa casi toda la pantalla y se asoman el de arriba y el de abajo */
   const hf=pie?Math.min(H*.58,W*1.32):(H*(V.cerca?.86:.76)),yc=(pie?H*.5:V.cerca?H*.5:H*.535)-hf/2,yf=i=>yc-(i-p)*(hf+los),L=[];
   for(let i=0;i<N_;i++){const k=ORDEN[i],c={k,i,z:0,fila:1,hoja:1,x:mz(tiro+mu,bx0+tiro+mu,z),y:mz(yf(i),yl[i],z),w:mz(W-tiro-mu*2,bw-tiro-mu*2,z),h:mz(hf,hl[i],z)};L.push(c)}
   const x0=L[0].x-tiro-mu,x1=L[0].x+L[0].w+mu,techo=L[4].y+L[4].h,suelo=L[0].y+L[0].h+los;
   if(suelo<H){f(g,'#1a1535',()=>g.rect(0,suelo-2,W,H));l(g,INK,5,()=>{g.moveTo(0,suelo);g.lineTo(W,suelo)})}
-  if(z>0){/* la calle, y la banqueta */g.save();g.translate(W/2,Math.min(H+40,suelo));const e=Math.max(.8,H/700);g.scale(e,e);CASA.ciudad(g,W/2/e+20,0,1.5);g.restore();f(g,'#2a2350',()=>g.rect(0,suelo-2,W,H));l(g,INK,5,()=>{g.moveTo(0,suelo);g.lineTo(W,suelo)})}
+  if(z>0){/* la calle, y la banqueta */g.save();g.translate(W/2,Math.min(H+40,suelo));const e=Math.max(.8,H/700);g.scale(e,e);{const n=g.canvas.width/W,a=Math.max(L[4].y+L[4].h,0)>H*.75?W:x0+4;CASA.fondo(g,W/2/e+20,a*n,a===W?W*n:(x1-4)*n)}g.restore();f(g,'#2a2350',()=>g.rect(0,suelo-2,W,H));l(g,INK,5,()=>{g.moveTo(0,suelo);g.lineTo(W,suelo)})}
   for(const k of ORDEN)FI[k]=CERCA[k].map((v,i)=>mz(v,LEJOS[k][i],z));
-  CASA.z=z;{const [,,aw,ah]=FI.panza,c=L[4];CASA.techo=((x1-x0)/2+(pie?q*tiro:0))/Math.max(.3,Math.min(mz(W,W-c.x,pie?q:0)/aw,c.h/ah))+4}
-  RX.ajusta(g,V,3);cu++;
+  CASA.z=z;/* en el final Bombo se recorre a donde no lo tape el elevador; el pretil se queda en su lugar */const lado=pie?0:q*((L[4].x+x1)/2-W/2);{const [,,aw,ah]=FI.panza,c=L[4];CASA.corre=-lado/Math.max(.3,Math.min(W/aw,c.h/ah));CASA.techo=((x1-x0)/2+(pie?q*tiro:0))/Math.max(.3,Math.min(mz(W,W-c.x,pie?q:0)/aw,c.h/ah))+4}
+  RX.ajusta(g,V,3);cu++;if(r)r.sub.salud2.van=q>.5?'VE':'VEC';
   /* muros de ladrillo por fuera, losas entre pisos y el cubo del elevador */
   const yb=Math.min(H+30,suelo),ya=techo;t_(g,'#8f3f4f',5,()=>g.rect(x0,ya,x1-x0,yb-ya+4));f(g,'#a5505a',()=>{const n=11;for(let y=Math.floor(Math.max(ya,-20)/n)*n,j=0;y<yb&&y<H;y+=n,j++)for(const X of[x0+2,x1-mu+2])if(CASA.ran(Math.round((y-L[0].y)/n),X>W/2?1:2)>.4)g.rect(X,Math.max(y,ya+2),mu-5,n-3)});
   t_(g,'#1d1740',4,()=>g.rect(x0+mu,ya+2,tiro-2,yb-ya-los));
   for(const c of L){
     const az=c.i===4;if(c.y>H+4||c.y+c.h<-4)continue;const c4=az?[[0,-10],[W,-10],[W,c.y+c.h],[0,c.y+c.h]]:[[c.x,c.y],[c.x+c.w,c.y],[c.x+c.w,c.y+c.h],[c.x,c.y+c.h]];
     if(az&&z<1&&c.y+c.h<4)continue;
-    /* un piso que apenas se asoma se vuelve a dibujar un cuadro sí y uno no */
-    const asoma=z<.02&&Math.abs(c.i-p)>.6;Object.assign(c,{p:c4,cx:az?mz(W/2,(c.x+W)/2,pie?q:0):c.x+c.w/2,w:az?mz(W,W-c.x,pie?q:0):c.w,cy:c.y+c.h/2,nueva:mueve||z>0&&z<1||(asoma?(c.i+cu)%2===0:z<.02||(c.i+cu)%2===0||luz[c.i]>.5)});if(z<.02&&p!==Math.round(p))c.nueva=1;
-    /* en el final, los pisos cerrados se vuelven a dibujar un cuadro de cada tres; entre tanto solo se acomodan */
-    if(q>=1&&!az&&!on[c.i]&&luz[c.i]<.35){c.estira=1;c.nueva=(c.i+cu)%3===0}
-    const sub=r?r.sub[c.k]:null,du=az&&r&&apagado(c.k,x);CASA.luz=ap||du?0:1;CASA.zz=r&&apagado(c.k,x);RX.cuadro(g,c.k,c,V,{...o,run:sub});CASA.zz=0;
+    /* lo que se está jugando se dibuja directo. Los que apenas se asoman, o están cerrados en el final, se guardan en su hoja y se renuevan de vez en cuando; entre tanto solo se acomodan */
+    const asoma=z<.02&&p===Math.round(p)&&c.i!==p,cerrado=q>=1&&!on[c.i]&&luz[c.i]<.35,hoja=cerrado||!az&&asoma,nueva=!hoja||modo[c.i]!==(cerrado?2:1)||(c.i+cu)%4===0;
+    modo[c.i]=hoja?cerrado?2:1:0;Object.assign(c,{p:c4,cx:az?mz(W/2,(c.x+W)/2,pie?q:0)+lado:c.x+c.w/2,w:az?mz(W,W-c.x,pie?q:0):c.w,cy:c.y+c.h/2,hoja,nueva,estira:cerrado,fondo:az?'#221d55':0});atraso[c.i]+=o.dt;const dt=atraso[c.i];if(nueva)atraso[c.i]=0;
+    const sub=r?r.sub[c.k]:null,du=az&&r&&apagado(c.k,x);CASA.luz=ap||du?0:1;CASA.zz=r&&apagado(c.k,x);{const [,b,w,h]=FI[c.k],a=c.h/Math.min(c.w/w,c.h/h)/2;CASA.y0=b-a-3;CASA.y1=b+a+3}RX.cuadro(g,c.k,c,V,{...o,dt,run:sub});CASA.zz=0;
     CASA.luz=ap?0:1;const ne=ap&&c.k!=='bat'?.94:r&&apagado(c.k,x)?.74:0;if(ne){if(!du)f(g,`rgba(12,8,30,${ne})`,()=>{const q=c4;g.moveTo(...q[0]);q.slice(1).forEach(a=>g.lineTo(...a))});
       g.save();g.translate(c.cx,c.cy);const e=Math.min(c.h,c.w)/200;g.scale(e,e);if(ap)for(const [a,b,s] of[[-70,10,0],[34,-16,1],[96,26,2]]){if(fr(o.sec*.3+s*.37)<.06)continue;for(const d of[-1,1])CASA.E(g,'#fff',a+d*9,b,6,7.4)}else if(!calm)for(let i=0;i<3;i++){const u=fr(o.sec*.5+i/3+c.i*.21);g.globalAlpha=Math.sin(u*Math.PI);g.font=`400 ${18+u*22}px "Titan One","Trebuchet MS",sans-serif`;g.fillStyle=CASA.CRE;g.fillText('z',-20+u*56,30-u*74)}g.restore()}
     if(!az)l(g,INK,4,()=>g.rect(c.x,c.y,c.w,c.h));
@@ -332,7 +333,7 @@ function edificio(g,V,o,r,x){
     const e=Math.min(mz(Math.min(60,W*.07)*.5,W*(pie?.042:.024)*1.6,q),c.h*(q>0?.6:.34)),ly=mz(c.y+c.h/2,az?c.y+c.h-e*.62-7:c.y+e*.62+7,q),lx=mz(x0+mu+tiro/2-1,c.x+e*.62+9,q);if(!az||q>0){t_(g,on[c.i]&&!ap&&!(r&&apagado(c.k,x))?CASA.ORO:'#8b83b8',3.4,()=>g.arc(lx,ly,e*.62,0,7));g.fillStyle=INK;g.font=`400 ${e*.78}px "Titan One","Trebuchet MS",sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(LET[c.i],lx,ly+1)}}
   if(r)r.caja=[X+an,wy+k/2];
   t_(g,ap?'#3a3464':CASA.ORO,4,()=>g.roundRect(X,wy,an,k,5));
-  if(q>.02){const m=4,c={k:'piso',z:0,fila:1,hoja:1,nueva:1,x:X+m,y:wy+m,w:an-m*2,h:k-m*2};Object.assign(c,{p:[[c.x,c.y],[c.x+c.w,c.y],[c.x+c.w,c.y+c.h],[c.x,c.y+c.h]],cx:c.x+c.w/2,cy:c.y+c.h/2});CASA.zz=x>=PLAN.golpe+1.5?1:0;RX.cuadro(g,'piso',c,V,{...o,run:r.sub.piso});CASA.zz=0;
+  if(q>.02){const m=4,c={k:'piso',z:0,fila:1,hoja:1,estira:1,nueva:q<1||cu%2===0,x:X+m,y:wy+m,w:an-m*2,h:k-m*2};Object.assign(c,{p:[[c.x,c.y],[c.x+c.w,c.y],[c.x+c.w,c.y+c.h],[c.x,c.y+c.h]],cx:c.x+c.w/2,cy:c.y+c.h/2});CASA.zz=x>=PLAN.golpe+1.5?1:0;RX.cuadro(g,'piso',c,V,{...o,run:r.sub.piso});CASA.zz=0;
     if(x>=PLAN.golpe+1.5)f(g,'rgba(12,8,30,.72)',()=>g.rect(c.x,c.y,c.w,c.h));l(g,INK,3.4,()=>g.rect(c.x,c.y,c.w,c.h));const Og=OR.findLast(q=>q.x-.05<=x);if(Og&&Core.set.guide&&x<Og.fin+(Og.gran?.8:.6))globo(g,V,Og,r.now,cx_,wy,k,tiro,pie)}
   else{f(g,ap?'#141030':'#3d2a5c',()=>g.rect(X+5,wy+5,an-10,k-10));g.save();g.beginPath();g.rect(X+4,wy+4,an-8,k-8);g.clip();CASA.botones(g,X+an/2,wy+k-6,Math.min((an-6)/42,(k-8)/62),CASA.p);g.restore()}
 }
@@ -380,7 +381,7 @@ const G={
   text:{ranks:['Ahora sí, a dormir','Durmieron casi todos','Hay vecinos con ojeras','Ya llamaron al casero','Se quejó hasta la otra cuadra'],help:'Todas las señales son las de cada juego. La del piso que sigue suena encima de los últimos toques del que va.'},
   reset(r){ahora=0;luz.fill(0);fx.length=0;CASA.luz=1;CASA.zz=0;for(const k of [...ORDEN,'piso'])con(k,()=>J[k].reset(r?.sub?.[k]||null))},
   onTap(q){const k=quien();con(k,()=>J[k].onTap?.(q))},
-  onHit(a,q,why){const n=a[0];con(n.gk,()=>J[n.gk].onHit(a,q,why));
+  onHit(a,q,why){const n=a[0];{const f=()=>J[n.gk].onHit(a,q,why),v=n.t>=MANDA.t?QUEDITO[n.gk]:1;con(n.gk,()=>v<1?Core.bajito(v,f):f())}
     /* Tomasa aprieta el botón cuando tú contestas bien su orden */if(n.orden){const {st,now}=J.piso._;st.tap=now();st.mood=1;st.until=now()+330}
     if(Vh&&Math.abs(n.t-T(PLAN.golpe))<.02)fiesta(Vh)},
   onMiss(n,why){con(n.gk,()=>J[n.gk].onMiss(n,why))},

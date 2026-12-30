@@ -137,7 +137,7 @@ function play(L){
   });
 }
 function pump(){
-  const r=mode==='cal'?cal:mode==='play'?run:null; if(!r)return; if(r.mas)crece(r); const till=ac.currentTime+.16;
+  const r=mode==='cal'?cal:mode==='play'?run:null; if(!r)return; if(r.mas)crece(r); const till=ac.currentTime+(fino.m>.0225?.3:.16); /* si el navegador va lento, los sonidos se encargan con más anticipación */
   while(r.ei<r.ev.length&&r.start+r.ev[r.ei].t<till){const e=r.ev[r.ei++]; e.f(e.justo?r.start+e.t:Math.max(ac.currentTime,r.start+e.t))}
 }
 /* una muestra del banco de instrumentos, afinada a la nota m */
@@ -398,7 +398,16 @@ function measure(){
   }else{V.goalTop=64;V.goalFloor=V.H*(G.floor||.86)}
   if(!V.top||calm){V.top=V.goalTop;V.floor=V.goalFloor}
 }
-function size(){const c=$('c'),d=Math.min(2,devicePixelRatio||1);V.W=innerWidth;V.H=innerHeight;c.width=V.W*d;c.height=V.H*d;c.getContext('2d').setTransform(d,0,0,d,0,0);measure();V.top=V.goalTop;V.floor=V.goalFloor}
+/* si el navegador se atrasa a media canción, el lienzo baja de puntos un escalón (nunca los letreros). Si con eso no mejora, la culpa no era de los puntos: se regresa y no vuelve a intentar en un rato */
+const fino={k:1,m:0,s:0,n:0,antes:0,hasta:0};
+function lienzo(){const c=$('c'),d=Math.min(2,devicePixelRatio||1)*fino.k;c.width=Math.round(V.W*d);c.height=Math.round(V.H*d);c.getContext('2d').setTransform(c.width/V.W,0,0,c.height/V.H,0,0)}
+function afina(dt){
+  if(mode!=='play'||performance.now()<fino.hasta||dt>.4){fino.s=fino.n=0;return} fino.s+=dt;fino.n++; if(fino.s<1.2)return;
+  const m=fino.m=fino.s/fino.n; fino.s=fino.n=0; if(fino.espera){fino.espera=0;return}
+  if(fino.antes&&m>fino.antes*.93){fino.k/=.8;fino.antes=0;fino.hasta=performance.now()+20000;lienzo();return}
+  if(m>.0225&&Math.min(2,devicePixelRatio||1)*fino.k*.8>=.7){fino.antes=m;fino.k*=.8;fino.espera=1;lienzo()}else fino.antes=0;
+}
+function size(){V.W=innerWidth;V.H=innerHeight;lienzo();measure();V.top=V.goalTop;V.floor=V.goalFloor}
 function show(){
   const m=mode; $('menu').hidden=$('top').hidden=!['menu','set','cal','learn','cast','extra'].includes(m); $('hud').hidden=!['play','pause'].includes(m);
   for(const [i,q] of [['pausep','pause'],['donep','done'],['learnp','learn'],['castp','cast'],['extrap','extra']])if($(i))$(i).hidden=m!==q; $('setp').hidden=m!=='set'&&m!=='cal'; $('pause').textContent=run?.L.lesson?'Salir':'Pausa'; const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); if(sf&&m==='play')avisa(run.now??0);else{$('aviso').hidden=true;$('aviso').textContent=''} $('quit1').textContent=sf?'Terminar y guardar':G.text.quit;
@@ -407,7 +416,7 @@ function show(){
 }
 let last=performance.now(),castT=0;
 function frame(p){
-  requestAnimationFrame(frame); const dt=Math.min(.05,(p-last)/1000); last=p; const sec=performance.now()/1000;
+  requestAnimationFrame(frame); afina((p-last)/1000); const dt=Math.min(.05,(p-last)/1000); last=p; const sec=performance.now()/1000;
   if(mode==='cal'&&heard()-cal.start>14*.6+.2)calEnd();
   if(mode==='play'){const a=ac.currentTime;if(a!==relA){relA=a;relP=p}else if(p-relP>1500)pause(1)}
   if(mode==='play'){run.now=heard()-run.start;step(run.now)}

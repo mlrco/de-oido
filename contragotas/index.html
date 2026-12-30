@@ -973,9 +973,12 @@ function frame(p){
   ease('dark',(run?mode!=='done'&&(run.pitch||bar.dark||nextDark):set.dark)?1:0,6); const pit=!!run?.pitch;
   // lean toward the next drip
   const nx=r.notes.find(n=>!n.s&&n.t>now-.05), want=nx?nx.side:0;
-  sp.vl+=((want-sp.lean)*520-sp.vl*30)*dt;sp.lean+=sp.vl*dt;
-  sp.vp+=(-sp.pop*420-sp.vp*22)*dt;sp.pop+=sp.vp*dt;
-  sp.vh+=(-sp.hop*300-sp.vh*13)*dt;sp.hop+=sp.vh*dt;
+  // the springs run in small steps: at low frame rates a single big step makes them blow up
+  for(let n=Math.max(1,Math.ceil(dt/.01)),h=dt/n;n--;){
+    sp.vl+=((want-sp.lean)*520-sp.vl*30)*h;sp.lean+=sp.vl*h;
+    sp.vp+=(-sp.pop*420-sp.vp*22)*h;sp.pop+=sp.vp*h;
+    sp.vh+=(-sp.hop*300-sp.vh*13)*h;sp.hop+=sp.vh*h;
+  }
   for(const k of['wall','stripe','roof','sky','low'])pal[k]=pal[k]?mix(pal[k],look[k],calm?1:.12):look[k];
   const e=calm?1:Math.min(1,dt*7);top_+=(goalTop-top_)*e;floor+=(goalFloor-floor)*e;
   cx=W/2;s=Math.max(.3,Math.min(1.5,W/540,(floor-top_)/455));

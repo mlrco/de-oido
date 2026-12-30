@@ -59,6 +59,8 @@ function newBus(){ calla(); if(bus)bus.disconnect(); bus=ac.createGain(); bus.co
 const juegos={}, buses={}, salas={}, SFX={contragotas:1.15,panza:1.2,bat:1.19,salud2:1.7,valle2:1.1,piso:1.4,valle:0.966,murcielago:1.193,cuerda:0.8,salud:1.126,ola:0.697}; let quien=null;
 function con(k,fn){ const a=[bus,room,quien], s=run?.sub?.[k]; if(s&&s!==run){s.start=run.start;s.now=run.now;s.life=run.life;s.combo=run.combo}
   if(bus&&buses[k]){bus=buses[k];room=salas[k]} quien=k; try{return fn()}finally{[bus,room,quien]=a} }
+const bajos=new WeakMap();
+function bajito(v,fn){if(!bus)return fn();const a=[bus,room];let q=bajos.get(bus);if(!q){const b=ac.createGain(),c=ac.createGain();b.connect(bus);c.connect(room);bajos.set(bus,q=[b,c])}for(const x of q)x.gain.value=v;[bus,room]=q;try{return fn()}finally{[bus,room]=a}}
 /* v: un número para todos, o cuánto le toca a cada juego */
 const mezcla=(v,t)=>{for(const k in buses){const w=typeof v==='number'?v:v[k];if(w!==undefined)for(const q of[buses[k],salas[k]])q.gain.setTargetAtTime(SFX[k]*w,t,.02)}};
 /* lo que se oye en este instante, en segundos del reloj de audio */
@@ -145,7 +147,7 @@ function play(L){
   });
 }
 function pump(){
-  const r=mode==='cal'?cal:mode==='play'?run:null; if(!r)return; if(r.mas)crece(r); const till=ac.currentTime+.16;
+  const r=mode==='cal'?cal:mode==='play'?run:null; if(!r)return; if(r.mas)crece(r); const till=ac.currentTime+(fino.m>.0225?.3:.16); /* si el navegador va lento, los sonidos se encargan con más anticipación */
   while(r.ei<r.ev.length&&r.start+r.ev[r.ei].t<till){const e=r.ev[r.ei++]; e.f(e.justo?r.start+e.t:Math.max(ac.currentTime,r.start+e.t))}
 }
 /* una muestra del banco de instrumentos, afinada a la nota m */
@@ -406,7 +408,16 @@ function measure(){
   }else{V.goalTop=64;V.goalFloor=V.H*(G.floor||.86)}
   if(!V.top||calm){V.top=V.goalTop;V.floor=V.goalFloor}
 }
-function size(){const c=$('c'),d=Math.min(2,devicePixelRatio||1);V.W=innerWidth;V.H=innerHeight;c.width=V.W*d;c.height=V.H*d;c.getContext('2d').setTransform(d,0,0,d,0,0);measure();V.top=V.goalTop;V.floor=V.goalFloor}
+/* si el navegador se atrasa a media canción, el lienzo baja de puntos un escalón (nunca los letreros). Si con eso no mejora, la culpa no era de los puntos: se regresa y no vuelve a intentar en un rato */
+const fino={k:1,m:0,s:0,n:0,antes:0,hasta:0};
+function lienzo(){const c=$('c'),d=Math.min(2,devicePixelRatio||1)*fino.k;c.width=Math.round(V.W*d);c.height=Math.round(V.H*d);c.getContext('2d').setTransform(c.width/V.W,0,0,c.height/V.H,0,0)}
+function afina(dt){
+  if(mode!=='play'||performance.now()<fino.hasta||dt>.4){fino.s=fino.n=0;return} fino.s+=dt;fino.n++; if(fino.s<1.2)return;
+  const m=fino.m=fino.s/fino.n; fino.s=fino.n=0; if(fino.espera){fino.espera=0;return}
+  if(fino.antes&&m>fino.antes*.93){fino.k/=.8;fino.antes=0;fino.hasta=performance.now()+20000;lienzo();return}
+  if(m>.0225&&Math.min(2,devicePixelRatio||1)*fino.k*.8>=.7){fino.antes=m;fino.k*=.8;fino.espera=1;lienzo()}else fino.antes=0;
+}
+function size(){V.W=innerWidth;V.H=innerHeight;lienzo();measure();V.top=V.goalTop;V.floor=V.goalFloor}
 function show(){
   const m=mode; $('menu').hidden=$('top').hidden=!['menu','set','cal','learn','cast','extra'].includes(m); $('hud').hidden=!['play','pause'].includes(m);
   for(const [i,q] of [['pausep','pause'],['donep','done'],['learnp','learn'],['castp','cast'],['extrap','extra']])if($(i))$(i).hidden=m!==q; $('setp').hidden=m!=='set'&&m!=='cal'; $('pause').textContent=run?.L.lesson?'Salir':'Pausa'; const sf=!!run?.mas; $('rayo').toggleAttribute('hidden',!sf); $('bar').classList.toggle('vida',sf); if(!sf)$('bar').classList.remove('poca'); if(sf&&m==='play')avisa(run.now??0);else{$('aviso').hidden=true;$('aviso').textContent=''} $('quit1').textContent=sf?'Terminar y guardar':G.text.quit;
@@ -415,7 +426,7 @@ function show(){
 }
 let last=performance.now(),castT=0;
 function frame(p){
-  requestAnimationFrame(frame); const dt=Math.min(.05,(p-last)/1000); last=p; const sec=performance.now()/1000;
+  requestAnimationFrame(frame); afina((p-last)/1000); const dt=Math.min(.05,(p-last)/1000); last=p; const sec=performance.now()/1000;
   if(mode==='cal'&&heard()-cal.start>14*.6+.2)calEnd();
   if(mode==='play'){const a=ac.currentTime;if(a!==relA){relA=a;relP=p}else if(p-relP>1500)pause(1)}
   if(mode==='play'){run.now=heard()-run.start;step(run.now)}
@@ -478,6 +489,6 @@ ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dial
 function band(ev,bars,b,root,tri){for(let i=0;i<bars;i++)for(let x=0;x<4;x++){const t=(i*4+x)*b;ev.push({t,f:x%2?kit.snare:kit.kick});for(const q of tri?[0,1/3,2/3]:[0,.5])ev.push({t:t+q*b,f:z=>kit.hat(z,q?.035:.06)});if(x%2===0)ev.push({t,f:z=>kit.bass(z,root+(x?7:0),b*.9)})}}
 /* toca un sonido ya hecho, con algo de sala */
 function suena(b,t,v,sala){const n=ac.createBufferSource(),a=ac.createGain();n.buffer=b;a.gain.value=v;n.connect(a).connect(bus);if(sala){const w=ac.createGain();w.gain.value=sala;a.connect(w).connect(room)}n.start(t)}
-return {start,play,corte,otra,hondo,ritmo,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get room(){return room},apaga:si=>apagador(ac,bus,noise,si),get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
+return {start,play,corte,otra,hondo,ritmo,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get room(){return room},apaga:si=>apagador(ac,bus,noise,si),bajito,get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
   /* solo para pruebas */ _:{tap,suelta,play,crece,get songA(){return songA},swap(o){const k=[ac,bus,room,noise,songA];ac=o.ac;bus=o.bus;room=o.room;noise=o.noise;songA=o.songA||null;if('songF' in o)songF=o.songF;return ()=>{[ac,bus,room,noise,songA]=k}},get noise(){return noise}}};
 })();
