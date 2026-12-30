@@ -12,7 +12,7 @@ button{touch-action:manipulation}#learnmsg.fija{position:sticky;bottom:-16px;bac
 @media(hover:hover) and (min-width:681px) and (min-height:561px){#teclas{display:block;margin-top:2px}}
 @media(max-height:560px),(max-width:680px) and (max-height:860px){#levels span:not(:last-child){display:none}}
 @media(max-width:680px) and (max-height:860px){header p{font-size:16px}#menu{padding-block:10px 12px}#foot{margin-top:10px;gap:6px}#foot button{font-size:14px;padding:6px 12px}}`;
-const CSS2=()=>MEDCSS+`#levels button{position:relative;overflow:visible}#levels b:has(.meds){padding-inline-end:12px}#levels b:has(.med+.med){padding-inline-end:36px}#levels .meds{position:absolute;top:-16px;right:-9px;display:flex;align-items:center;gap:1px;pointer-events:none;font-style:normal;z-index:1}.meds .med{width:27px;height:auto}.meds .med4{width:45px;margin:-8px -5px -8px 0}#medal{flex:none;width:62px}#medal:has(.med4){width:92px}#medal:empty,#premio:empty{display:none}#premio{font-weight:800}@media(max-width:680px){.meds .med{width:24px}.meds .med4{width:39px}#medal{width:50px}#medal:has(.med4){width:72px}.cabeza{gap:10px}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #medal{animation:medal .5s cubic-bezier(.2,1.6,.4,1) .55s both}@keyframes medal{from{transform:translateY(-46px) scale(.4);opacity:0}}}.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
+const CSS2=()=>MEDCSS+OJOCSS+`#levels button{position:relative;overflow:visible}#levels b:has(.meds){padding-inline-end:12px}#levels b:has(.med+.med){padding-inline-end:36px}#levels .meds{position:absolute;top:-16px;right:-9px;display:flex;align-items:center;gap:1px;pointer-events:none;font-style:normal;z-index:1}.meds .med{width:27px;height:auto}.meds .med4{width:45px;margin:-8px -5px -8px 0}#medal{flex:none;width:62px}#medal:has(.med4){width:92px}#medal:empty,#premio:empty{display:none}#premio{font-weight:800}@media(max-width:680px){.meds .med{width:24px}.meds .med4{width:39px}#medal{width:50px}#medal:has(.med4){width:72px}.cabeza{gap:10px}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #medal{animation:medal .5s cubic-bezier(.2,1.6,.4,1) .55s both}@keyframes medal{from{transform:translateY(-46px) scale(.4);opacity:0}}}.cabeza{display:flex;align-items:center;gap:14px}.cabeza h2{flex:1;min-width:0;text-wrap:balance}#sello{flex:none;width:88px;margin:-4px 0 -4px -6px;rotate:-8deg}#sello svg{display:block;width:100%;overflow:visible}#sello text{font-family:inherit;font-weight:900}#sello:empty{display:none}#fallas{font-weight:800}#fallas:empty{display:none}#donep p{text-wrap:pretty}@media(max-width:400px),(max-height:700px){#sello{width:70px}.cabeza h2{font-size:29px}}@media(max-width:400px){#meters .meter{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) 3.7em;line-height:1.1}}@media(prefers-reduced-motion:no-preference){#donep:not([hidden]) #sello{animation:sello .42s cubic-bezier(.2,1.5,.4,1) .12s both}@keyframes sello{from{scale:2.1;opacity:0}55%{scale:.92;opacity:1}}}#rayo{width:17px;height:22px;flex:none;margin-inline-end:-6px;overflow:visible}#rayo path{fill:#ffd84a;stroke:#17102b;stroke-width:2.6;stroke-linejoin:round}#bar.vida{background:#17102b}#bar.vida i{background:#ffd84a;transition:width .18s}#bar.poca i{background:#ff5b6e!important}
 #aviso{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#fff;color:#17102b;border:3px solid #17102b;border-radius:12px;padding:7px 15px;font-size:16px;line-height:1.25;text-align:center;pointer-events:none}#aviso.arriba{bottom:auto;top:66px}#aviso.hud{top:9px;bottom:auto;left:108px;right:10px;transform:none;width:auto;max-width:400px;margin:0 auto;font-size:15px;line-height:1.15;padding:6px 10px;z-index:3}`;
 let vuelve=null; /* a dónde regresa el foco al cerrar un panel */
 let G,ac,master,room,bus=null,noise,songF=null,songA=null,timer=0,mode='menu',run=null,cal=null,drift=null,look=0;
@@ -56,7 +56,7 @@ let sonando=[]; const calla=()=>{for(const q of sonando)try{q.stop()}catch{}sona
 function newBus(){ calla(); if(bus)bus.disconnect(); bus=ac.createGain(); bus.connect(master);
   for(const k in juegos){const b=ac.createGain(),c=ac.createGain(); b.gain.value=c.gain.value=SFX[k]; b.connect(bus); c.connect(room); buses[k]=b; salas[k]=c} }
 /* de quién es lo que se está haciendo. Todo es síncrono, así que basta con ponerlo antes y quitarlo después */
-const juegos={}, buses={}, salas={}, SFX={valle:0.966,murcielago:1.193,cuerda:0.8,salud:1.126,ola:0.697}; let quien=null;
+const juegos={}, buses={}, salas={}, SFX={contragotas:1.15,panza:1.2,bat:1.19,salud2:1.7,valle2:1.1,piso:1.4,valle:0.966,murcielago:1.193,cuerda:0.8,salud:1.126,ola:0.697}; let quien=null;
 function con(k,fn){ const a=[bus,room,quien], s=run?.sub?.[k]; if(s&&s!==run){s.start=run.start;s.now=run.now;s.life=run.life;s.combo=run.combo}
   if(bus&&buses[k]){bus=buses[k];room=salas[k]} quien=k; try{return fn()}finally{[bus,room,quien]=a} }
 /* v: un número para todos, o cuánto le toca a cada juego */
@@ -129,7 +129,7 @@ function sobra(t){ run.stray++; run.sueltos.push(t); run.combo=0; run.life=Math.
 /* ---------- partida ---------- */
 let quiero=null; /* lo último que se tocó: si mientras carga se toca otra cosa o se sale, lo anterior ya no arranca */
 function play(L){
-  const de=mode, falta=L.song&&!L.buf?L:G.bank&&!G.bank.buf?G.bank:L.voz&&!L.voz.buf?L.voz:null; quiero=L;
+  G.elige?.(L); const de=mode, falta=L.song&&!L.buf?L:G.bank&&!G.bank.buf?G.bank:L.voz&&!L.voz.buf?L.voz:null; quiero=L;
   if(falta){audio();fetchSong(falta,()=>{if(quiero===L&&mode===de)play(L)},L);return}
   audio().then(()=>{
     if(quiero!==L)return; quiero=null; relA=-1;
@@ -236,14 +236,23 @@ function medalla(n,ciego){
     // el diamante: cada cara brilla a su tiempo
     const C=ciego?['#7c5cff','#5a3fe0','#3b2a9e','#8f7bff','#4a35c4','#2d1f7d','#6a4df0','#241866']:['#b9f4ff','#7fe0ff','#ffc2ea','#fff6c9','#5cc6ff','#c9b2ff','#9af0dc','#7aa8ff'],F=[[22,22,36,42,6,42],[22,22,50,22,36,42],[50,22,64,42,36,42],[50,22,78,22,64,42],[78,22,94,42,64,42],[6,42,36,42,50,98],[36,42,64,42,50,98],[64,42,94,42,50,98]];
     s=P('M22 22H78L94 42L50 98L6 42Z',K,`stroke="${K}" stroke-width="12" stroke-linejoin="round"`)+F.map((q,i)=>P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,C[i])+P(`M${q[0]} ${q[1]}L${q[2]} ${q[3]}L${q[4]} ${q[5]}Z`,'#fff',`class="fa" style="--d:${[0,.25,.5,.75,1,.35,.7,1.05][i]}s"`)).join('')+L('M6 42H94M22 22L36 42L50 22L64 42L78 22M36 42L50 98L64 42',ciego?'#1b1430':'#ffffff',2.2,'opacity=".7"');
-    const S=x=>`M${x+15} 41C${x+12} 34 ${x} 34 ${x} 43C${x} 52 ${x+16} 49 ${x+16} 59C${x+16} 69 ${x+2} 69 ${x} 61`;
-    s+=ciego?ojo(50,52,1.5,K,13)+ojo(50,52,1.5,'#8ff0ff',6):L(S(29)+S(55),K,17)+L(S(29)+S(55),'#fff',8);
+    if(ciego)s+=ojo(50,52,1.5,K,13)+ojo(50,52,1.5,'#8ff0ff',6);
     const e=(x,y,r,d)=>P(`M${x} ${y-r}Q${x+r*.16} ${y-r*.16} ${x+r} ${y}Q${x+r*.16} ${y+r*.16} ${x} ${y+r}Q${x-r*.16} ${y+r*.16} ${x-r} ${y}Q${x-r*.16} ${y-r*.16} ${x} ${y-r}Z`,ciego?'#8ff0ff':'#fff',`class="ch" style="--d:${d}s;transform-origin:${x}px ${y}px" stroke="${K}" stroke-width="3.500" paint-order="stroke"`);
     s+=e(88,18,14,0)+e(10,74,10,.9)+e(82,86,8,1.6);
   }
   return `<svg class="med med${n}" viewBox="${n<4?'9 0 82 108':'0 4 100 104'}" role="img" aria-label="${di}">${s}</svg>`;
 }
 const MEDCSS=`.med{display:block;width:100%;overflow:visible}.med .fa{opacity:.12}.med .ch{scale:.8}@media(prefers-reduced-motion:no-preference){.med .fa{animation:medfa 2.6s var(--d) infinite}.med .ch{animation:medch 2.6s var(--d) infinite}.med4{animation:medva 5.2s ease-in-out infinite}}@keyframes medfa{0%,34%,100%{opacity:.08}14%{opacity:.8}}@keyframes medch{0%,45%,100%{scale:0;rotate:0deg}20%{scale:1;rotate:40deg}}@keyframes medva{0%,100%{rotate:-5deg}50%{rotate:5deg}}`;
+/* el modo de oído: un ojo cerrado en su botón, y al tocarlo suena un apagador de pared */
+const OJO='<svg class="ojo" viewBox="0 0 40 24" aria-hidden="true"><path d="M4 6Q20 24 36 6M7 12L2.500 17M15 16L13 22.500M25 16L27 22.500M33 12L37.500 17" fill="none" stroke="currentColor" stroke-width="3.600" stroke-linecap="round"/></svg>';
+function apagador(ac,sale,ruido,si){
+  const t=ac.currentTime+.012,g=ac.createGain();g.gain.value=.5;g.connect(sale);
+  const tic=(x,d,v,f,q)=>{const s=ac.createBufferSource(),l=ac.createBiquadFilter(),a=ac.createGain();s.buffer=ruido;l.type='bandpass';l.frequency.value=f;l.Q.value=q;a.gain.setValueAtTime(v,x);a.gain.exponentialRampToValueAtTime(.0004,x+d);s.connect(l).connect(a).connect(g);s.start(x,.3);s.stop(x+d+.02)},
+    toc=(x,d,v,f)=>{const o=ac.createOscillator(),a=ac.createGain();o.type='triangle';o.frequency.setValueAtTime(f,x);o.frequency.exponentialRampToValueAtTime(f*.6,x+d);a.gain.setValueAtTime(v,x);a.gain.exponentialRampToValueAtTime(.0004,x+d);o.connect(a).connect(g);o.start(x);o.stop(x+d+.02)};
+  /* el resorte cede, la palanca pega y la caja de plástico contesta. Prender suena un poco más agudo que apagar */
+  const k=si?1:1.22;tic(t,.012,.5,3100*k,1.4);tic(t+.021,.022,1.5,2100*k,1.1);tic(t+.021,.008,.7,6200,.8);toc(t+.021,.045,.55,330*k);tic(t+.034,.014,.3,3600*k,2);
+}
+const OJOCSS='#dark{display:inline-flex;align-items:center;justify-content:center;gap:.5em}.ojo{width:1.55em;height:.93em;flex:none}';
 /*FIN MEDALLA*/
 /* ---------- calificación ----------
    Letras según cuántos errores hubo. Un error es un toque que se fue o uno que sobró: S es ninguno, SS es ninguno y casi todo justo al centro.
@@ -301,7 +310,7 @@ function finish(){
   $('tip').textContent=burn?T.burnt(burn):r.errs.length<8?T.help:m>30?prom+' Si te pasa siempre, ajusta Sonido y sincronía.':hit.length<.7*N.length?T.help:m>12?prom:riega<=28?'Tus toques cayeron justo en el centro del tiempo.':riega<=42?'Vas a tiempo: casi todos tus toques cayeron cerca del centro.':'Unos toques salieron antes y otros después, sin irse hacia un solo lado.';
   G.onDone?.(r,c,$); const ya=()=>{gala=null;mode='done';show();$('donep').scrollTop=0;$('again2').focus({preventScroll:true})};
   /* sin un solo error: antes del resultado, a saludar */
-  if(c.r>4&&!sin&&!Core.singala){mode='gala';show();$('c').focus();gala=hazGala({id:G.id,n:G.cast.length,ac:()=>ac,bus:()=>bus,calm,gana:GANA[G.id],fuente:getComputedStyle($('rank')).fontFamily,peso:getComputedStyle($('rank')).fontWeight,fin:ya,dibuja(x,i,t){x.translate(110,150);G.cast[i].draw(x,t)}})}else ya();
+  if(c.r>4&&!sin&&!Core.singala){mode='gala';show();$('c').focus();gala=hazGala({id:G.gala||G.id,n:G.cast.length,ac:()=>ac,bus:()=>bus,calm,gana:GANA[G.id],fuente:getComputedStyle($('rank')).fontFamily,peso:getComputedStyle($('rank')).fontWeight,fin:ya,dibuja(x,i,t){x.translate(110,150);G.cast[i].draw(x,t)}})}else ya();
 }
 let gala=null;
 
@@ -316,7 +325,7 @@ function hazGala(o){
   const D={salud:{quien:[0],pose:[3.6,4.8],mesa:1,cintura:.36,tira:'panuelo',telon:'#b3263f'},cuerda:{quien:[0],pose:[.43,.6],cintura:.31,tira:'flor',telon:'#e8503a'},tlacuache:{quien:[0],pose:[.3,2.2],cuelga:1,cintura:.5,tira:'limon',telon:'#c93324'},ola:{quien:[0],pose:[.55,1.5],cintura:.2,tira:'tarjeta',telon:'#6a55d8'},
     masa:{quien:[1],pose:[.3,.39],lado:1,cintura:.4,tira:'pan',telon:'#e8487a'},contragotas:{quien:[0],pose:[0,1.4],cintura:.24,tira:'gota',telon:'#2f6bde'},mano:{quien:[1],pose:[1.62,1.98],cintura:.26,tira:'flor',telon:'#e0322b'},piso:{quien:[0],pose:[1.05,1.55],cintura:.28,tira:'llave',telon:'#d8437a'},
     pasito:{quien:[1],pose:[0,.01],lado:1,cintura:.42,tira:'flor',telon:'#3f7d4e'},yunque:{quien:[0,1],pose:[.45,.54],lado:[1,0],cintura:.5,tira:'chispa',telon:'#0f6a76'},eco:{quien:[1],pose:[6.8,7.8],lado:-1,cintura:.36,tira:'cencerro',telon:'#e07a34'},
-    panza:{quien:[0],pose:[.4,1.04],brinca:1,tira:'estrella',telon:'#6a4fd0'},popurri:{quien:[0,1,2,3,4],pose:[[.3,2.2],[.3,.39],[3.6,4.8],[.55,1.5],[.43,.6]],lado:[0,1,0,0,0],cuelga:[1],mesas:[0,0,1],cintura:[.5,.4,.36,.2,.31],tira:'todo',telon:'#ff3fa4'}},C={cintura:.46,lado:0,tira:'flor',telon:'#c93345',...D[o.id]};
+    panza:{quien:[0],pose:[.4,1.04],brinca:1,tira:'estrella',telon:'#6a4fd0'},nadie:{quien:[5,0,2,6,1],pose:[[0,1.4],[.3,2.2],[3.6,4.8],[.4,1.04],[.3,.39]],brinca:[0,0,0,1,0],cuelga:[0,0,0,0,0],mesas:[0,0,1,0,0],lado:[0,0,0,0,0],cintura:[.24,.31,.36,.4,.4],tira:'llave',telon:'#3f2c86'},popurri:{quien:[0,1,2,3,4],pose:[[.3,2.2],[.3,.39],[3.6,4.8],[.55,1.5],[.43,.6]],lado:[0,1,0,0,0],cuelga:[1],mesas:[0,0,1],cintura:[.5,.4,.36,.2,.31],tira:'todo',telon:'#ff3fa4'}},C={cintura:.46,lado:0,tira:'flor',telon:'#c93345',...D[o.id]};
   const de=(v,i,d)=>Array.isArray(v)?v[i]??d:v??d, t0=performance.now(), seg=()=>(performance.now()-t0)/1000, LUZ=1.3, AUTO=2.5;
   let b0=-9,nb=0,sale=0,acabo=false,cosas=[],aplaude=0,ult=0;
   const R=3,hoja=()=>Object.assign(document.createElement('canvas'),{width:220*R,height:170*R}),SP=C.quien.map(hoja),SOM=[],ruido=(()=>{const a=o.ac(),b=a.createBuffer(1,a.sampleRate*1.5,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b})();
@@ -362,8 +371,8 @@ function hazGala(o){
     const d=t-b0,kb=d<0?0:d<.2?(d/.2)**.6:d<.72?1:d<1.02?1-(d-.72)/.3:0;
     if(filas){const y=ys+8-S*116;t_(g,luz?mez(C.telon,'#0b0618',.45):'#0b0618',5,()=>g.rect(cx-S*165,y,S*330,S*116));if(luz)f(g,mez(C.telon,'#ffffff',.18),()=>g.rect(cx-S*163,y,S*326,S*9))}
     for(let i=0;i<n;i++){const c=cuerpo(i,t),atras=filas&&i<2,x=filas?cx+(atras?(i-.5)*150:(i-3)*112)*S:cx+(i-(n-1)/2)*S*(n>2?104:120),cu=de(C.cuelga,i,0),me=C.mesa||de(C.mesas,i,0);g.save();g.translate(x,ys+8-(atras?S*118:0));g.scale(S,S);
-      if(!luz)g.filter='none';const br=C.brinca&&kb?Math.abs(Math.sin(Math.min(1,d/1.02)*Math.PI*2))*34*(calm?.3:1):0;g.translate(0,-br);
-      if(luz)doblado(g,c,C.brinca?0:kb*(calm?.8:1),de(C.lado,i,0),de(C.cintura,i,.46),cu);else{g.globalAlpha=osc*.9;const s=SOM[i]??=sombra(c,'#0b0618');g.drawImage(s,-110,-150,220,170);g.globalAlpha=osc}
+      if(!luz)g.filter='none';const br=de(C.brinca,i,0)&&kb?Math.abs(Math.sin(Math.min(1,d/1.02)*Math.PI*2))*34*(calm?.3:1):0;g.translate(0,-br);
+      if(luz)doblado(g,c,de(C.brinca,i,0)?0:kb*(calm?.8:1),de(C.lado,i,0),de(C.cintura,i,.46),cu);else{g.globalAlpha=osc*.9;const s=SOM[i]??=sombra(c,'#0b0618');g.drawImage(s,-110,-150,220,170);g.globalAlpha=osc}
       if(me){t_(g,luz?mez(C.telon,'#ffffff',.12):'#0b0618',4,()=>g.roundRect(-74,-26,148,50,5));if(luz){f(g,mez(C.telon,'#000000',.25),()=>g.rect(-71,-10,142,31));f(g,'#ffd84a',()=>g.rect(-71,-12,142,4))}}g.restore()}
     // lo que avienta el público
     for(const q of cosas){const e=t-q.t;if(e<0)continue;const T=.85,p=Math.min(1,e/T),x1=cx+q.x*Math.min(W*.42,S*150*Math.sqrt(n)),y1=ys+4+q.z*(H-ys)*.42,x0=x1+q.v*W*.16,y0=H+30,x=x0+(x1-x0)*p,y=y0+(y1-y0)*p-Math.sin(p*Math.PI)*H*.34;g.save();g.translate(x,y);const z=Math.min(1.5,S*.62);g.scale(z,z);g.rotate(p<1&&!calm?q.a+e*7*q.v:q.a%.8-.4);(COSA[C.tira==='todo'?TODO[Math.floor(q.q*5)]:C.tira]||COSA.flor)(g,q.c);g.restore()}
@@ -429,7 +438,7 @@ function start(game){
   document.body.insertAdjacentHTML('beforeend',`
 <style>${CSS}${CSS2()}</style><canvas id="c" tabindex="-1" aria-label="${T.scene}"></canvas>
 <header id="top"><h1>${G.name}</h1><p id="intro" aria-live="polite"></p><p id="teclas">${T.teclas||'Teclado: barra espaciadora o cualquier letra. Esc pausa.'}</p></header>
-<nav id="menu"><div><div id="levels"></div><div id="foot">${HUB?'<button id="hub">Todos los juegos</button>':''}<button id="dark" aria-pressed="false">${T.dark}</button><button id="openlearn">${T.learn}</button>${G.panel?`<button id="openextra">${G.panel.name}</button>`:''}<button id="opencast">Personajes</button><button id="openset">Sonido y sincronía</button></div></div></nav>
+<nav id="menu"><div><div id="levels"></div><div id="foot">${HUB?'<button id="hub">Todos los juegos</button>':''}<button id="dark" aria-pressed="false">${OJO}${T.dark}</button><button id="openlearn" hidden>${T.learn}</button>${G.panel?`<button id="openextra">${G.panel.name}</button>`:''}<button id="opencast" hidden>Personajes</button><button id="openset">Sonido y sincronía</button></div></div></nav>
 <p id="aviso" role="status"${G.avisoArriba?' class="arriba"':''} hidden></p><div id="hud" hidden><button id="pause">Pausa</button><svg id="rayo" viewBox="0 0 17 22" aria-hidden="true" hidden><path d="M10 1 2 12.5h5L5.5 21 15 8.8H9.6z"/></svg><div id="bar"><i></i></div><div id="combo"></div></div>
 <div class="over" id="pausep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="En pausa"><h2>En pausa</h2><p id="pausamsg" role="status"></p><div class="row"><button class="go" id="resume">Seguir</button><button id="again1">Empezar de nuevo</button><button id="quit1">${T.quit}</button></div></div></div>
 <div class="over" id="donep" hidden><div class="card" role="dialog" aria-modal="true" aria-label="Resultados"><div class="cabeza"><div id="sello"></div><h2 id="rank"></h2><div id="medal"></div></div><p id="premio"></p><p id="fallas"></p><p id="line"></p><div id="meters"></div><p id="tip"></p><div class="row"><button class="go" id="again2">Jugar otra vez</button><button id="quit2">${T.other}</button></div></div></div>
@@ -452,7 +461,7 @@ ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dial
   addEventListener('keyup',e=>{if(G.gestos)suelta(lagOf(e),e.code);if((mode==='play'||mode==='cal')&&e.key===' '&&e.target!==$('pause'))e.preventDefault()}); document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
   $('pause').onclick=()=>run?.L.lesson?leave(run.L.panel||'learn'):pause(); $('resume').onclick=resume; $('again1').onclick=$('again2').onclick=()=>play(run.L); $('quit1').onclick=acaba; $('quit2').onclick=()=>leave();
   if(HUB)$('hub').onclick=volver;
-  $('dark').onclick=()=>{set.dark=!set.dark;save('dark',set.dark);$('dark').setAttribute('aria-pressed',set.dark);levels();measure()}; $('dark').setAttribute('aria-pressed',set.dark);
+  $('dark').onclick=()=>{set.dark=!set.dark;audio().then(()=>apagador(ac,master,noise,set.dark));save('dark',set.dark);$('dark').setAttribute('aria-pressed',set.dark);levels();measure()}; $('dark').setAttribute('aria-pressed',set.dark);
   $('openlearn').onclick=go('learn',()=>{$('learnmsg').textContent=T.learnend;$('calls').firstElementChild.focus()}); $('calls').onclick=e=>{const b=e.target.closest('button');if(b)play({...G.lessons[b.dataset.i],lesson:1})};
   $('opencast').onclick=go('cast',()=>arriba('castp')); $('openset').onclick=go('set',()=>{sync();$('pad').textContent='Ajústala tocando al ritmo';$('vol').focus()}); for(const i of['closelearn','closecast','closeset'])$(i).onclick=()=>leave();
   if(G.panel){$('openextra').onclick=go('extra',()=>{G.panel.open($('extra'));arriba('extrap')});$('closeextra').onclick=()=>leave()}
@@ -469,6 +478,6 @@ ${G.panel?`<div class="over" id="extrap" hidden><div class="card big" role="dial
 function band(ev,bars,b,root,tri){for(let i=0;i<bars;i++)for(let x=0;x<4;x++){const t=(i*4+x)*b;ev.push({t,f:x%2?kit.snare:kit.kick});for(const q of tri?[0,1/3,2/3]:[0,.5])ev.push({t:t+q*b,f:z=>kit.hat(z,q?.035:.06)});if(x%2===0)ev.push({t,f:z=>kit.bass(z,root+(x?7:0),b*.9)})}}
 /* toca un sonido ya hecho, con algo de sala */
 function suena(b,t,v,sala){const n=ac.createBufferSource(),a=ac.createGain();n.buffer=b;a.gain.value=v;n.connect(a).connect(bus);if(sala){const w=ac.createGain();w.gain.value=sala;a.connect(w).connect(room)}n.start(t)}
-return {start,play,corte,otra,hondo,ritmo,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
+return {start,play,corte,otra,hondo,ritmo,suena,muestra,silaba,audio,newBus,load,save,fetchBank:then=>G.bank.buf?then():(audio(),fetchSong(G.bank,then)),osc,hiss,hz,kit,duck,band,set,heard,calm,get ac(){return ac},get bus(){return bus},get room(){return room},apaga:si=>apagador(ac,bus,noise,si),get mode(){return mode},get run(){return quien&&run?.sub?.[quien]||run},con,mezcla,juegos,pon(g,x){juegos[g.id]=g;g._=x},
   /* solo para pruebas */ _:{tap,suelta,play,crece,get songA(){return songA},swap(o){const k=[ac,bus,room,noise,songA];ac=o.ac;bus=o.bus;room=o.room;noise=o.noise;songA=o.songA||null;if('songF' in o)songF=o.songF;return ()=>{[ac,bus,room,noise,songA]=k}},get noise(){return noise}}};
 })();
