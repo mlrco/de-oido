@@ -24,6 +24,7 @@ h1 i:nth-of-type(odd){transform:rotate(-4deg) translateY(3%)}h1 i:nth-of-type(ev
 .solo{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 header p{margin:14px auto 0;max-width:33em;text-wrap:balance}
 #menu{position:fixed;inset:auto 0 0;padding:16px;background:var(--ink)}#menu>div{max-width:760px;margin:auto}
+#levels{display:grid;gap:8px}
 #levels button{display:grid;grid-template-columns:1fr auto;column-gap:16px;width:100%;text-align:start;padding:11px 20px 13px;border:0;border-radius:16px;background:var(--c);color:var(--t);line-height:1.2;transition:transform .12s}
 #levels button:hover{transform:scale(1.015)}#levels b{font-size:31px;line-height:1;grid-row:1/3;align-self:center}#levels span{display:block!important;font-size:15px;font-weight:700;text-align:end}
 #foot{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}#foot button{border-color:#5a4d80;background:var(--ink);color:var(--pap);font-size:15px;padding:6px 14px}#foot button[aria-pressed=true]{background:var(--pap);color:var(--ink)}
@@ -46,6 +47,7 @@ header p{margin:14px auto 0;max-width:33em;text-wrap:balance}
 <script src="core.js"></script>
 <script src="juegos.js"></script>
 <script src="juegos2.js"></script>
+<script src="juegos3.js"></script>
 <script>
 {
 /* ================ TECHNO ================ */
@@ -391,23 +393,162 @@ const G={
 };
 REMIX.nadie=G;
 }
-/* ================ EL QUE REPARTE: una página, tres canciones ================ */
+/* ================ LA ÚLTIMA FUNCIÓN: los nueve juegos, cada uno en su lugar de siempre ================ */
+{
+/* todo lo dice plan_u() en arma_u.py: en qué tiempo cae cada señal. esc: [juego, compás, desde cuándo se asoma, desde cuándo tiene toda la pantalla, de qué lado entra] */
+const PLAN={"bpm":[184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,184,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,192,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200,200],"ac":[[10,2,5],[10,2,5],[10,2,5],[5,9,0],[10,2,5],[2,6,9,0],[7,10,2],[0,4,7,10],[3,7,10],[5,9,0],[10,2,5],[7,10,2],[7,10,2],[3,7,10],[0,3,7],[2,6,9],[7,10,2],[10,2,5],[3,7,10],[2,6,9],[3,7,10],[7,11,2,5],[0,3,7],[5,9,0,3],[8,0,3],[10,2,5],[3,7,10],[10,2,5],[0,3,7],[8,0,3],[5,8,0],[7,11,2],[0,3,7],[3,7,10],[8,0,3],[7,11,2],[8,0,3],[0,4,7,10],[5,8,0],[10,2,5,8],[1,5,8],[3,7,10],[8,0,3],[3,7,10],[0,4,7],[4,8,11,2],[9,0,4],[2,6,9,0],[5,9,0],[7,11,2],[0,4,7],[7,11,2],[3,7,10],[7,11,2,5],[0,3,7],[5,9,0,3],[8,0,3],[10,2,5],[3,7,10],[10,2,5],[10,1,5],[6,10,1],[3,6,10],[5,9,0],[10,1,5],[1,5,8],[6,10,1],[5,9,0],[5,9,0],[9,1,4,7],[2,5,9],[7,11,2,5],[10,2,5],[0,4,7],[5,9,0],[5,9,0],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[6,10,1],[10,2,5,8],[3,6,10],[8,0,3,6],[11,3,6],[1,5,8],[6,10,1],[1,5,8],[5,9,0],[1,5,8],[10,1,5],[0,4,7],[5,9,0],[1,5,8],[10,1,5],[0,4,7],[5,9,0],[1,5,8],[10,1,5],[5,9,0],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[6,9,1],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[6,9,1],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[6,9,1],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[6,9,1],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[9,1,4],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[9,1,4],[1,5,8,11],[11,3,6,9],[4,8,11],[9,1,4],[1,5,8,11],[6,9,1],[11,3,6,9],[5,9,0],[5,9,0],[9,1,4,7],[9,1,4,7],[2,6,9],[2,6,9],[2,6,9]],"tono":[10,10,10,10,10,10,10,10,10,10,10,7,7,7,7,7,7,7,7,7,3,3,3,3,3,3,3,3,0,0,0,0,0,0,0,0,8,8,8,8,8,8,8,8,0,0,0,0,0,0,0,0,3,3,3,3,3,3,3,3,10,10,10,10,10,10,10,10,5,5,5,5,5,5,5,5,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,6,5,5,5,5,5,5,5,5,5,5,5,5,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,9,2,2,2],"modo":[0,0,0,0,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"va":[[270,"p",[60,69,72],0],[274,"p",[57,69,74],[276.5,88,93]],[278,"g",[53,61,77],0],[284,"r",[72,0,79],0],[287,"r",[72,0,77],0],[290,"p",[60,65,76],[292.5,88,91]],[294,"g",[53,64,79],0],[300,"r",[72,0,81],0],[303,"r",[72,0,85],0],[306,"x",[78,0,0],0],[350,"p",[61,68,78],[352,87,95]],[354,"p",[63,66,82],[357,89,92]],[358,"p",[61,68,85],[360,90,94]],[362,"r",[73,0,78],0],[365,"r",[73,0,82],0],[368,"x",[78,0,0],0],[526,"p",[60,67,72],0],[530,"p",[56,69,75],[533,89,92]],[536,"p",[53,65,77],0],[540,"r",[72,0,81],0],[543,"r",[72,0,85],0],[546,"x",[76,0,0],0],[664,"p",[64,66,76],[666,87,93]],[669,"r",[69,0,81],0],[700,"p",[61,68,73],[702,88,92]],[702,"x",[76,0,0],0],[756,"r",[72,0,81],0],[759,"r",[72,0,85],0],[764,"g",[57,61,86],0],[771,"x",[78,0,0],0]],"mu":[[238,"C",0],[241,"N",0],[245,"L",0],[251,"C",0],[254,"N",0],[258,"C",0],[261,"L",1],[336,"C",0],[339,"N",0],[343,"C",0],[346,"N",0],[496,"N",0],[500,"L",0],[506,"C",0],[509,"C",0],[512,"L",0],[518,"N",0],[522,"C",1],[584,"C",0],[587,"N",0],[680,"C",0],[740,"C",0]],"sa":[[110,"V"],[113,"V"],[116,"E"],[119,"V"],[122,"C"],[125,"V"],[127,"P"],[130,"V"],[131,"E"],[134,"V"],[137,"C"],[140,"V"],[401,"V"],[403,"E"],[404,"V"],[408,"C"],[411,"V"],[413,"P"],[552,"V"],[555,"P"],[672,"P"],[736,"V"]],"ol":[[142,"i"],[146,"q"],[149,"d"],[152,"b"],[156,"s"],[160,"i"],[164,"q"],[167,"d"],[170,"s"],[366,"s"],[370,"q"],[373,"d"],[376,"g"],[380,"s"],[600,"s"],[603,"q"],[684,"s"],[742,"i"]],"pz":[[208,"P",4,2],[215,"M",4,2],[216,"P",4,2],[223.5,"E",1,2],[228,"P",4,2],[229.5,"N",2,1],[236,"E",1,2],[416,"P",8,2],[417,"M",3,2],[424.5,"E",1,2],[427.5,"N",2,1],[570,"P",3,2],[571,"M",2,2],[678,"E",1,2],[740,"P",1,2]],"sen":[[1,"A"],[3,"B"],[5,"D"],[6,"A"],[8,"B"],[9,"D"],[98,"D"],[112,"B"],[113,"D"]],"go":[[2,[0,1,2,3]],[3,[0,1,2,3]],[4,[0.5,1.5,2.5,3.5]],[5,[0.5,1.5,2.5,3.5]],[6,[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5]],[7,[0,1,2,3]],[8,[0,1,2,3]],[9,[0.5,1.5,2.5,3.5]],[10,[0.0,0.5,1.0,1.5,2.0,2.5,3.0]],[99,[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5]],[100,[0]],[113,[0.5,1.5,2.5,3.5]],[114,[0.0,0.5,1.0,1.5,2.0,2.5,3.0,3.5]],[115,[0]]],"tri":[384,388,648,651,696,748],"alto":[43,400,460],"mano":[[44,4,"P...L.L."],[52,4,"P.PL..L."],[60,4,"PP.L.PL."],[68,2,"P.LL"],[72,2,"PLP."],[76,2,"PLPL"],[316,4,"P.L.PPL."],[324,4,"PL.PL.Z."],[332,2,"PLPL"],[480,2,"PLPL"],[484,2,"PPL."],[488,2,"PL.Z"],[492,2,"LLPP"],[632,2,"PL.P"],[636,2,"PPL."],[692,2,"PLPL"],[746,2,"Z..."]],"or":[[80,"1","1",[2]],[84,"2","2",[2,3]],[88,"3","3",[2,2.5,3]],[92,"m","3",[2,2.5,3]],[96,"b","b",[2]],[100,"2","2",[2,3]],[102,"1","1",[2]],[104,"3","3",[2,2.5,3]],[106,"b","b",[2]],[108,"m","b",[2]],[304,"1","1",[2]],[306,"3","3",[2,2.5,3]],[308,"2","2",[2,3]],[310,"m","2",[2,3]],[312,"4","4",[2,2.5,3,3.5]],[314,"1","1",[2]],[616,"3","3",[2,2.5,3]],[618,"2","2",[2,3]],[620,"1","1",[2]],[688,"4","4",[2,2.5,3,3.5]],[744,"1","1",[2]]],"cu":[[44,"e","","entra",2],[45,"n","Ya se acaba la función,","",7.5],[46,"n","","",2],[47,"n","falta solo una canción.","",7],[48,"n","","picante",2],[49,"p","¡Pica, pica, pica, pica!","",4],[50,"n","¡Qué emoción!","alto",2],[51,"a","","",2],[107,"","","sigue",4],[108,"n","¡Dale!","reves",2],[109,"r","Salta, salta","",4],[110,"n","¡Dale!","cojito",2],[111,"c","Pata…","alto",2],[112,"a","","",2],[115,"","","sigue",4],[116,"n","¡Échale más!","picante",2],[117,"p","¡Pica, pica, pica, pica!","",4],[118,"n","¡Una más!","brinco",2],[119,"g","","alto",2],[120,"a","","",2],[135,"","","sigue",4],[136,"n","Que estornude alguna…","",6],[137,"n","","alto",2],[138,"a","","",2],[139,"","","sigue",4],[140,"n","Caiga ya la luna…","",6],[141,"n","","alto",2],[142,"a","","",2],[143,"","","sigue",4],[144,"n","Vuela ya, cartero…","",6],[145,"n","","alto",2],[146,"a","","",2],[147,"","","sigue",4],[148,"n","Ola, compañero…","",6],[149,"n","","alto",2],[150,"a","","",2],[151,"","","sigue",4],[152,"n","Suban, que ya cierran…","",6],[153,"n","","alto",2],[154,"a","","",2],[155,"","","sigue",4],[156,"n","Que los golpes truenan…","",6],[157,"n","","alto",2],[158,"a","","",2],[159,"","","sigue",4],[160,"n","Gota por gotita…","",6],[161,"n","","alto",2],[162,"a","","",2],[163,"","","sigue",4],[164,"n","Que la tía pega…","",6],[165,"n","","alto",2],[166,"a","","",2],[175,"","","sigue",4],[176,"n","Una vuelta y ya es de día,","",8],[177,"n","","",2],[178,"n","¡que no acabe todavía!","",8],[179,"n","","",2],[180,"n","¡Una más!","picante",2],[181,"p","¡Pica, pica, pica, pica!","",4],[182,"n","Y ya…","brinco",2],[183,"g","","alto",2],[184,"a","","",2]],"av":{"entra":0,"picante":2.5,"alto":2,"brinco":2,"sigue":2,"reves":2,"cojito":2},"esc":[["contragotas",0,-1,-1,1],["mano",11,43.45,43.63,1],["piso",20,79.45,79.68,1],["salud",28,109.45,110.18,1],["ola",36,141.45,142.18,1],["cuerda",44,175.45,175.63,1],["panza",52,205.45,205.63,1],["murcielago",60,237.45,237.63,1],["valle",68,269.45,269.63,1],["piso",76,303.45,304.18,1],["mano",80,315.45,316.18,1],["murcielago",84,335.45,335.68,1],["valle",88,349.45,350.18,1],["ola",92,365.45,366.18,1],["contragotas",96,383.45,383.63,1],["salud",100,399.45,400.18,1],["panza",104,413.45,415.68,1],["cuerda",108,429.45,430.18,1],["contragotas",112,447.45,447.68,1],["cuerda",116,461.45,461.63,1],["mano",120,479.45,479.63,1],["murcielago",124,495.45,495.68,1],["valle",132,525.45,525.63,1],["cuerda",136,541.45,544.18,-1],["salud",138,551.45,551.63,1],["cuerda",140,557.45,557.68,-1],["panza",142,567.45,567.63,1],["cuerda",144,573.45,574.18,-1],["murcielago",146,583.45,583.63,1],["cuerda",148,589.45,591.18,-1],["ola",150,599.45,599.63,1],["cuerda",152,605.45,605.68,-1],["piso",154,615.45,615.63,1],["cuerda",156,621.45,622.18,-1],["mano",158,631.45,631.63,1],["cuerda",160,637.45,639.18,-1],["contragotas",162,647.45,647.63,1],["cuerda",164,653.45,654.18,-1],["valle",166,663.45,663.63,1],["salud",168,671.45,671.63,1],["panza",169,675.45,675.63,1],["murcielago",170,679.45,679.63,1],["ola",171,683.45,683.63,1],["piso",172,687.45,687.63,1],["mano",173,691.45,691.68,1],["contragotas",174,695.45,695.68,1],["valle",175,699.45,699.63,1],["cuerda",176,701.45,703.18,1]],"noche":[124,136],"final":184,"valle":188,"re":768,"plin":778};
+const J=Core.juegos, {con,calm}=Core, INK='#160f2e', ORDEN=['contragotas','mano','piso','salud','ola','cuerda','panza','murcielago','valle'];
+const NOM={contragotas:'El caracol',mano:'Centella',piso:'Tomasa',salud:'Duna',ola:'Copito',cuerda:'Suelta',panza:'Bombo',murcielago:'Don Plinio',valle:'Pico'};
+/* quién aparece en el final, en qué casilla y en qué orden. La última casilla es de la cuerda, que ya estaba */
+const FILA=['salud','panza','murcielago','ola','piso','mano','contragotas','valle','cuerda'];
+const BAR=[0];for(const b of PLAN.bpm)BAR.push(BAR.at(-1)+240/b);
+const lim=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), suave=u=>{u=lim(u);return u*u*(3-2*u)}, mz=(a,b,u)=>a+(b-a)*u, N_=PLAN.bpm.length;
+const T=x=>{const i=lim(Math.floor(x/4+1e-9),0,N_-1);return BAR[i]+(x-i*4)*60/PLAN.bpm[i]}, enX=t=>{const i=lim(BAR.findLastIndex(b=>b<=t+1e-6),0,N_-1);return i*4+(t-BAR[i])*PLAN.bpm[i]/60}, bx=x=>60/PLAN.bpm[lim(Math.floor((x+.01)/4),0,N_-1)];
+const pul=t=>((enX(t)%1)+1)%1, ac=t=>PLAN.ac[lim(Math.floor((enX(t)+.02)/4),0,N_-1)], cerca=(cs,m)=>{for(let d=0;d<8;d++)for(const e of[1,-1])if(cs.includes(((m+d*e)%12+12)%12))return m+d*e;return m};
+const LUCES=PLAN.final*4, RE=PLAN.re, CRECE=PLAN.valle*4;
+const NIV={contragotas:{},mano:{},piso:{gente:['fla','mor','lor'],ciego:false},salud:{id:'sala'},ola:{id:'primer',letra:1},cuerda:{id:'demo'},panza:{id:'dos'},murcielago:{id:'ronda'},valle:{id:'partido'}};
+const raiz=u=>{const K=60+((u%12)+18)%12-6;return K>60?K-12:K};
+/* ---------- partida: cada juego pone sus propias señales con sus propias funciones. En el último toque responden los nueve: esas notas (coro) cuelgan de la de Pico */
+const X0=RE-2, ARMA={
+  contragotas(){const {senal,gota,vacio}=J.contragotasU._,r=vacio();r.latido=t=>Math.max(0,1-pul(Math.max(0,t))*2.6)**2;for(const [b,q] of PLAN.sen)senal(r,x=>T(b*4+x),q);for(const x of PLAN.tri)senal(r,y=>T(x+y),'T');for(const x of PLAN.alto)senal(r,y=>T(x+y),'S');
+    for(const [b,L] of PLAN.go)L.forEach((x,j)=>gota(r,T(b*4+x),bx(b*4),x%1?1:-1,cerca(ac(T(b*4)),[72,76,79,84,79,76,72,67][j%8])));for(const x of PLAN.tri)[2,2.5,3].forEach((d,j)=>gota(r,T(x+d),bx(x),d%1?1:-1,cerca(ac(T(x+d)),[79,72,84][j])));
+    gota(r,T(RE),bx(RE),-1,74).coro=1;
+    /* y la gota con la que se acaba todo cae sola */
+    gota(r,T(PLAN.plin),bx(PLAN.plin),1,86).auto=true;r.sen.sort((a,b)=>a.t-b.t);r.notes.sort((a,b)=>a.t-b.t);return r},
+  mano(){const {S}=J.manoU._,r={notes:[],ev:[],el:[],frases:[],secs:[],bpm:PLAN.bpm,T:BAR.slice(0,-1)};
+    const pon=(x,b,w,coro)=>{const F={t:T(x),va:T(x+b-.5),t2:T(x+b),fin:T(x+2*b),b,g:.5,w,ch:false,N:[]};r.frases.push(F);
+      [...w].forEach((c,q)=>{if(c==='.')return;const h=T(x+q/2),m=T(x+b+q/2);if(!coro)r.ev.push({t:h,f:{P:S.pum,L:S.plas,Z:S.zas}[c]});for(const [l,ok] of[[0,c!=='L'],[1,c!=='P']])if(ok){if(!coro)r.el.push({t:h,lane:l,z:c==='Z'});const n={t:m,lane:l,manos:1,z:c==='Z',s:0,F};if(coro)n.coro=1;r.notes.push(n);F.N.push(n)}});if(!coro)r.ev.push({t:F.va,f:S.va})};
+    for(const [x,b,w] of PLAN.mano)pon(x,b,w);pon(X0,2,'Z...',1);r.el.sort((a,b)=>a.t-b.t);return r},
+  piso(){const {SIL,QUIEN}=J.pisoU._,r={notes:[],ev:[],O:[],secs:[],bpm:PLAN.bpm,T:BAR.slice(0,-1)},L=[...PLAN.or,[X0,'1','1',[2]]];
+    L.forEach(([x,c,q,R],k)=>{const F={k,c,r:q,h:QUIEN[c],t:T(x),syl:SIL[c].map(s=>T(x+s)),x,N:[],junto:L[k+1]&&L[k+1][0]-x<4&&x!==X0||k>0&&x-L[k-1][0]<4&&x!==X0};
+      R.forEach((d,j)=>{const m=cerca(ac(T(x+d)),[76,79,83,88][j]),n={t:T(x+d),lane:0,k:q==='b'?'h':'b',m,j,s:0,F};if(x===X0)n.coro=1;r.notes.push(n);F.N.push(n);if(q==='b'){const u={t:T(x+3),lane:0,k:'u',up:1,m:cerca(ac(T(x+3)),72),j,s:0,F};n.par=u;n.sube=false;r.notes.push(u);F.N.push(u)}});
+      F.r0=F.N[0].t;F.fin=T(x+4);r.O.push(F)});return r},
+  salud(){const {estornudo,vacio}=J.saludU._,r=vacio('VECP');for(const [x,w] of PLAN.sa)estornudo(r,T(x),bx(x),w,0,PLAN.tono[x/4|0],PLAN.modo[x/4|0]);return extra(r,()=>estornudo(r,T(X0),bx(X0),'V',0,2,0))},
+  ola(){const {ola,vacio,S}=J.olaU._,r=vacio();S.grita=()=>0;const pon=(x,w)=>ola(r,w,T(x),bx(x+1),raiz(PLAN.tono[lim((x+1)/4|0,0,N_-1)]),0,{},[0,0,0],{});for(const [x,w] of PLAN.ol)pon(x,w);return extra(r,()=>pon(X0,'i'))},
+  cuerda(){const {vueltas}=J.cuerdaU._,r={notes:[],ev:[],sl:[],av:[],bars:[],letra:[]};vueltas(r,PLAN.cu.filter(c=>c[1]).map(([b,q])=>[BAR[b],60/PLAN.bpm[b],q]));
+    for(const [b,,ver,av,fin] of PLAN.cu){if(av)r.av.push([T(b*4+PLAN.av[av]),av,BAR[b+1]]);if(ver)r.letra.push([BAR[b],ver,T(b*4+fin)])}
+    return extra(r,()=>vueltas(r,[[T(RE),bx(RE),'n']]))},
+  panza(){const {caida,vacio}=J.panzaU._,r=vacio('PMEN');r.pulso=pul;for(const [x,w,n,per] of PLAN.pz)caida(r,T(x),bx(x),w,n,per,ac,false,w==='M');return extra(r,()=>caida(r,T(RE),bx(RE),'P',1,2,ac,false,false))},
+  murcielago(){const {reparto,vacio,sinroce}=J.murcielagoU._,r=vacio(),A=PLAN.ac.map(sinroce),c=t=>A[lim(Math.floor((enX(t)+.02)/4),0,N_-1)];for(const [x,k,buz] of PLAN.mu)reparto(r,T(x),bx(x),k,c,buz);r.pulso=pul;return extra(r,()=>reparto(r,T(X0),bx(X0),'C',c,0))},
+  valle(){const {jugada}=J.valleU._,r={notes:[],ev:[],avisos:[],R:[],secs:[{t:0,b:60/PLAN.bpm[0],js:0}],len:0};
+    for(const [x,k,m,c] of PLAN.va){const b=bx(x),t=T(x);if(k==='x')r.R.push({k,b,T:t,fin:t+4*b,m,i:r.R.length});else jugada(r,{k,b,T:t,fin:t+4*b,m,gr:m[0]>70?60:m[0],c:c?[T(c[0]),c[1],c[2]]:null})}
+    r.R.forEach((q,i)=>{q.sig=r.R[i+1]||null;q.ant=r.R[i-1]||null});return r}
+};
+/* lo que solo se ve en el último toque: sin sus avisos, y de todo lo que traiga cuenta nada más lo que cae justo ahí */
+function extra(r,fn){const e=r.ev.length,n=r.notes.length;fn();r.ev.length=e;for(const q of r.notes.slice(n))if(Math.abs(q.t-T(RE))<.01)q.coro=1;else{q.mudo=1;q.s=1;q.q=2}return r}
+function build(){
+  const r={sub:{},notes:[],ev:[],len:BAR[N_],tail:.5,ultima:T(RE)};let N=[];
+  for(const k of ORDEN){const id=k+'U',s=r.sub[id]=con(id,ARMA[k]);s.L=NIV[k];for(const n of s.notes){n.gk=k;n.group=NOM[k];if(!n.mudo)N.push(n)}for(const e of s.ev)r.ev.push({t:e.t,justo:e.justo,f:z=>con(id,()=>e.f(z))})}
+  /* dos juegos en el mismo instante son un solo toque: cuenta el que ya estaba, y el otro lo sigue */
+  N.sort((a,b)=>a.t-b.t||(a.coro||0)-(b.coro||0));
+  for(let i=0;i<N.length;){let j=i+1;while(j<N.length&&N[j].t-N[i].t<.012)j++;const a=N.slice(i,j);i=j;if(a.length>1&&a.some(n=>n.gk!==a[0].gk)){const n=a[0].coro?a[0]:a.find(q=>q.gk!=='cuerda'&&!q.coro)||a[0];n.con=a.filter(q=>q!==n);r.notes.push(n)}else r.notes.push(...a)}
+  return r;
+}
+/* ---------- escena */
+const mid={contragotas:[540,455,.86],mano:[480,390,.74],piso:[434,452,.86],salud:[468,372,.86],ola:[444,427,.73],cuerda:[424,300,.76],panza:[405,424,.86],murcielago:[415,400,.86],valle:[470,408,.74]};
+const VS={}, vista=(k,V)=>{const q=VS[k]??={},H=V.H,p=J[k+'U'].floor||.86;return Object.assign(q,{W:V.W,H,top:64,floor:H*p,goalTop:64,goalFloor:H*p,dark:V.dark,calm})};
+const noche=x=>x>=PLAN.noche[0]*4-.05&&x<PLAN.noche[1]*4, ESC=PLAN.esc.map(([k,c,a,b,l])=>({k,c,a,b,l}));
+/* qué tanto de la pantalla tiene ya la escena que entra: primero la mitad, en cuanto suena su señal; y toda cuando la otra termina */
+const parte=(e,x)=>calm?x<e.b?.5:1:e.b-e.a<.35?suave((x-e.a)/.8):.5*suave((x-e.a)/.8)+.5*suave((x-e.b)/.8);
+const cual=x=>{const i=ESC.findLastIndex(e=>e.a<=x);return Math.max(0,i)}, activa=x=>{const i=cual(x);return ESC[i>0&&x<ESC[i].b?i-1:i].k};
+/* en el final, a quién le toca: el del aviso más reciente al que ya le toca contestar */
+const quien=()=>{const x=ahora;return x>=LUCES-.5?FILA[lim(Math.floor((x-LUCES-1.2)/2),0,7)]:activa(x)};
+let ahora=0, Vh=null;const fx=[], HO={}, toques=[];
+/* una escena en su pedazo de pantalla. Se dibuja del mismo tamaño que siempre, nada más se recorre para que quede en medio */
+function panel(g,V,k,o,r,[x0,y0,x1,y1],s,x){
+  const id=k+'U',q=vista(k,V),[mw,mh]=mid[k],e=Math.min(1.5,V.W/mw,(q.floor-64)/mh),yc=q.floor-mh*e/2;let dx=(x0+x1-V.W)/2,dy=(y0+y1-V.H)/2;if(y1-y0<V.H-1)dy=(y0+y1)/2-mz(yc,V.H/2,s);
+  const lleno=x1-x0>=V.W-.5&&y1-y0>=V.H-.5;g.save();if(!lleno){g.beginPath();g.rect(x0,y0,x1-x0,y1-y0);g.clip()}g.translate(dx,dy);
+  o={...o,run:r.sub[id]};con(id,()=>J[id].draw(g,q,o));
+  /* a oscuras: casi no se ve nada, y cada toque tuyo prende la luz un momento */
+  if(noche(x)){const u=(r.now-(toques.at(-1)??-9))*2.4,A=(k==='murcielago'?.72:.76)-(calm?.12:.46*Math.exp(-Math.max(0,u)));g.fillStyle=`rgba(9,6,24,${A})`;g.fillRect(-V.W,-V.H,V.W*3,V.H*3);}
+  g.restore();
+}
+const raya=(g,V,p,ancho)=>{g.fillStyle=INK;ancho?g.fillRect(p-5,0,10,V.H):g.fillRect(0,p-5,V.W,10)};
+/* las dos partes de la pantalla mientras se cambia de juego: [escena, pedazo, cuánto le toca] */
+function pedazos(V,x){
+  const i=cual(x),e=ESC[i],s=i?parte(e,x):1,ancho=V.W>V.H*1.05;if(s>=.999)return {L:[[e.k,[0,0,V.W,V.H],1]]};
+  const D=ancho?V.W:V.H,p=e.l<0?D*s:D*(1-s),A=ancho?[0,0,p,V.H]:[0,0,V.W,p],B=ancho?[p,0,V.W,V.H]:[0,p,V.W,V.H],a=ESC[i-1].k;
+  return {L:e.l<0?[[e.k,A,s],[a,B,1-s]]:[[a,A,1-s],[e.k,B,s]],p,ancho};
+}
+/* una casilla: el lugar completo, en chiquito. Se dibuja en su propia hoja para que las que no están en lo suyo no se tengan que hacer cada vez */
+function celda(g,V,k,[x,y,w,h],o,sub,nueva){
+  const id=k+'U',H=HO[k]??={v:{},dt:0},e=Math.min(w/400,h/430),q=Object.assign(H.v,{W:w/e,H:h/e,top:8,floor:h/e*.9,goalTop:8,goalFloor:h/e*.9,vin:1,dark:0,calm}),pinta=(c,dt)=>con(id,()=>J[id].draw(c,q,{...o,dt,run:sub}));H.dt+=o.dt||0;
+  if(w*h>V.W*V.H*.4){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);g.scale(e,e);pinta(g,H.dt);H.dt=0;g.restore();H.n=0;return}
+  const d=Math.min(1.5,(g.canvas?.width||V.W)/V.W),cw=Math.ceil(w*d),ch=Math.ceil(h*d);if(!H.c)H.g=(H.c=document.createElement('canvas')).getContext('2d',{alpha:false});
+  if(H.c.width!==cw||H.c.height!==ch){H.c.width=cw;H.c.height=ch;H.n=0}
+  if(nueva||!H.n){H.n=1;const c=H.g;c.setTransform(d*e,0,0,d*e,0,0);c.save();pinta(c,Math.min(.1,H.dt));H.dt=0;c.restore()}
+  g.drawImage(H.c,x,y,w,h);
+}
+let cu=0;
+const caja=(V,i,y0,y1)=>{const m=5,w=(V.W-m*4)/3,h=(y1-y0-m*4)/3;return [m+(i%3)*(w+m),y0+m+(i/3|0)*(h+m),w,h]}, mezcla=(a,b,u)=>a.map((v,i)=>mz(v,b[i],u));
+/* el final: cada quien prende su casilla con su señal. Pico se queda solo para las cuatro notas, y en la última vuelven todos */
+function finale(g,V,o,r,x){
+  const y0=V.H<430?44:58,todo=[0,0,V.W,V.H];g.fillStyle=INK;g.fillRect(0,0,V.W,V.H);cu++;
+  const fin=x>=RE,z=fin?1-(calm?1:suave((x-RE)/.7)):calm?+(x>=CRECE-.5):suave((x-CRECE+.7)/1.1);
+  if(z<.999)FILA.forEach((k,i)=>{const c=caja(V,i,y0,V.H),de=k==='cuerda'?LUCES-.6:LUCES+i*2-.55,u=k==='cuerda'?(calm?1:suave((x-de)/.9)):calm?+(x>=de):lim((x-de)/.35);if(k==='valle'&&z>0)return;
+    if(u<=0){g.fillStyle='#2a1f52';g.fillRect(...c);return}
+    const R=k==='cuerda'?mezcla(todo,c,u):mezcla([c[0]+c[2]*.12,c[1]+c[3]*.12,c[2]*.76,c[3]*.76],c,1-(1-u)**3);if(k!=='cuerda'||u>=1){if(u<1){g.fillStyle='#2a1f52';g.fillRect(...c)}}
+    const es=!fin&&k===quien();celda(g,V,k,R,o,r.sub[k+'U'],es||u<1||(i+cu)%(fin?2:4)===0);g.strokeStyle=es?'#ffd84a':INK;g.lineWidth=es?5:4;g.strokeRect(...R)});
+  if(z>0){const c=caja(V,7,y0,V.H),R=mezcla(c,todo,z);celda(g,V,'valle',R,o,r.sub.valleU,true);if(z<1){g.strokeStyle=INK;g.lineWidth=5;g.strokeRect(...R)}}
+  if(fin&&!calm){const u=(r.now-T(RE))/.45;if(u<1){g.fillStyle=`rgba(255,246,220,${.6*(1-u)**2})`;g.fillRect(0,0,V.W,V.H)}}
+}
+/* antes de que alguien vuelva a salir se limpia lo que dejó en el aire la vez pasada */
+function prepara(r,x){for(const e of[...ESC,...FILA.slice(0,8).map((k,i)=>({k,a:LUCES+i*2-.55}))]){if(r.listo?.has(e)||x<e.a-.15)continue;(r.listo??=new Set).add(e);if(e.a<=0)continue;const i=cual(x),ve=ESC[i].k===e.k&&ESC[i]!==e;if(!ve)con(e.k+'U',()=>J[e.k+'U'].reset(r.sub[e.k+'U']))}}
+function draw(g,V,o){
+  Vh=V;const r=o.run;if(!r){const y=V.top||0,h=(V.floor||V.H)-y;g.fillStyle=INK;g.fillRect(0,0,V.W,V.H);if(h<30)return;cu++;FILA.forEach((k,i)=>celda(g,V,k,caja(V,i,y,y+h),o,null,(i+cu)%3===0));return}
+  const x=ahora=enX(Math.max(0,r.now));prepara(r,x);if(x>=LUCES-.6){finale(g,V,o,r,x);return}
+  const {L,p,ancho}=pedazos(V,x);for(const [k,R,s] of L)panel(g,V,k,o,r,R,s,x);if(p!==undefined)raya(g,V,p,ancho);
+}
+/* de oído no se dibuja nada, pero cada juego necesita sus medidas una vez */
+const nada=Object.assign(document.createElement('canvas'),{width:8,height:8}).getContext('2d');
+function tick(o){const r=o.run,x=ahora=enX(Math.max(0,r.now));prepara(r,x);const ks=x>=LUCES-.6?FILA:pedazos(Vh||{W:9,H:9},x).L.map(q=>q[0]);
+  for(const k of ks){const id=k+'U';con(id,()=>{if(Vh&&!(r.med??={})[k]){r.med[k]=1;J[id].draw(nada,vista(k,Vh),{...o,run:r.sub[id]})}J[id].tick?.({...o,run:r.sub[id]})})}}
+function fiesta(V){if(calm)return;const C=['#ff8bad','#ffc83d','#2ec4b6','#fff6e3','#5a7dff','#ff7a3d'];for(let i=0;i<120;i++)fx.push({x:Math.random()*V.W,y:-20-Math.random()*V.H*.6,vx:(Math.random()-.5)*70,vy:150+Math.random()*190,a:Math.random()*6,c:C[i%6],r:4+Math.random()*6,v:3.6})}
+function over(g,V,o){
+  const r=o.run,x=ahora;if(r&&['play','pause'].includes(o.mode)&&x<LUCES-.6){const {L}=o.pit?{L:[[activa(x),[0,0,V.W,V.H],1]]}:pedazos(V,x);
+    for(const [k,R,s] of L){if(noche(x)&&k!=='murcielago'&&k!=='valle')continue;const id=k+'U';g.save();if(s<1){g.beginPath();g.rect(R[0],R[1],R[2]-R[0],R[3]-R[1]);g.clip();g.translate((R[0]+R[2]-V.W)/2,R[3]-V.H)}con(id,()=>J[id].over?.(g,vista(k,V),{...o,run:r.sub[id]}));g.restore()}}
+  for(let i=fx.length-1;i>=0;i--){const q=fx[i];if((q.v-=o.dt)<=0||q.y>V.H+30){fx.splice(i,1);continue}q.x+=q.vx*o.dt;q.y+=q.vy*o.dt;q.a+=o.dt*4;g.save();g.translate(q.x,q.y);g.rotate(q.a);g.fillStyle=q.c;g.fillRect(-q.r,-q.r*.55,q.r*2,q.r*1.1);g.restore()}
+}
+/* cuánto suena lo tuyo contra las señales de ese mismo juego */
+const TUYO={"contragotas":0.966,"panza":1.118,"murcielago":0.938,"salud":1.389,"valle":1.103,"piso":1.042,"cuerda":1.667,"ola":1.053,"mano":1.214};
+const suyo=(k,fn,v=1)=>con(k+'U',()=>Core.bajito((TUYO[k]||1)*v,fn));
+const porJuego=(L,fn)=>{const by={};for(const n of L)(by[n.gk]??=[]).push(n);for(const k in by)fn(k,by[k])};
+const G={
+  songVol:0.78,vozVol:0.783,night:'16,11,36',build,draw,tick,over,ORDEN,
+  text:{ranks:['¡Que no acabe todavía!','Aplausos de pie','El público pidió otra','Se cayó un telón','Mejor suerte en la próxima función'],help:'Todas las señales son las de cada juego. La del que sigue suena encima de los últimos toques del que va.'},
+  reset(r){ahora=0;fx.length=toques.length=0;for(const k in HO){HO[k].n=0;HO[k].dt=0}for(const k of ORDEN)con(k+'U',()=>J[k+'U'].reset(r?.sub?.[k+'U']||null))},
+  onTap(l){const k=quien();suyo(k,()=>J[k+'U'].onTap?.(l))},
+  onLibre(){for(const k of['ola','piso'])con(k+'U',()=>J[k+'U'].onLibre?.())},
+  onHit(all,q,why){
+    const re=all.some(n=>n.con?.some(m=>m.coro));if(!all[0].auto)toques.push(all[0].t);
+    porJuego(all,(k,L)=>suyo(k,()=>J[k+'U'].onHit(L,q,why)));
+    const C=all.flatMap(n=>n.con||[]);for(const m of C){m.s=1;m.q=q}porJuego(C,(k,L)=>suyo(k,()=>J[k+'U'].onHit(L,q,''),re?.5:1));if(re&&Vh)fiesta(Vh)},
+  onMiss(n,why){suyo(n.gk,()=>J[n.gk+'U'].onMiss(n,why));for(const m of n.con||[]){m.s=2;if(!m.coro)suyo(m.gk,()=>J[m.gk+'U'].onMiss(m,''))}},
+  onStray(){const k=quien();suyo(k,()=>J[k+'U'].onStray())},
+  onBurn(n){suyo(n.gk,()=>J[n.gk+'U'].onBurn?.(n))},
+  eyes(g,V,o){const k=quien(),id=k+'U';con(id,()=>J[id].eyes(g,vista(k,V),{...o,run:o.run?.sub?.[id]||null}))}
+};
+REMIX.ultima=G;
+}
+/* ================ EL QUE REPARTE: una página, varias canciones ================ */
 {
 const J=Core.juegos, {con}=Core, t=REMIX.techno, INK='#0d0720';
 let cual='techno', banco=RX.BANCO;
-const X=()=>REMIX[cual], elige=L=>{cual=L.rm||'techno';banco=L.b2?BANCO2:RX.BANCO};
+const X=()=>REMIX[cual], elige=L=>{cual=L.rm||'techno';banco=L.b3?BANCO3:L.b2?BANCO2:RX.BANCO};
 for(const k of['contragotas','panza','bat','salud2','valle2','piso'])if(J[k].bank)Object.defineProperties(J[k].bank,{buf:{get:()=>BANCO2.buf},lead:{get:()=>BANCO2.lead}});
+for(const k of['saludU','olaU','cuerdaU','panzaU','murcielagoU','valleU'])Object.defineProperties(J[k].bank,{buf:{get:()=>BANCO3.buf},lead:{get:()=>BANCO3.lead}});
 Object.assign(RX.NOM,{contragotas:'El caracol',panza:'Bombo'});
 /* en Nadie duerme salen sin audífonos y con gorro: [en el techno, en el edificio] */
-const quien=(a,b,i)=>{const k=()=>cual==='techno'||!b?a:b;return {...J[a].cast[i],draw:(g,q)=>{const z=k();con(z,()=>{if(z==='panza')g.scale(.9,.9);J[z].cast[i].draw(g,q)})}}};
+const quien=(a,b,i)=>{const k=()=>cual==='ultima'||!J[a]?a.replace(/U$/,'')+'U':cual==='techno'||!b?a:b;return {...J[a].cast[i],draw:(g,q)=>{const z=k();con(z,()=>{if(z==='panza'||z==='panzaU')g.scale(.9,.9);J[z].cast[i].draw(g,q)})}}};
 const G={
   id:'popurri',gestos:1,name:t.name,floor:.86,elige,
-  get bank(){return banco},get songVol(){return X().songVol},get night(){return X().night},get gala(){return cual==='techno'?'':cual},
+  get bank(){return banco},get songVol(){return X().songVol},get vozVol(){return X().vozVol||0},mitades:1 /* Mano a mano distingue la izquierda de la derecha */,get night(){return X().night},get gala(){return cual==='techno'?'':cual},
   get text(){return {...t.text,...(cual==='techno'?{}:X().text)}},
   levels:[{...t.levels[0],rm:'techno'},
-    {id:'nadie',rm:'nadie',b2:1,name:'Nadie duerme',note:'Cinco vecinos, un edificio, tres de la mañana',niv:'Muy difícil',sub:'160 a 172 bpm',song:'nadie.mp3',data:{size:1926314},color:'#5a7dff',ink:'#120c2c'}],
+    {id:'nadie',rm:'nadie',b2:1,name:'Nadie duerme',note:'Cinco vecinos, un edificio, tres de la mañana',niv:'Muy difícil',sub:'160 a 172 bpm',song:'nadie.mp3',data:{size:1926314},color:'#5a7dff',ink:'#120c2c'},
+    {id:'ultima',rm:'ultima',b3:1,name:'La última función',note:'Todos los juegos, y lo último que falta',niv:'Casi imposible',sub:'184 a 200 bpm',song:'ultima.mp3',data:{size:3959371},voz:{song:'ultima-voces.mp3',aviso:'Cargando las voces',data:{size:1970094}},color:'#ffd84a',ink:'#160f2e'}],
   lessons:[],
-  cast:[quien('valle','valle2',1),quien('murcielago','bat',0),quien('salud','salud2',0),quien('ola','',0),quien('cuerda','',0),quien('contragotas','',0),quien('panza','',0)],
+  cast:[quien('valle','valle2',1),quien('murcielago','bat',0),quien('salud','salud2',0),quien('ola','',0),quien('cuerda','',0),quien('contragotas','',0),quien('panza','',0),quien('manoU','',1),quien('pisoU','',0)],
   build(L){elige(L);return X().build(L)},
   draw(g,V,o){if(!o.run){cual=G.levels[o.look]?.rm||'techno';CASA.luz=1;CASA.z=0;CASA.techo=1e5;X().draw(g,V,{...o,look:0});return}X().draw(g,V,o)},
   tick(o){X().tick(o)},over(g,V,o){X().over(g,V,o)},reset(r){CASA.luz=1;CASA.z=0;CASA.techo=1e5;X().reset(r)},eyes(g,V,o){X().eyes(g,V,o)}
